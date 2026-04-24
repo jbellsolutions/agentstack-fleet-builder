@@ -1,0 +1,299 @@
+{
+  "name": "RemoveNews - Article Intake & Processing",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "article-intake",
+        "responseMode": "onReceived",
+        "responseData": "allEntries",
+        "options": {}
+      },
+      "id": "webhook-intake",
+      "name": "Webhook - Receive Submission",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "webhookId": "article-intake-webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/apify~web-scraper/runs",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.APIFY_API_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"startUrls\": [\n    { \"url\": \"{{ $json.body.articleUrl }}\" },\n    { \"url\": \"{{ $json.body.articleUrl.replace(/\\/[^/]*$/, '/contact') }}\" },\n    { \"url\": \"{{ $json.body.articleUrl.replace(/\\/[^/]*$/, '/about') }}\" },\n    { \"url\": \"{{ $json.body.articleUrl.replace(/\\/[^/]*$/, '/staff') }}\" },\n    { \"url\": \"{{ $json.body.articleUrl.replace(/\\/[^/]*$/, '/corrections') }}\" }\n  ],\n  \"pageFunction\": \"async function pageFunction(context) {\\n    const { page, request } = context;\\n    const title = await page.title();\\n    const url = request.url;\\n    const html = await page.content();\\n\\n    // Extract author from byline\\n    const authorEl = await page.$('[class*=\\\"author\\\"], [rel=\\\"author\\\"], .byline, [itemprop=\\\"author\\\"]');\\n    const author = authorEl ? await page.evaluate(el => el.textContent.trim(), authorEl) : null;\\n\\n    // Extract meta tags\\n    const metaTags = await page.evaluate(() => {\\n      const metas = {};\\n      document.querySelectorAll('meta').forEach(m => {\\n        const name = m.getAttribute('name') || m.getAttribute('property') || '';\\n        if (name) metas[name] = m.getAttribute('content');\\n      });\\n      return metas;\\n    });\\n\\n    // Extract email addresses\\n    const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}/g;\\n    const emails = (html.match(emailRegex) || []).filter((v, i, a) => a.indexOf(v) === i);\\n\\n    // Extract mailto links\\n    const mailtoLinks = await page.evaluate(() => {\\n      return Array.from(document.querySelectorAll('a[href^=\\\"mailto:\\\"]')).map(a => ({\\n        email: a.href.replace('mailto:', '').split('?')[0],\\n        text: a.textContent.trim()\\n      }));\\n    });\\n\\n    return { url, title, author, metaTags, emails, mailtoLinks };\\n  }\",\n  \"proxyConfiguration\": { \"useApifyProxy\": true },\n  \"maxPagesPerCrawl\": 10\n}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "apify-start-scrape",
+      "name": "Apify - Start Web Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "amount": 30,
+        "unit": "seconds"
+      },
+      "id": "wait-for-scrape",
+      "name": "Wait 30s for Scrape",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [710, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.apify.com/v2/actor-runs/{{ $('Apify - Start Web Scraper').item.json.data.id }}/dataset/items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.APIFY_API_TOKEN}}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "apify-get-results",
+      "name": "Apify - Get Results",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst results = items.map(i => i.json);\n\n// Flatten all emails found across pages\nconst allEmails = [];\nconst allMailtoLinks = [];\nlet articleTitle = '';\nlet articleAuthor = '';\nlet publicationName = '';\n\nfor (const page of results) {\n  if (page.emails) allEmails.push(...page.emails);\n  if (page.mailtoLinks) allMailtoLinks.push(...page.mailtoLinks);\n  \n  // Get article info from the main article page (first result)\n  if (!articleTitle && page.title) articleTitle = page.title;\n  if (!articleAuthor && page.author) articleAuthor = page.author;\n  \n  // Try to get publication name from meta tags\n  if (!publicationName && page.metaTags) {\n    publicationName = page.metaTags['og:site_name'] || \n                      page.metaTags['application-name'] || '';\n  }\n}\n\n// Deduplicate emails\nconst uniqueEmails = [...new Set(allEmails)];\n\n// Priority patterns for editor contacts\nconst editorPatterns = ['corrections@', 'editor@', 'editorial@', 'tips@', 'news@', 'contact@'];\nconst editorEmails = uniqueEmails.filter(email => \n  editorPatterns.some(pattern => email.toLowerCase().startsWith(pattern))\n);\nconst otherEmails = uniqueEmails.filter(email => \n  !editorPatterns.some(pattern => email.toLowerCase().startsWith(pattern))\n);\n\n// Build editor contact\nlet editorContact = { name: 'Editor', title: 'Editor', email: '' };\nlet editorialDesk = { name: 'Editorial Desk', email: '' };\n\n// Check mailto links for named contacts\nconst namedContacts = allMailtoLinks.filter(m => m.text && m.text.length > 0 && !m.text.includes('@'));\nif (namedContacts.length > 0) {\n  editorContact.name = namedContacts[0].text;\n  editorContact.email = namedContacts[0].email;\n}\n\n// Use pattern-matched emails\nif (!editorContact.email && editorEmails.length > 0) {\n  editorContact.email = editorEmails[0];\n}\nif (editorEmails.length > 1) {\n  editorialDesk.email = editorEmails[1];\n} else if (editorEmails.length === 1 && otherEmails.length > 0) {\n  editorialDesk.email = otherEmails[0];\n}\n\nreturn [{\n  json: {\n    articleTitle,\n    articleAuthor,\n    publicationName,\n    editorContact,\n    editorialDesk,\n    allEmails: uniqueEmails,\n    scrapeResults: results\n  }\n}];"
+      },
+      "id": "parse-scrape-results",
+      "name": "Parse Editor Contacts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1170, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{$env.ANTHROPIC_API_KEY}}"
+            },
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"claude-sonnet-4-20250514\",\n  \"max_tokens\": 2048,\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"You are an expert reputation management consultant. Write a professional, persuasive article removal request letter.\\n\\nArticle Details:\\n- Title: {{ $json.articleTitle }}\\n- Author: {{ $json.articleAuthor }}\\n- Publication: {{ $json.publicationName }}\\n- URL: {{ $('Webhook - Receive Submission').item.json.body.articleUrl }}\\n\\nEditor Contact:\\n- Name: {{ $json.editorContact.name }}\\n- Title: {{ $json.editorContact.title }}\\n- Email: {{ $json.editorContact.email }}\\n\\nReasons for Removal:\\n{{ $('Webhook - Receive Submission').item.json.body.reasons }}\\n\\nAdditional Context from Submitter:\\n{{ $('Webhook - Receive Submission').item.json.body.contextAnswers }}\\n\\nWrite a formal letter requesting removal or correction of this article. The letter should:\\n1. Be addressed to the editor by name if available\\n2. Reference the specific article by title and URL\\n3. Clearly state the grounds for removal (defamation, inaccuracy, privacy, outdated info, etc.)\\n4. Cite relevant legal frameworks where applicable (right to be forgotten, defamation law)\\n5. Propose specific remedies (full removal, correction, de-indexing)\\n6. Be professional, firm but not threatening\\n7. Include a reasonable response deadline (14 business days)\\n\\nReturn ONLY the letter text, no additional commentary.\"\n    }\n  ]\n}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "claude-generate-letter",
+      "name": "Claude - Generate Letter",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1400, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\n\n// Extract the letter text from Claude's response\nlet letterText = '';\nif (response.content && Array.isArray(response.content)) {\n  letterText = response.content\n    .filter(block => block.type === 'text')\n    .map(block => block.text)\n    .join('\\n');\n} else if (typeof response.content === 'string') {\n  letterText = response.content;\n}\n\nconst editorContact = $('Parse Editor Contacts').item.json.editorContact;\nconst editorialDesk = $('Parse Editor Contacts').item.json.editorialDesk;\n\nreturn [{\n  json: {\n    letter: letterText,\n    editorContact,\n    editorialDesk,\n    articleTitle: $('Parse Editor Contacts').item.json.articleTitle,\n    articleAuthor: $('Parse Editor Contacts').item.json.articleAuthor,\n    publicationName: $('Parse Editor Contacts').item.json.publicationName,\n    model: response.model || 'claude-sonnet-4-20250514',\n    tokensUsed: response.usage || {}\n  }\n}];"
+      },
+      "id": "parse-claude-response",
+      "name": "Parse Claude Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1630, 300]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{$env.APP_URL}}/api/submission/{{ $('Webhook - Receive Submission').item.json.body.submissionId }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.APP_INTERNAL_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"letter\": {{ JSON.stringify($json.letter) }},\n  \"editorContact\": {{ JSON.stringify($json.editorContact) }},\n  \"editorialDesk\": {{ JSON.stringify($json.editorialDesk) }},\n  \"articleTitle\": {{ JSON.stringify($json.articleTitle) }},\n  \"articleAuthor\": {{ JSON.stringify($json.articleAuthor) }},\n  \"publicationName\": {{ JSON.stringify($json.publicationName) }},\n  \"scrapeStatus\": \"COMPLETE\",\n  \"letterStatus\": \"COMPLETE\"\n}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "callback-success",
+      "name": "Callback - Success",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1860, 300]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{$env.APP_URL}}/api/submission/{{ $('Webhook - Receive Submission').item.json.body.submissionId }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.APP_INTERNAL_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"scrapeStatus\": \"ERROR\",\n  \"letterStatus\": \"ERROR\",\n  \"errorMessage\": {{ JSON.stringify($json.error?.message || 'An error occurred during processing') }}\n}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "callback-error",
+      "name": "Callback - Error",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1860, 560]
+    }
+  ],
+  "connections": {
+    "Webhook - Receive Submission": {
+      "main": [
+        [
+          {
+            "node": "Apify - Start Web Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify - Start Web Scraper": {
+      "main": [
+        [
+          {
+            "node": "Wait 30s for Scrape",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 30s for Scrape": {
+      "main": [
+        [
+          {
+            "node": "Apify - Get Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify - Get Results": {
+      "main": [
+        [
+          {
+            "node": "Parse Editor Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Editor Contacts": {
+      "main": [
+        [
+          {
+            "node": "Claude - Generate Letter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude - Generate Letter": {
+      "main": [
+        [
+          {
+            "node": "Parse Claude Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Claude Response": {
+      "main": [
+        [
+          {
+            "node": "Callback - Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "RemoveNews",
+      "createdAt": "2026-04-03T00:00:00.000Z",
+      "updatedAt": "2026-04-03T00:00:00.000Z"
+    },
+    {
+      "name": "Production",
+      "createdAt": "2026-04-03T00:00:00.000Z",
+      "updatedAt": "2026-04-03T00:00:00.000Z"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2026-04-03T00:00:00.000Z",
+  "versionId": "1"
+}

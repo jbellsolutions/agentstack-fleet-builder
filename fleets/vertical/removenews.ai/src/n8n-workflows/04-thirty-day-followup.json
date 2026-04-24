@@ -1,0 +1,250 @@
+{
+  "name": "RemoveNews - 30-Day Follow-Up",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule - Daily 9AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.APP_URL}}/api/leads/followup-due",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.APP_INTERNAL_API_KEY}}"
+            }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "opted_into_followup",
+              "value": "true"
+            },
+            {
+              "name": "followup_sent",
+              "value": "false"
+            },
+            {
+              "name": "days_since_submission",
+              "value": "30"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "get-followup-leads",
+      "name": "GET - Leads Due for Follow-Up",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "split-batches",
+      "name": "Split In Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [710, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.RESEND_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"from\": \"RemoveNews <{{$env.RESEND_FROM_EMAIL}}>\",\n  \"to\": [\"{{ $json.email }}\"],\n  \"subject\": \"How did your article removal request go?\",\n  \"html\": \"<div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;'><h2 style='color: #1a1a2e;'>Hi {{ $json.name.split(' ')[0] }},</h2><p style='font-size: 16px; line-height: 1.6; color: #333;'>It's been 30 days since you submitted your article removal request through RemoveNews. We wanted to check in and see how things went.</p><p style='font-size: 16px; line-height: 1.6; color: #333;'>Here are a few common outcomes our users experience:</p><ul style='font-size: 16px; line-height: 1.8; color: #333;'><li><strong>Article was removed</strong> - Great news! If you need help with additional articles, we're here.</li><li><strong>Article was updated/corrected</strong> - Sometimes editors will make corrections rather than remove entirely.</li><li><strong>No response yet</strong> - Don't worry, this is common. We can help with escalation strategies.</li><li><strong>Request was denied</strong> - There are additional legal and strategic options available.</li></ul><p style='font-size: 16px; line-height: 1.6; color: #333;'>Whatever your situation, our reputation management experts can help you with next steps. <strong>Book a free 15-minute consultation</strong> to discuss your options.</p><div style='text-align: center; margin: 30px 0;'><a href='{{$env.CALENDLY_BOOKING_URL}}' style='background-color: #4f46e5; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: bold;'>Book a Free Consultation</a></div><p style='font-size: 14px; color: #666; line-height: 1.6;'>This is a one-time follow-up email. You opted in to receive this when you submitted your removal request.</p><p style='font-size: 16px; line-height: 1.6; color: #333;'>Best regards,<br>The RemoveNews Team</p></div>\"\n}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "send-followup-email",
+      "name": "Resend - Send Follow-Up Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 300]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{$env.APP_URL}}/api/lead/{{ $('Split In Batches').item.json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.APP_INTERNAL_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"followup_sent\": true,\n  \"followup_sent_at\": \"{{ new Date().toISOString() }}\"\n}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "mark-followup-sent",
+      "name": "Mark Lead - Follow-Up Sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1170, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.SLACK_WEBHOOK_URL}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"blocks\": [\n    {\n      \"type\": \"header\",\n      \"text\": {\n        \"type\": \"plain_text\",\n        \"text\": \"30-Day Follow-Up Sent\"\n      }\n    },\n    {\n      \"type\": \"section\",\n      \"fields\": [\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Lead:*\\n{{ $('Split In Batches').item.json.name }}\"\n        },\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"*Email:*\\n{{ $('Split In Batches').item.json.email }}\"\n        }\n      ]\n    },\n    {\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": \"*Original Article:*\\n<{{ $('Split In Batches').item.json.articleUrl }}|View Article>\"\n      }\n    },\n    {\n      \"type\": \"context\",\n      \"elements\": [\n        {\n          \"type\": \"mrkdwn\",\n          \"text\": \"Follow-up email sent at {{ new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }) }} ET\"\n        }\n      ]\n    }\n  ],\n  \"text\": \"30-day follow-up sent to {{ $('Split In Batches').item.json.name }}\"\n}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "slack-followup-alert",
+      "name": "Slack - Follow-Up Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1400, 300]
+    }
+  ],
+  "connections": {
+    "Schedule - Daily 9AM": {
+      "main": [
+        [
+          {
+            "node": "GET - Leads Due for Follow-Up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET - Leads Due for Follow-Up": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split In Batches": {
+      "main": [
+        [
+          {
+            "node": "Resend - Send Follow-Up Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Resend - Send Follow-Up Email": {
+      "main": [
+        [
+          {
+            "node": "Mark Lead - Follow-Up Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Lead - Follow-Up Sent": {
+      "main": [
+        [
+          {
+            "node": "Slack - Follow-Up Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack - Follow-Up Alert": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "RemoveNews",
+      "createdAt": "2026-04-03T00:00:00.000Z",
+      "updatedAt": "2026-04-03T00:00:00.000Z"
+    },
+    {
+      "name": "Production",
+      "createdAt": "2026-04-03T00:00:00.000Z",
+      "updatedAt": "2026-04-03T00:00:00.000Z"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2026-04-03T00:00:00.000Z",
+  "versionId": "1"
+}

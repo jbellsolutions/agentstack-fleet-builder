@@ -1,0 +1,160 @@
+{
+  "agent_name": "LinkedIn Engagement Lead Capture",
+  "agent_id": "ai-integrators-engagement-capture",
+  "version": "1.0",
+  "description": "Monitors LinkedIn posts from target influencers and industry thought leaders. Extracts profiles of people who comment on posts related to AI, hiring, productivity, and scaling. Filters by keyword signals and enriches commenter profiles. Saves qualified leads to Google Sheet.",
+  "based_on_template": "LinkedIn Lead Generation from Post Commenters",
+  "template_url": "https://www.airtop.ai/templates/linkedin-lead-generation-from-post-commenters",
+
+  "trigger_type": "scheduled",
+  "schedule": {
+    "cron": "0 9,15 * * 1-5",
+    "timezone": "America/New_York",
+    "description": "Runs at 9 AM and 3 PM EST, Monday through Friday"
+  },
+
+  "inputs": {
+    "influencer_urls": {
+      "description": "LinkedIn profile URLs of thought leaders to monitor",
+      "type": "array",
+      "source": "google_sheet",
+      "sheet_tab": "Influencers",
+      "examples": [
+        "https://www.linkedin.com/in/example-influencer-1/",
+        "https://www.linkedin.com/in/example-influencer-2/"
+      ],
+      "recommended_count": "20-30 profiles",
+      "categories": [
+        "AI / automation thought leaders",
+        "Business operations experts",
+        "Hiring / recruiting influencers",
+        "Productivity / scaling coaches",
+        "Agency growth advisors",
+        "Home services business coaches"
+      ]
+    },
+    "keyword_filters": {
+      "description": "Keywords in comments that signal prospect intent",
+      "type": "array",
+      "values": [
+        "hiring",
+        "scaling",
+        "AI",
+        "automation",
+        "virtual assistant",
+        "VA",
+        "overwhelmed",
+        "team",
+        "productivity",
+        "delegate",
+        "bottleneck",
+        "operations",
+        "need help",
+        "looking for someone",
+        "burned out",
+        "wearing too many hats",
+        "can't find good people",
+        "staffing",
+        "outsource",
+        "assistant"
+      ]
+    },
+    "google_sheet_url": {
+      "description": "Google Sheet URL where captured leads are saved",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED"
+    }
+  },
+
+  "outputs": {
+    "format": "google_sheets_row",
+    "columns": [
+      "capture_date",
+      "first_name",
+      "last_name",
+      "linkedin_url",
+      "job_title",
+      "company",
+      "industry",
+      "location",
+      "comment_text",
+      "post_url",
+      "influencer_name",
+      "keyword_matched",
+      "icp_scored",
+      "score",
+      "status"
+    ],
+    "initial_status": "captured",
+    "deduplication": "linkedin_url"
+  },
+
+  "target_industries": [
+    "Digital Marketing Agency",
+    "Social Media Agency",
+    "Creative Agency",
+    "Staffing/Recruiting",
+    "Insurance",
+    "Real Estate",
+    "E-commerce",
+    "SaaS",
+    "Professional Services",
+    "Home Services",
+    "Healthcare Practice",
+    "Financial Services"
+  ],
+
+  "icp_criteria": {
+    "description": "Ideal Customer Profile criteria in plain English for AI evaluation",
+    "criteria_text": "Our ideal customer is a business owner, founder, CEO, or operations leader at a company with 5-200 employees in one of these industries: agency (marketing, creative, staffing, insurance), e-commerce, SaaS, professional services, or home services. They are experiencing hiring challenges, scaling pains, or looking for ways to leverage AI to improve team productivity. They have the authority and budget to approve a $1,000 AI VA placement. Bonus signals: they have posted about being overwhelmed, needing help, or interested in AI/automation."
+  },
+
+  "integration_webhook": {
+    "description": "Webhook to notify when new leads are captured",
+    "url": "TO_BE_CONFIGURED",
+    "method": "POST",
+    "payload_format": {
+      "event": "new_lead_captured",
+      "source": "linkedin_engagement",
+      "lead": {
+        "first_name": "{{first_name}}",
+        "last_name": "{{last_name}}",
+        "linkedin_url": "{{linkedin_url}}",
+        "job_title": "{{job_title}}",
+        "company": "{{company}}",
+        "keyword_matched": "{{keyword_matched}}"
+      }
+    }
+  },
+
+  "safety_limits": {
+    "max_profiles_per_run": 50,
+    "min_delay_between_page_loads_seconds": 3,
+    "max_daily_runs": 2,
+    "skip_if_already_captured": true
+  },
+
+  "estimated_credits_per_run": {
+    "min": 50,
+    "max": 100,
+    "notes": "Depends on number of influencer posts and commenters found"
+  },
+
+  "build_notes": {
+    "priority": "CRITICAL - Build Week 1",
+    "estimated_build_time": "2-3 hours",
+    "template_customizations": [
+      "Replace default influencer list with AI Integrators target influencers",
+      "Add custom keyword filter list for VA/AI hiring signals",
+      "Configure Google Sheet output with all required columns",
+      "Set up deduplication by LinkedIn URL"
+    ],
+    "testing_checklist": [
+      "Verify influencer post scraping works",
+      "Confirm keyword filtering catches relevant comments",
+      "Check Google Sheet output format matches Agent 2 input",
+      "Test deduplication (run twice, verify no duplicates)",
+      "Validate daily limit enforcement"
+    ]
+  }
+}

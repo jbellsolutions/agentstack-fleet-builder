@@ -1,0 +1,215 @@
+{
+  "agent_name": "Post Engagement Automator",
+  "agent_id": "ai-integrators-post-engager",
+  "version": "1.0",
+  "description": "Engages with LinkedIn posts from connected prospects to warm them up before cold email outreach. Likes posts and leaves thoughtful, value-adding comments using The Expert Connector persona. Tracks all engagement to build familiarity before the sales touchpoint.",
+
+  "trigger_type": "scheduled",
+  "schedule": {
+    "cron": "0 12 * * 1-5",
+    "timezone": "America/New_York",
+    "description": "Runs at 12 PM EST, Monday through Friday"
+  },
+
+  "inputs": {
+    "connected_prospects_sheet_url": {
+      "description": "Google Sheet with accepted connections (populated by Agent 3 tracking)",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED",
+      "filter": "Only prospects with connection_status = 'accepted' AND engagement_touchpoints < 5"
+    },
+    "daily_comment_limit": {
+      "description": "Maximum comments to post per day",
+      "type": "integer",
+      "value": 15
+    },
+    "daily_like_limit": {
+      "description": "Maximum likes per day",
+      "type": "integer",
+      "value": 30
+    },
+    "persona": {
+      "name": "The Expert Connector",
+      "tone": "Professional but not corporate. Direct. Confident. No fluff.",
+      "style": "Leads with insight, not pitches. Comments add real value. Never sells in comments.",
+      "guidelines": [
+        "Reference specific content in the post — never generic",
+        "Add a unique perspective or share a relevant experience",
+        "Keep comments to 1-3 sentences max",
+        "End with something that invites further thinking, not a CTA",
+        "Never mention AI Integrators, placement services, or any offer",
+        "Sound like a peer who genuinely cares about the topic"
+      ]
+    },
+    "comment_templates": {
+      "description": "Starting points for AI-generated comments — these get customized per post",
+      "templates": [
+        {
+          "trigger": "Post about hiring/scaling challenges",
+          "template_start": "This is exactly the gap most teams hit — {{specific_reference}}. The tool isn't the bottleneck, the operator is."
+        },
+        {
+          "trigger": "Post about productivity/efficiency",
+          "template_start": "Underrated point. Most people optimize tools when they should be optimizing the person using them."
+        },
+        {
+          "trigger": "Post about AI/automation",
+          "template_start": "Agree with this. The companies winning with AI aren't the ones buying the fanciest tools — they're the ones training their people to actually use them."
+        },
+        {
+          "trigger": "Post about delegation/operations",
+          "template_start": "This is the unlock most founders miss. You don't need more tools, you need someone who knows how to use the tools you already have."
+        },
+        {
+          "trigger": "Post about business growth/wins",
+          "template_start": "Love seeing this. The companies that scale fastest are always the ones investing in their team's capabilities first."
+        },
+        {
+          "trigger": "General business insight",
+          "template_start": "Sharp take on {{specific_reference}}. This matches what I'm seeing across {{industry}} businesses right now."
+        }
+      ]
+    },
+    "linkedin_account": {
+      "description": "LinkedIn account for engagement",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED"
+    }
+  },
+
+  "outputs": {
+    "format": "google_sheets_update",
+    "engagement_log_columns": [
+      "engagement_date",
+      "prospect_name",
+      "prospect_linkedin_url",
+      "post_url",
+      "post_topic",
+      "action_taken",
+      "comment_text",
+      "engagement_touchpoint_number",
+      "total_touchpoints",
+      "ready_for_email"
+    ],
+    "prospect_update_columns": [
+      "engagement_touchpoints",
+      "last_engaged_date",
+      "ready_for_email"
+    ],
+    "ready_for_email_threshold": {
+      "min_touchpoints": 3,
+      "min_days_of_engagement": 5,
+      "description": "Prospect is marked ready_for_email=true after 3+ touchpoints over 5+ days"
+    }
+  },
+
+  "engagement_rules": {
+    "post_selection": {
+      "prefer": [
+        "Posts about business challenges (hiring, scaling, operations)",
+        "Posts about AI, automation, or productivity",
+        "Posts celebrating wins or milestones",
+        "Posts asking questions to their network"
+      ],
+      "avoid": [
+        "Personal posts (family, health, grief, politics)",
+        "Controversial or polarizing content",
+        "Posts older than 48 hours",
+        "Posts from the prospect that already have 100+ comments (your comment will be buried)"
+      ]
+    },
+    "action_mix": {
+      "like_only": "60% of engagements — like post, no comment. Low effort, builds familiarity.",
+      "like_and_comment": "40% of engagements — like AND leave a thoughtful comment. Higher impact.",
+      "comment_only": "Never — always like before commenting."
+    },
+    "frequency_per_prospect": {
+      "max_engagements_per_day_per_prospect": 1,
+      "min_days_between_engagements": 2,
+      "max_comments_per_prospect_per_week": 2,
+      "notes": "Spread engagement across prospects. Do not cluster multiple engagements on one person."
+    }
+  },
+
+  "target_industries": [
+    "Digital Marketing Agency",
+    "Social Media Agency",
+    "Creative Agency",
+    "Staffing/Recruiting",
+    "Insurance",
+    "Real Estate",
+    "E-commerce",
+    "SaaS",
+    "Professional Services",
+    "Home Services"
+  ],
+
+  "icp_criteria": {
+    "description": "Engage only with connected prospects who are ICP-qualified",
+    "minimum_score": 60,
+    "minimum_tier": "WARM"
+  },
+
+  "integration_webhook": {
+    "description": "Webhook when prospect reaches ready_for_email threshold",
+    "url": "TO_BE_CONFIGURED",
+    "method": "POST",
+    "payload_format": {
+      "event": "prospect_warmed",
+      "lead": {
+        "first_name": "{{first_name}}",
+        "last_name": "{{last_name}}",
+        "linkedin_url": "{{linkedin_url}}",
+        "total_touchpoints": "{{engagement_touchpoints}}",
+        "icp_score": "{{total_icp_score}}",
+        "ready_for_email": true
+      }
+    }
+  },
+
+  "safety_limits": {
+    "max_comments_per_day": 15,
+    "max_likes_per_day": 30,
+    "min_delay_between_actions_seconds": 120,
+    "max_delay_between_actions_seconds": 300,
+    "randomize_timing": true,
+    "max_daily_runs": 1,
+    "no_weekend_runs": true,
+    "no_engagement_on_personal_posts": true,
+    "warmup_schedule": {
+      "week_1": { "comments": 8, "likes": 15 },
+      "week_2": { "comments": 12, "likes": 22 },
+      "week_3_plus": { "comments": 15, "likes": 30 }
+    }
+  },
+
+  "estimated_credits_per_run": {
+    "min": 100,
+    "max": 200,
+    "notes": "Moderate usage — scrolling feed + posting comments requires browser interaction"
+  },
+
+  "build_notes": {
+    "priority": "MEDIUM - Build Week 3",
+    "estimated_build_time": "4-5 hours",
+    "template_customizations": [
+      "Custom build — no direct Airtop template",
+      "Navigate to each connected prospect's LinkedIn profile",
+      "Scroll their recent posts (last 48 hours)",
+      "Select appropriate posts based on engagement rules",
+      "Generate personalized comments using The Expert Connector persona",
+      "Like + comment with randomized timing",
+      "Track touchpoints and mark ready_for_email when threshold reached"
+    ],
+    "testing_checklist": [
+      "Test comment generation quality — must sound human and specific",
+      "Verify post selection avoids personal/sensitive content",
+      "Confirm daily limit enforcement (stop at 15 comments, 30 likes)",
+      "Test randomized timing between actions",
+      "Validate engagement touchpoint counting",
+      "Check ready_for_email threshold logic",
+      "Verify no duplicate engagement on same post",
+      "Manual review of first 20 generated comments for quality"
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude Code Ecosystem Level One Certification</title>
+    <meta
+      name="description"
+      content="Login-gated certification portal with the full Claude Code Ecosystem Level One video curriculum and lesson checklists."
+    />
+    <meta property="og:title" content="Claude Code Ecosystem Level One Certification" />
+    <meta
+      property="og:description"
+      content="A practical video certification that takes teams from getting started to intermediate while helping them save hours each day."
+    />
+    <meta property="og:image" content="site/assets/brand/social-card.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark"></span>
+          <div>
+            <p class="eyebrow">Certification Portal</p>
+            <p class="brand-name">Claude Code Ecosystem</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#benefits">Benefits</a>
+          <a href="#curriculum">Curriculum</a>
+          <button class="nav-button hidden" id="logout-button" type="button">Log Out</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="auth-shell reveal" id="auth-view">
+          <div class="auth-copy">
+            <p class="eyebrow" id="hero-kicker">Level One Certification</p>
+            <h1 id="hero-title">Claude Code Ecosystem Level One Certification</h1>
+            <p class="hero-headline" id="hero-headline"></p>
+            <p class="hero-subheadline" id="hero-subheadline"></p>
+            <div class="stat-ribbon" id="stat-ribbon"></div>
+
+            <div class="marketing-grid" id="benefits">
+              <article class="marketing-card">
+                <p class="card-label">What This Is</p>
+                <h2>Claude Code Ecosystem Level One Certification.</h2>
+                <p>
+                  A practical certification portal built around the actual curriculum, not generic
+                  AI talking points, so learners can watch the lessons and immediately apply them.
+                </p>
+              </article>
+              <article class="marketing-card">
+                <p class="card-label">Why You Should Do This</p>
+                <h2>It takes you from getting started to intermediate.</h2>
+                <p>
+                  This matters because the workflows in this certification can save you anywhere
+                  between two and four hours a day once you start implementing what you learned.
+                </p>
+              </article>
+            </div>
+
+            <section class="audience-panel">
+              <div>
+                <p class="section-kicker">Who It Is For</p>
+                <div class="pill-list" id="audience-list"></div>
+              </div>
+              <div>
+                <p class="section-kicker">Why Teams Buy It</p>
+                <div class="check-list" id="outcome-list"></div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="login-card">
+            <img
+              class="login-art"
+              src="site/assets/brand/hero-art.png"
+              alt="Claude Code Ecosystem certification artwork"
+            />
+            <div class="login-copy">
+              <p class="section-kicker" id="login-title">Get Free Access</p>
+              <h2>Unlock the certification portal.</h2>
+              <p id="login-subheadline">
+                Enter your email to access the full course library and opt into updates.
+              </p>
+            </div>
+            <form id="login-form" class="login-form">
+              <label class="field">
+                <span>Email</span>
+                <input id="email" type="email" name="email" placeholder="you@company.com" required />
+              </label>
+              <label class="remember-row">
+                <input id="newsletter-optin" type="checkbox" checked />
+                <span>Also subscribe this email to the Kit newsletter</span>
+              </label>
+              <button class="button button-primary button-full" type="submit">Get Access</button>
+              <p class="form-note" id="login-feedback">
+                Static email gate for the course portal. With a Kit form action configured, this
+                also captures the email for the newsletter.
+              </p>
+            </form>
+            <iframe name="kit-optin-frame" class="sr-only-frame" title="Kit opt-in target"></iframe>
+          </aside>
+        </section>
+
+        <section class="portal hidden" id="portal-view">
+          <div class="portal-hero reveal">
+            <div>
+              <p class="eyebrow">Certification Dashboard</p>
+              <h2 id="portal-title">Welcome to the course.</h2>
+              <p class="portal-copy">
+                Watch the modules in order, then use the checklist under each lesson as a simple
+                exercise to reinforce what was covered.
+              </p>
+            </div>
+            <div class="portal-card">
+              <p class="section-kicker">Progress Path</p>
+              <p class="portal-stat">Getting Started -> Intermediate</p>
+              <p class="portal-small">Built for operators, employees, employers, and business leaders.</p>
+            </div>
+          </div>
+
+          <section class="curriculum reveal" id="curriculum">
+            <div class="section-header">
+              <p class="section-kicker">Video Curriculum</p>
+              <h2>Watch the certification in the exact lesson order.</h2>
+              <p>
+                Each module includes the full video plus a checklist of the main things the learner
+                should now understand.
+              </p>
+            </div>
+            <div class="module-stack" id="module-grid"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

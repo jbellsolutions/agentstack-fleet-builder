@@ -1,0 +1,7 @@
+feedparser>=6.0
+pyyaml>=6.0
+duckduckgo-search>=6.0
+playwright>=1.40
+youtube-transcript-api>=0.6
+requests>=2.31
+httpx>=0.25

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10X VA Content Dashboard</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+<!-- ───── Top Nav ───── -->
+<nav class="topnav">
+  <div class="nav-brand">
+    <span class="brand-gradient">10X VA</span>
+    <span class="nav-sub">Content Dashboard</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="audrey">Audrey</button>
+    <button class="tab" data-tab="justin">Justin</button>
+    <button class="tab" data-tab="eod-reports">EOD Reports</button>
+    <button class="tab" data-tab="chat">Chat</button>
+  </div>
+  <div class="nav-user">
+    <span id="user-badge" class="user-badge">{{ user | capitalize }}</span>
+    <a href="/logout" class="logout-link">Logout</a>
+  </div>
+</nav>
+
+<!-- ───── Dashboard Tab ───── -->
+<main id="tab-dashboard" class="tab-content active">
+
+  <!-- Stats row -->
+  <section class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="stat-recorded">0</div>
+      <div class="stat-label">Recorded</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-total">0</div>
+      <div class="stat-label">Total Episodes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-week">0</div>
+      <div class="stat-label">This Week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-streak">0</div>
+      <div class="stat-label">Day Streak</div>
+    </div>
+  </section>
+
+  <!-- Week Calendar -->
+  <section class="card">
+    <h2>This Week's Schedule</h2>
+    <div class="week-grid" id="week-grid">
+      <div class="day-col" data-day="0"><div class="day-header">Mon</div><div class="day-slots"></div></div>
+      <div class="day-col" data-day="1"><div class="day-header">Tue</div><div class="day-slots"></div></div>
+      <div class="day-col" data-day="2"><div class="day-header">Wed</div><div class="day-slots"></div></div>
+      <div class="day-col" data-day="3"><div class="day-header">Thu</div><div class="day-slots"></div></div>
+      <div class="day-col" data-day="4"><div class="day-header">Fri</div><div class="day-slots"></div></div>
+      <div class="day-col" data-day="5"><div class="day-header">Sat</div><div class="day-slots"></div></div>
+      <div class="day-col" data-day="6"><div class="day-header">Sun</div><div class="day-slots"></div></div>
+    </div>
+  </section>
+
+  <!-- Two-column: Checklist + Diary Prompts -->
+  <div class="two-col">
+    <section class="card">
+      <h2>Daily Checklist</h2>
+      <div class="checklist-toggle">
+        <button class="cl-btn active" data-cl-user="self">Mine</button>
+        <button class="cl-btn" data-cl-user="other">Partner</button>
+      </div>
+      <ul id="checklist" class="checklist"></ul>
+    </section>
+    <section class="card">
+      <h2>Diary Prompts for Today</h2>
+      <ul id="diary-prompts" class="prompts-list"></ul>
+      <h3 style="margin-top:20px">Daily Notes</h3>
+      <textarea id="daily-notes" class="daily-notes" placeholder="Write your thoughts, ideas, diary notes here..."></textarea>
+      <button id="save-notes" class="btn-primary" style="margin-top:8px">Save Notes</button>
+    </section>
+  </div>
+
+  <!-- EOD Report Form -->
+  <section class="card eod-section">
+    <h2>📋 End of Day Report</h2>
+    <p class="series-desc">Submit your EOD — AI will extract insights, sync to Airtable, and generate a diary script for you.</p>
+    <form id="eod-form" class="eod-form">
+      <div class="eod-row">
+        <div class="eod-field">
+          <label>Name</label>
+          <select id="eod-name">
+            <option value="audrey">Audrey</option>
+            <option value="justin">Justin</option>
+          </select>
+        </div>
+        <div class="eod-field">
+          <label>Date</label>
+          <input type="date" id="eod-date">
+        </div>
+      </div>
+      <div class="eod-field">
+        <label>Today's Tasks</label>
+        <textarea id="eod-tasks" rows="3" placeholder="What did you work on today?"></textarea>
+      </div>
+      <div class="eod-field">
+        <label>Accomplishments</label>
+        <textarea id="eod-accomplishments" rows="3" placeholder="What did you accomplish? Any wins?"></textarea>
+      </div>
+      <div class="eod-field">
+        <label>What I Need Help With</label>
+        <textarea id="eod-help" rows="2" placeholder="Blockers, questions, things you're stuck on..."></textarea>
+      </div>
+      <div class="eod-row">
+        <div class="eod-field" style="flex:1">
+          <label>Loom Video Link <span class="optional">(optional)</span></label>
+          <input type="url" id="eod-loom" placeholder="https://www.loom.com/share/...">
+        </div>
+      </div>
+      <div class="eod-field">
+        <label>Transcript / Raw Notes <span class="optional">(optional)</span></label>
+        <textarea id="eod-transcript" rows="5" placeholder="Paste a Loom transcript, voice memo transcript, or raw notes here..."></textarea>
+      </div>
+      <div class="eod-submit-row">
+        <button type="submit" class="btn-primary eod-submit-btn" id="eod-submit">Submit EOD Report</button>
+        <div id="eod-status" class="eod-status-msg"></div>
+      </div>
+    </form>
+  </section>
+
+  <!-- Recent EOD-Generated Scripts -->
+  <section class="card" id="eod-scripts-section">
+    <h2>🎬 AI-Generated Scripts</h2>
+    <p class="series-desc">Scripts generated from your EOD reports — ready to record.</p>
+    <div id="eod-scripts-list" class="episode-list"></div>
+  </section>
+
+  <!-- Accountability -->
+  <section class="card">
+    <h2>Accountability Tracker</h2>
+    <div class="acc-row">
+      <div class="acc-person">
+        <div class="acc-avatar" style="background:#6366f1">J</div>
+        <div class="acc-name">Justin</div>
+        <div class="acc-progress" id="acc-justin"><div class="acc-bar" style="width:0%"></div></div>
+        <div class="acc-pct" id="acc-justin-pct">0%</div>
+      </div>
+      <div class="acc-person">
+        <div class="acc-avatar" style="background:#f59e0b">A</div>
+        <div class="acc-name">Audrey</div>
+        <div class="acc-progress" id="acc-audrey"><div class="acc-bar" style="width:0%"></div></div>
+        <div class="acc-pct" id="acc-audrey-pct">0%</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ───── Audrey Tab ───── -->
+<main id="tab-audrey" class="tab-content">
+  <section class="card series-header" style="border-left:4px solid #f59e0b">
+    <h2>Diary of an AI VA — Audrey's Episodes</h2>
+    <p class="series-desc">Personal diary series. Raw, honest, day-in-the-life running 5 AI agent teams.</p>
+    <button class="btn-secondary" onclick="loadFoundation('diary-of-an-ai-va')">View Series Foundation</button>
+  </section>
+  <div id="episodes-audrey" class="episode-list"></div>
+
+  <section class="card" style="border-left:4px solid #f59e0b;margin-top:24px">
+    <h2>💡 Audrey's Content Ideas</h2>
+    <p class="series-desc">Video ideas routed from chat. Drop ideas in chat and they show up here.</p>
+    <div id="ideas-audrey" class="ideas-list"></div>
+  </section>
+
+  <section class="card" style="border-left:4px solid #f59e0b;margin-top:24px">
+    <h2>🎬 Audrey's EOD Scripts</h2>
+    <p class="series-desc">AI-generated diary scripts from Audrey's EOD reports.</p>
+    <div id="scripts-audrey" class="episode-list"></div>
+  </section>
+</main>
+
+<!-- ───── Justin Tab ───── -->
+<main id="tab-justin" class="tab-content">
+  <section class="card series-header" style="border-left:4px solid #6366f1">
+    <h2>Diary of an AI CEO — Justin's Episodes</h2>
+    <p class="series-desc">Business diary. Hiring stories, building with AI, lessons learned.</p>
+    <button class="btn-secondary" onclick="loadFoundation('diary-of-an-ai-ceo')">View Series Foundation</button>
+  </section>
+  <div id="episodes-justin-ceo" class="episode-list"></div>
+
+  <section class="card series-header" style="border-left:4px solid #10b981;margin-top:24px">
+    <h2>10X VA Training — Tutorials</h2>
+    <p class="series-desc">Structured tutorials on training teams and learning AI.</p>
+    <button class="btn-secondary" onclick="loadFoundation('10x-va-training')">View Series Foundation</button>
+  </section>
+  <div id="episodes-training" class="episode-list"></div>
+
+  <section class="card" style="border-left:4px solid #6366f1;margin-top:24px">
+    <h2>💡 Justin's Content Ideas</h2>
+    <p class="series-desc">Video ideas routed from chat. Drop ideas in chat and they show up here.</p>
+    <div id="ideas-justin" class="ideas-list"></div>
+  </section>
+
+  <section class="card" style="border-left:4px solid #6366f1;margin-top:24px">
+    <h2>🎬 Justin's EOD Scripts</h2>
+    <p class="series-desc">AI-generated diary scripts from Justin's EOD reports.</p>
+    <div id="scripts-justin" class="episode-list"></div>
+  </section>
+</main>
+
+<!-- ───── EOD Reports Tab ───── -->
+<main id="tab-eod-reports" class="tab-content">
+  <section class="card">
+    <h2>📋 End of Day Reports</h2>
+    <p class="series-desc">All EOD submissions with AI-extracted insights and generated scripts.</p>
+    <div class="eod-reports-toggle">
+      <button class="eod-filter-btn active" data-eod-filter="all">All</button>
+      <button class="eod-filter-btn" data-eod-filter="audrey">Audrey</button>
+      <button class="eod-filter-btn" data-eod-filter="justin">Justin</button>
+    </div>
+  </section>
+  <div id="eod-reports-list"></div>
+</main>
+
+<!-- ───── Chat Tab ───── -->
+<main id="tab-chat" class="tab-content">
+  <section class="card chat-card">
+    <h2>Content Assistant</h2>
+    <p class="series-desc">Chat with AI about your content — brainstorm ideas, refine scripts, get feedback.</p>
+    <div id="chat-messages" class="chat-messages"></div>
+    <div class="chat-input-row">
+      <textarea id="chat-input" class="chat-input" rows="3" placeholder="Drop content ideas, paste links, brainstorm — ideas auto-route to the right person's tab..."></textarea>
+      <button id="chat-send" class="btn-primary">Send</button>
+    </div>
+  </section>
+</main>
+
+<!-- ───── Content Modal ───── -->
+<div id="content-modal" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-body">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modal-content" class="modal-content"></div>
+  </div>
+</div>
+
+<script>
+const CURRENT_USER = "{{ user }}";
+const OTHER_USER = CURRENT_USER === "justin" ? "audrey" : "justin";
+</script>
+<script src="/static/app.js"></script>
+</body>
+</html>

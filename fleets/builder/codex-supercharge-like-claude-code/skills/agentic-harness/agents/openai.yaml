@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agentic Harness"
+  short_description: "Design and audit agent runtimes"
+  default_prompt: "Use $agentic-harness to design or evaluate an agent harness for this repo."
+policy:
+  allow_implicit_invocation: true

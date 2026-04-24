@@ -1,0 +1,52 @@
+name: AI Daily Tutor
+
+on:
+  schedule:
+    # 6:30 AM Eastern (UTC-4 summer / UTC-5 winter)
+    # Summer: 10:30 UTC | Winter: 11:30 UTC
+    # Using 10:30 UTC (adjust if you're on Pacific time — change to 13:30)
+    - cron: '30 10 * * *'
+  workflow_dispatch:  # Allow manual trigger from GitHub UI
+
+jobs:
+  run-tutor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Playwright browsers
+        run: |
+          playwright install chromium --with-deps
+        # Playwright browser posting will silently fail (no logged-in Chrome session)
+        # but social posts still appear in Slack for review
+
+      - name: Run AI Daily Tutor
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+        run: |
+          python src/tutor_main.py
+
+      - name: Upload daily report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tutor-report-${{ github.run_id }}
+          path: reports/tutor_*.json
+          retention-days: 30

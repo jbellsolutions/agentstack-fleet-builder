@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zy AI Academy — Offer & Product Spec</title>
+<style>
+  :root {
+    --teal: #0D7C66; --tealm: #12A085; --teal-l: #E8F4F1;
+    --orange: #E8651A; --orange-l: #FEF0E7;
+    --dark: #0f1724; --card: #161f2e; --card2: #1a2535;
+    --border: rgba(255,255,255,0.08);
+    --mid: rgba(255,255,255,0.65); --lt: rgba(255,255,255,0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--dark); color: #fff; padding: 48px 32px; min-height: 100vh; }
+  .page { max-width: 820px; margin: 0 auto; }
+
+  h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: -1px; margin-bottom: 8px; }
+  h1 span { color: var(--orange); }
+  .subtitle { font-size: 16px; color: var(--tealm); font-weight: 600; margin-bottom: 4px; }
+  .meta { font-size: 13px; color: var(--lt); margin-bottom: 40px; }
+
+  .callout { background: var(--card); border-radius: 12px; padding: 24px; border-left: 3px solid var(--tealm); margin: 24px 0; }
+  .callout.orange { border-left-color: var(--orange); }
+  .callout strong { color: var(--tealm); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 8px; }
+  .callout.orange strong { color: var(--orange); }
+  .callout p { font-size: 14px; color: var(--mid); line-height: 1.6; }
+
+  .section-num { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--tealm); margin-top: 48px; margin-bottom: 8px; }
+  h2 { font-size: 22px; font-weight: 800; margin-bottom: 16px; }
+  h3 { font-size: 17px; font-weight: 700; margin-top: 28px; margin-bottom: 12px; color: var(--tealm); }
+
+  p { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 12px; }
+  ul, ol { padding-left: 20px; margin-bottom: 16px; }
+  li { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 6px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; background: var(--card); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 12px 16px; text-align: left; font-size: 13px; border-bottom: 1px solid var(--border); }
+  th { color: var(--tealm); font-weight: 700; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+  td { color: var(--mid); }
+  td strong { color: #fff; }
+
+  .tier-card { background: var(--card); border-radius: 12px; padding: 24px; margin: 16px 0; border: 1px solid var(--border); }
+  .tier-card .tier-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--tealm); margin-bottom: 8px; }
+  .tier-card .price { font-size: 28px; font-weight: 900; color: var(--orange); margin-bottom: 12px; }
+  .tier-card .price span { font-size: 14px; color: var(--lt); font-weight: 400; }
+  .tier-card ul { list-style: none; padding: 0; }
+  .tier-card li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .tier-card li:last-child { border-bottom: none; }
+  .tier-card li::before { content: "\2713 "; color: var(--tealm); font-weight: 700; }
+
+  .note { background: rgba(232,101,26,0.08); border: 1px solid rgba(232,101,26,0.2); border-radius: 8px; padding: 14px 18px; font-size: 13px; color: var(--orange); margin: 16px 0; }
+
+  @media (max-width: 640px) {
+    body { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<style>
+.plan-nav{position:sticky;top:0;z-index:9999;background:#0f1724ee;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;font-family:"Segoe UI",Arial,sans-serif;}
+.plan-nav a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;font-weight:600;transition:color .15s;}
+.plan-nav a:hover{color:#12A085;}
+.plan-nav .home{color:#12A085;display:flex;align-items:center;gap:6px;}
+.plan-nav .nav-title{color:#fff;font-size:13px;font-weight:700;letter-spacing:-0.3px;}
+.plan-nav .arrows{display:flex;gap:16px;}
+@media(max-width:640px){.plan-nav .nav-title{display:none;}.plan-nav{padding:10px 16px;}}
+</style>
+<nav class="plan-nav"><a href="index.html" class="home">&larr; All Documents</a><span class="nav-title">Offer &amp; Product Spec</span><div class="arrows"><a href="welcome-kit.html">&larr; Prev</a></div></nav>
+<div class="page">
+
+<p class="subtitle">ZY AI ACADEMY</p>
+<h1>Offer & <span>Product Spec</span></h1>
+<p class="meta">AI Tutoring + Minecraft Vibe Coding for Kids &bull; Prepared for Justin &bull; April 2026</p>
+
+<div class="callout">
+  <strong>THE ONE-SENTENCE PITCH</strong>
+  <p>Zy AI Academy gives parents a done-for-you AI tutor system and a Minecraft mod-coding curriculum so their child learns math, reading, and real-world coding skills every day — while Dad spends one hour recording content with his son.</p>
+</div>
+
+<!-- 01 -->
+<p class="section-num">SECTION 01</p>
+<h2>The Vision</h2>
+
+<h3>Where This Came From</h3>
+<p>Justin's son Zion (Zy) — age 5 — already does 40 math questions and a language arts session every single day using a custom ChatGPT tutor. That tutor was built by Justin. Zy can work at a 3rd-grade math level and communicates at a 9–10-year-old level. The proof of concept is alive, and it lives in a five-year-old.</p>
+<p>Alongside that, Justin and Zy spend time building Minecraft Java Edition mods using AI coding assistants — a completely safe, hands-on introduction to vibe coding, AI agent workflows, and creative problem-solving.</p>
+<p>The goal is to take what is already working in one household and package it up so that any parent can hand it to their child and get the same result — without needing to be technical, without hiring a tutor, and without constant supervision.</p>
+
+<h3>The Two Products</h3>
+<table>
+  <tr><th>Product</th><th>Description</th></tr>
+  <tr><td><strong>AI Tutor System</strong></td><td>Done-for-you Custom GPT tutors for math and language arts. Parent installs once, child uses daily. Comes with daily habit templates, prompt packs, and a progress tracker.</td></tr>
+  <tr><td><strong>Minecraft Vibe Coding</strong></td><td>Step-by-step curriculum for building Minecraft Java mods using AI. Kids learn to use AI coding agents, debug with Claude, and ship real mods. Content-first, code-second approach.</td></tr>
+</table>
+
+<h3>The Business Model in One Paragraph</h3>
+<p>This is NOT a tutoring service. There is no live tutoring, no scheduling, no staffing. Justin records one hour of content daily (while playing Minecraft with Zy) and that content drives traffic to a productized system — a web app / dashboard — that parents buy once and use forever. Revenue comes from the initial product purchase, platform upsells, custom plans, and a tutor marketplace that runs on autopilot.</p>
+
+<!-- 02 -->
+<p class="section-num">SECTION 02</p>
+<h2>The Offer (Hormozi Framework)</h2>
+<p>Alex Hormozi defines a Grand Slam Offer as one that is so good people feel stupid saying no. It maximizes four levers: Dream Outcome, Perceived Likelihood of Achievement, Time to Result, and Effort/Sacrifice required.</p>
+
+<h3>Lever 1 — Dream Outcome</h3>
+<div class="callout">
+  <strong>WHAT PARENTS ARE ACTUALLY BUYING</strong>
+  <p>"My child is ahead of their grade level in math and reading, loves learning, and knows how to work with AI — skills that will matter their entire life. And I didn't have to sit next to them every day to make it happen."</p>
+</div>
+<p>The dream is not "an AI tutor." The dream is a child who is confident, ahead of their peers, and excited about learning — while the parent gets their time back.</p>
+
+<h3>Lever 2 — Perceived Likelihood of Achievement</h3>
+<p>Zy is the proof. A five-year-old doing 40 math problems a day and communicating at a 9–10-year-old level is not a claim — it is a demo. Every content video Justin records with Zy IS the social proof.</p>
+<ul>
+  <li>Lead every marketing asset with Zy's real progress</li>
+  <li>Show the actual ChatGPT sessions on video</li>
+  <li>Build in a "30-day results" capture moment — prompt parents to screenshot their child's progress at day 30</li>
+  <li>If tutors are added to the marketplace, show before/after for their students too</li>
+</ul>
+
+<h3>Lever 3 — Time to Result</h3>
+<div class="callout orange">
+  <strong>THE PROMISE</strong>
+  <p>"Your child completes their first AI-powered learning session today. Most kids are hooked within the first week. Results you can see in 30 days."</p>
+</div>
+
+<h3>Lever 4 — Effort / Sacrifice</h3>
+<ul>
+  <li>Parent spends 10 minutes on initial setup (guided by the web app)</li>
+  <li>Child spends 20–30 minutes per day independently (habit template included)</li>
+  <li>Parent gets a weekly progress summary automatically generated</li>
+  <li>No scheduling, no meetings, no homework battles</li>
+</ul>
+
+<h3>Risk Reversal</h3>
+<div class="callout">
+  <strong>THE GUARANTEE</strong>
+  <p>If your child doesn't complete 10 AI tutoring sessions in their first 30 days, we'll refund you in full — no questions asked. We take the risk so you don't have to.</p>
+</div>
+
+<!-- 03 -->
+<p class="section-num">SECTION 03</p>
+<h2>Pricing & Tier Structure</h2>
+
+<div class="tier-card">
+  <p class="tier-label">TIER 1 — EARLY BIRD / FOUNDING FAMILY</p>
+  <p class="price">$47 <span>one-time (Kickstarter price, normally $97)</span></p>
+  <ul>
+    <li>Full AI Tutor System (math + language arts Custom GPTs)</li>
+    <li>Minecraft Vibe Coding Starter Pack (mod #1 guided build)</li>
+    <li>Daily Habit Template + Parent Quick-Start Guide</li>
+    <li>Private founding-family community access</li>
+    <li>Lifetime access to all future updates</li>
+  </ul>
+</div>
+
+<div class="tier-card">
+  <p class="tier-label">TIER 2 — FULL SYSTEM (POST-LAUNCH)</p>
+  <p class="price">$97 <span>one-time</span></p>
+  <ul>
+    <li>Everything in Founding Family</li>
+    <li>Full Minecraft Mod Curriculum (5 guided mods)</li>
+    <li>AI Tutor Customization Workshop (video + templates)</li>
+    <li>Weekly progress email digest for parents</li>
+  </ul>
+</div>
+
+<div class="tier-card">
+  <p class="tier-label">TIER 3 — CUSTOM PLAN</p>
+  <p class="price">$297 <span>one-time</span></p>
+  <ul>
+    <li>Everything in Full System</li>
+    <li>Personalized AI tutor configuration (done-for-you, based on child's level)</li>
+    <li>1 live 30-minute onboarding call with Justin or certified partner</li>
+    <li>Custom mod project brief for your child's interests</li>
+    <li>Priority Slack/email support for 90 days</li>
+  </ul>
+</div>
+
+<div class="tier-card">
+  <p class="tier-label">TIER 4 — CERTIFIED AI TUTOR (FUTURE)</p>
+  <p class="price">$197 <span>one-time certification fee</span></p>
+  <ul>
+    <li>Get certified to set up and run Zy AI Academy systems for other families</li>
+    <li>Access to the tutor marketplace (paired with parents automatically)</li>
+    <li>Done-for-you Custom GPT tutor templates to use with students</li>
+    <li>Audrey's AI-assisted intake & interview process handles all vetting</li>
+    <li>You set your own rates — platform takes 10% per session booked</li>
+  </ul>
+</div>
+
+<div class="note">NOTE: The certification tier is a future-state product. Launch it only when inbound demand for human tutors is proven via the base product.</div>
+
+<!-- 04 -->
+<p class="section-num">SECTION 04</p>
+<h2>Launch Strategy — Kickstarter / Crowdfunding</h2>
+
+<h3>Why Crowdfunding First</h3>
+<ul>
+  <li>Validates demand before building the full product</li>
+  <li>Creates urgency (limited early-bird slots, campaign countdown)</li>
+  <li>Generates social proof and community from day one</li>
+  <li>Funds the build without outside investment</li>
+  <li>The campaign page itself is a long-form sales letter</li>
+</ul>
+
+<h3>Recommended Platform</h3>
+<table>
+  <tr><th>Platform</th><th>Best For / Notes</th></tr>
+  <tr><td><strong>Kickstarter</strong></td><td>Tech/education products — largest built-in audience. All-or-nothing model creates urgency. Best choice.</td></tr>
+  <tr><td><strong>Indiegogo</strong></td><td>More flexible (keep funds even if goal not hit). Good backup.</td></tr>
+  <tr><td><strong>Gumroad / Lemon Squeezy</strong></td><td>Direct sales, no platform risk. Use for post-launch ongoing sales.</td></tr>
+</table>
+
+<h3>Content Engine (The 1-Hour-Per-Day Rule)</h3>
+<table>
+  <tr><th>Content Type</th><th>How It Gets Made</th></tr>
+  <tr><td><strong>YouTube Long-Form</strong></td><td>Record the Minecraft session. Zy IS the demo. Raw footage to edited 10-min video.</td></tr>
+  <tr><td><strong>YouTube Shorts / TikTok</strong></td><td>Pull the best 60-second clip from the session automatically.</td></tr>
+  <tr><td><strong>Email Newsletter</strong></td><td>Beehiiv autoresponder writes a short summary of what Zy learned that day.</td></tr>
+  <tr><td><strong>Kickstarter Updates</strong></td><td>Same footage repurposed as backer updates.</td></tr>
+  <tr><td><strong>Twitter / X</strong></td><td>One insight from the day. 'Zy just learned X in 20 minutes using AI.'</td></tr>
+</table>
+
+<div class="callout orange">
+  <strong>HORMOZI CONTENT WINNER HACK</strong>
+  <p>Find the top 10% of organic content by engagement. Record a direct-to-camera CTA. Add one bridge sentence and paste it onto the winning content. Half of winning ads come from organic posts that already work.</p>
+</div>
+
+<h3>Kickstarter Campaign Structure</h3>
+<ol>
+  <li>Hook Video: 2-minute video featuring Zy doing his daily AI tutor session. No pitch. Just the kid doing the thing.</li>
+  <li>Problem Statement: 'Most parents want their kids to learn, but between work, screens, and homework battles, it never happens consistently.'</li>
+  <li>Solution: The Zy AI Academy system — show the dashboard, the Custom GPTs, the Minecraft mod workflow.</li>
+  <li>Proof: Zy's progress over 30 days. Screenshot the math levels. Show before/after.</li>
+  <li>Offer Stack: List every component with dollar values — make the value obvious.</li>
+  <li>Risk Reversal: The 30-day guarantee. Front and center.</li>
+  <li>Urgency: Founding Family pricing ends when the campaign ends.</li>
+</ol>
+
+<!-- 05 -->
+<p class="section-num">SECTION 05</p>
+<h2>Product Spec — Build Brief for Claude Code</h2>
+
+<h3>What Gets Built</h3>
+<p>A lightweight web app that serves two users: the Parent (admin) and the Child (learner). It is the home base for the AI tutor system and the Minecraft mod curriculum. Think: Duolingo meets a parent dashboard, but the AI tutor lives inside ChatGPT (not in the app itself).</p>
+
+<h3>1. Onboarding Flow (Parent Setup — 5 Steps)</h3>
+<ul>
+  <li>Step 1: Child profile (name, age, grade, learning goals)</li>
+  <li>Step 2: Skill assessment (short quiz to set math + reading baseline)</li>
+  <li>Step 3: ChatGPT tutor setup guide — generates a custom system prompt based on assessment results</li>
+  <li>Step 4: Daily habit schedule — parent picks the time slot</li>
+  <li>Step 5: First session launch — app links directly to the pre-configured ChatGPT tutor</li>
+</ul>
+
+<h3>2. Student Home Screen (Child View)</h3>
+<ul>
+  <li>Today's mission: Math session + Language Arts session + optional Minecraft mod task</li>
+  <li>Streak counter (gamified daily habit)</li>
+  <li>Big green buttons: 'Start Math Tutor', 'Start Reading Tutor', 'Open Minecraft Mod'</li>
+  <li>All buttons open the pre-configured ChatGPT Custom GPT links</li>
+</ul>
+
+<h3>3. Parent Dashboard</h3>
+<ul>
+  <li>Streak history and session log</li>
+  <li>Weekly summary email — auto-generated template (Sendgrid or Resend)</li>
+  <li>Level tracker — parent inputs current math/reading level after each month</li>
+  <li>Access to the Minecraft Mod Curriculum (PDF + video links per mod)</li>
+</ul>
+
+<h3>4. Minecraft Mod Curriculum Module</h3>
+<ul>
+  <li>5 guided mod projects, each with: overview video, AI prompt starter, step-by-step guide, and a 'share your mod' upload</li>
+  <li>Mod #1 is included in the base product. Mods 2–5 in the Full System tier.</li>
+  <li>Each mod uses Claude or ChatGPT as the coding assistant</li>
+</ul>
+
+<h3>5. AI Tutor Prompt Library (Downloadable)</h3>
+<ul>
+  <li>Math tutor system prompt (configurable by grade level)</li>
+  <li>Language arts tutor system prompt (configurable by reading level)</li>
+  <li>Homework help prompt</li>
+  <li>'Explain it like I'm 5' prompt for any subject</li>
+</ul>
+
+<h3>6. Marketplace (Future — Phase 2)</h3>
+<ul>
+  <li>Certified tutors browse available families</li>
+  <li>Audrey (AI agent) runs the intake interview for tutor applicants</li>
+  <li>Booking handled by Calendly or Cal.com embed</li>
+  <li>Payment handled by Stripe — 10% platform fee</li>
+</ul>
+<div class="note">NOT built in Phase 1. Validate demand first.</div>
+
+<h3>Tech Stack</h3>
+<table>
+  <tr><th>Layer</th><th>Recommended Tool</th></tr>
+  <tr><td><strong>Frontend</strong></td><td>Next.js (App Router) — fast, deployable to Vercel in one click</td></tr>
+  <tr><td><strong>Backend / Auth</strong></td><td>Supabase — auth, database, and storage in one</td></tr>
+  <tr><td><strong>Email</strong></td><td>Resend — simple API, great deliverability</td></tr>
+  <tr><td><strong>Payments</strong></td><td>Lemon Squeezy or Stripe</td></tr>
+  <tr><td><strong>Hosting</strong></td><td>Vercel — free tier, instant deploys</td></tr>
+  <tr><td><strong>AI (tutor)</strong></td><td>ChatGPT Custom GPTs — zero AI infrastructure cost</td></tr>
+  <tr><td><strong>Minecraft curriculum</strong></td><td>Static pages + embedded YouTube + downloadable PDFs</td></tr>
+</table>
+
+<div class="callout">
+  <strong>BUILD THIS FIRST — KICKSTARTER MVP</strong>
+  <p>Onboarding flow (5 steps) &rarr; Student Home Screen &rarr; Parent Dashboard (session log + streak) &rarr; Prompt Library download page. That is it. Everything else is post-launch.</p>
+</div>
+
+<!-- 06 -->
+<p class="section-num">SECTION 06</p>
+<h2>What Justin Does NOT Build</h2>
+<table>
+  <tr><th>Do NOT Build</th><th>Why</th></tr>
+  <tr><td><strong>Live tutoring service</strong></td><td>Requires staffing, scheduling, and time. Kills the 1-hour/day model.</td></tr>
+  <tr><td><strong>Custom AI model</strong></td><td>ChatGPT Custom GPTs are free, work great, and require zero infrastructure.</td></tr>
+  <tr><td><strong>Mobile app</strong></td><td>Web app works on any device. App store approval adds weeks of delay.</td></tr>
+  <tr><td><strong>Tutor marketplace (Phase 1)</strong></td><td>Validate product demand first.</td></tr>
+  <tr><td><strong>Business opportunity pitch</strong></td><td>That is a different product with different compliance requirements.</td></tr>
+  <tr><td><strong>Certification program (Phase 1)</strong></td><td>Only after 100+ paying customers.</td></tr>
+</table>
+
+<div class="callout orange">
+  <strong>THE SIMPLICITY TEST</strong>
+  <p>Before adding any feature, ask: 'Does this require Justin to do more than 1 hour per day?' If yes, cut it.</p>
+</div>
+
+<!-- 07 -->
+<p class="section-num">SECTION 07</p>
+<h2>Protecting Zy (Non-Negotiable Guidelines)</h2>
+<ul>
+  <li>No full-face close-ups used in paid ads. Organic content only.</li>
+  <li>No commenting on Zy's intelligence, appearance, or comparing him to other kids.</li>
+  <li>Sessions filmed only during natural play — never 'perform for the camera' moments.</li>
+  <li>Zy can opt out of being filmed at any time. Dad follows the kid's lead.</li>
+  <li>No personally identifying information shared (school name, location, last name).</li>
+  <li>Content focus is always on the SYSTEM, not on Zy as a prodigy.</li>
+  <li>Privacy policy explicitly states no child data is stored beyond the parent-entered profile.</li>
+</ul>
+<p>The goal is for Zy to look back on this someday and feel proud, not exposed. Keep it fun. Keep it his.</p>
+
+<!-- 08 -->
+<p class="section-num">SECTION 08</p>
+<h2>Next Actions — In Order</h2>
+<ol>
+  <li>Record a 2-minute 'proof video' of Zy doing his daily AI tutor session. No script.</li>
+  <li>Set up a Kickstarter pre-launch page with email capture. Goal: 50 emails before launch.</li>
+  <li>Hand this document to Claude Code: 'Build the Zy AI Academy MVP as described in Section 05.'</li>
+  <li>Create the Math Tutor and Language Arts Custom GPTs in ChatGPT.</li>
+  <li>Film Mod #1 walkthrough with Zy.</li>
+  <li>Launch Kickstarter campaign. Set goal at $2,000.</li>
+  <li>Post one piece of content per day for 30 days.</li>
+  <li>At 100 backers — add the Custom Plan upsell email to all backers.</li>
+</ol>
+
+<div class="callout">
+  <strong>THE NORTH STAR</strong>
+  <p>One hour a day with Zy. Everything else runs itself. If something requires more than that, it doesn't belong in this business yet.</p>
+</div>
+
+</div>
+</body>
+</html>

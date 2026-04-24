@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""
+Example code-based grader for {{PROJECT_NAME}} evals.
+
+A grader receives the workspace path as its first argument and checks
+the state of the environment after the agent has run. It prints a score
+(0.0 to 1.0) as the last line of stdout.
+
+Usage:
+    python grader-example.py /path/to/workspace
+
+Scoring:
+    1.0 = fully correct
+    0.5 = partially correct (some criteria met)
+    0.0 = incorrect or broken
+"""
+
+import subprocess
+import sys
+from pathlib import Path
+
+
+def grade(workspace: Path) -> float:
+    """
+    Grade the agent's work in the given workspace.
+
+    Customize the checks below for your specific eval task.
+    """
+    score = 0.0
+    checks_passed = 0
+    total_checks = 0
+
+    # ---- Check 1: Expected file exists ----
+    total_checks += 1
+    expected_file = workspace / "{{EXPECTED_FILE_PATH}}"
+    if expected_file.exists():
+        checks_passed += 1
+        print(f"PASS: {expected_file.name} exists")
+    else:
+        print(f"FAIL: {expected_file.name} not found")
+
+    # ---- Check 2: File contains expected content ----
+    total_checks += 1
+    if expected_file.exists():
+        content = expected_file.read_text()
+        if "{{EXPECTED_CONTENT}}" in content:
+            checks_passed += 1
+            print(f"PASS: Expected content found in {expected_file.name}")
+        else:
+            print(f"FAIL: Expected content not found in {expected_file.name}")
+    else:
+        print(f"FAIL: Cannot check content -- file missing")
+
+    # ---- Check 3: Tests pass ----
+    total_checks += 1
+    test_result = subprocess.run(
+        ["{{TEST_CMD}}"],
+        shell=True,
+        cwd=workspace,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    if test_result.returncode == 0:
+        checks_passed += 1
+        print("PASS: Tests pass")
+    else:
+        print(f"FAIL: Tests failed")
+        # Print first few lines of test output for debugging
+        for line in test_result.stdout.split("\n")[:10]:
+            print(f"  | {line}")
+
+    # ---- Check 4: Lint passes ----
+    total_checks += 1
+    lint_result = subprocess.run(
+        ["{{LINT_CMD}}"],
+        shell=True,
+        cwd=workspace,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    if lint_result.returncode == 0:
+        checks_passed += 1
+        print("PASS: Lint clean")
+    else:
+        print("FAIL: Lint errors")
+
+    # ---- Check 5: No regressions (existing tests still pass) ----
+    total_checks += 1
+    regression_result = subprocess.run(
+        ["{{TEST_CMD}}"],
+        shell=True,
+        cwd=workspace,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    if regression_result.returncode == 0:
+        checks_passed += 1
+        print("PASS: No regressions")
+    else:
+        print("FAIL: Regressions detected")
+
+    # ---- Compute final score ----
+    if total_checks > 0:
+        score = round(checks_passed / total_checks, 2)
+
+    print(f"\nResult: {checks_passed}/{total_checks} checks passed")
+    return score
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print(f"Usage: {sys.argv[0]} <workspace_path>")
+        sys.exit(1)
+
+    workspace = Path(sys.argv[1])
+    if not workspace.is_dir():
+        print(f"Workspace not found: {workspace}")
+        sys.exit(1)
+
+    final_score = grade(workspace)
+    # The harness reads the last line as the score
+    print(final_score)

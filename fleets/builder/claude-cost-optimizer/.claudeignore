@@ -1,0 +1,74 @@
+# Claude Cost Optimizer — .claudeignore
+# This file is the TEMPLATE. The agent will copy it to your project.
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+
+# Lock files (massive token waste — often 50,000+ tokens each)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+uv.lock
+poetry.lock
+Gemfile.lock
+composer.lock
+
+# Version control
+.git/
+
+# Test coverage reports
+coverage/
+.nyc_output/
+htmlcov/
+
+# Cache directories
+.cache/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Binary/media
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.svg
+*.ico
+*.woff
+*.woff2
+*.ttf
+*.eot
+*.otf
+*.mp4
+*.mp3
+*.pdf
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Generated docs
+docs/_build/
+site/

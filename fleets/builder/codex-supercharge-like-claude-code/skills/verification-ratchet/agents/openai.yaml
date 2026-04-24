@@ -1,0 +1,6 @@
+interface:
+  display_name: "Verification Ratchet"
+  short_description: "Select and enforce proof of correctness"
+  default_prompt: "Use $verification-ratchet to choose the strongest verification path for this task."
+policy:
+  allow_implicit_invocation: true

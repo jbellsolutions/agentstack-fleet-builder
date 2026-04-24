@@ -1,0 +1,6 @@
+interface:
+  display_name: "Project Memory Ratchet"
+  short_description: "Build persistent repo memory and rules"
+  default_prompt: "Use $project-memory-ratchet to create or tighten persistent project memory for this codebase."
+policy:
+  allow_implicit_invocation: true

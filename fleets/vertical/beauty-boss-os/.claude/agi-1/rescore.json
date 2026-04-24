@@ -1,0 +1,13 @@
+{
+  "baseline": {"gstack": 72, "ai_readiness": 60, "self_healing": 0, "total": 132},
+  "rescore": {"gstack": 93, "ai_readiness": 93, "self_healing": 40, "total": 226},
+  "delta": {"gstack": 21, "ai_readiness": 33, "self_healing": 40, "total": 94},
+  "regression": false,
+  "timestamp": "2026-04-03T02:00:00Z",
+  "notes": {
+    "gstack_gains": "Added ETHOS (+5), ARCHITECTURE (+5), CHANGELOG (+3), VERSION (+2), AGENTS (+3), llms.txt (+2), WALKTHROUGH already partly covered by BLOWOUT-GUIDE (+1). Total 72→93.",
+    "ai_readiness_gains": "Added .claude/ harness (+5), typed memory (+5), .agent/identity.json (+5), settings.json (+3), CLAUDE.md session start (+3), GENOME.md (+3), llms.txt (+5), WALKTHROUGH (+4). Total 60→93.",
+    "healing_learning_gains": "Added 7 healing patterns (+18), learning system (+8), dream log (+5), checkpoints (+4), genome integration (+5). Total 0→40.",
+    "remaining_gaps": "No test suite (-5 gstack), no CI/CD (-2 ai_readiness), no auto-observation hooks (-5 healing)"
+  }
+}

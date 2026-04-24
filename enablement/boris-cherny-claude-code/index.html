@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn Claude Code From Its Creator</title>
+    <meta
+      name="description"
+      content="The exact setup, workflows, and best practices from Boris Cherny, the creator of Claude Code — packaged as a full course with a drop-in setup."
+    />
+    <meta property="og:title" content="Learn Claude Code From Its Creator" />
+    <meta
+      property="og:description"
+      content="17 modules covering Boris Cherny's personal Claude Code practices — parallel sessions, verification loops, custom agents, worktrees, hooks, and the compounding CLAUDE.md flywheel."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark"></span>
+          <div>
+            <p class="eyebrow">Masterclass</p>
+            <p class="brand-name">Boris Cherny's Claude Code</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#benefits">Benefits</a>
+          <a href="#curriculum">Curriculum</a>
+          <a href="#setup">Setup</a>
+          <button class="nav-button hidden" id="logout-button" type="button">Log Out</button>
+        </nav>
+      </header>
+
+      <main>
+        <!-- ===== AUTH / LANDING VIEW ===== -->
+        <section class="auth-shell reveal" id="auth-view">
+          <div class="auth-copy">
+            <p class="eyebrow" id="hero-kicker">Boris Cherny's Masterclass</p>
+            <h1 id="hero-title">Learn Claude Code From Its Creator</h1>
+            <p class="hero-headline" id="hero-headline"></p>
+            <p class="hero-subheadline" id="hero-subheadline"></p>
+            <div class="stat-ribbon" id="stat-ribbon"></div>
+
+            <div class="marketing-grid" id="benefits">
+              <article class="marketing-card">
+                <p class="card-label">What This Is</p>
+                <h2>A course built from the creator's own practices.</h2>
+                <p>
+                  Not generic AI tips. This is the exact setup, workflows, and best practices
+                  that Boris Cherny — who built Claude Code at Anthropic — uses every day.
+                  Packaged as a 17-module course with a drop-in configuration.
+                </p>
+              </article>
+              <article class="marketing-card">
+                <p class="card-label">Why It Works</p>
+                <h2>Verification loops that 2-3x the quality of every output.</h2>
+                <p>
+                  Boris's #1 principle: give Claude a way to verify its work. Combined with
+                  Plan Mode, custom agents, and the compounding CLAUDE.md flywheel, these practices
+                  dramatically improve output quality and reduce iteration cycles.
+                </p>
+              </article>
+            </div>
+
+            <section class="audience-panel">
+              <div>
+                <p class="section-kicker">Who It Is For</p>
+                <div class="pill-list" id="audience-list"></div>
+              </div>
+              <div>
+                <p class="section-kicker">What You Will Be Able To Do</p>
+                <div class="check-list" id="outcome-list"></div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="login-card">
+            <div class="login-hero-block">
+              <div class="hero-icon">&#x2318;</div>
+              <h3>Learn From the Source</h3>
+              <p>17 modules &middot; 72+ tips &middot; Drop-in setup</p>
+            </div>
+            <div class="login-copy">
+              <p class="section-kicker" id="login-title">Member Login</p>
+              <h2>Enter the course portal.</h2>
+              <p id="login-subheadline">
+                Use any email and password to access the full course library.
+              </p>
+            </div>
+            <form id="login-form" class="login-form">
+              <label class="field">
+                <span>Email</span>
+                <input id="email" type="email" name="email" placeholder="you@company.com" required />
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <input
+                  id="password"
+                  type="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  required
+                />
+              </label>
+              <label class="remember-row">
+                <input type="checkbox" checked />
+                <span>Remember this device</span>
+              </label>
+              <button class="button button-primary button-full" type="submit">Enter Course</button>
+              <p class="form-note" id="login-feedback">
+                Use any valid email and password to enter the course portal.
+              </p>
+            </form>
+          </aside>
+        </section>
+
+        <!-- ===== PORTAL VIEW (after login) ===== -->
+        <section class="portal hidden" id="portal-view">
+          <div class="portal-hero reveal">
+            <div>
+              <p class="eyebrow">Course Dashboard</p>
+              <h2 id="portal-title">Welcome to the course.</h2>
+              <p class="portal-copy">
+                Work through the modules in order. Each one covers a specific aspect of
+                Boris Cherny's Claude Code setup. Use the checklist under each lesson
+                to track what you have learned.
+              </p>
+              <p class="portal-copy" id="portal-progress" style="font-weight: 800; margin-top: 12px;"></p>
+            </div>
+            <div class="portal-card">
+              <p class="section-kicker">Progress Path</p>
+              <p class="portal-stat">Beginner &rarr; Boris-Level</p>
+              <p class="portal-small">
+                From first install to running 10-15 parallel sessions with custom agents,
+                worktrees, hooks, and MCP integrations.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quote -->
+          <div class="quote-panel reveal">
+            <blockquote>
+              &ldquo;Give Claude a way to verify its work. If Claude has that feedback loop,
+              it will 2-3x the quality of the final result.&rdquo;
+            </blockquote>
+            <cite>&mdash; Boris Cherny, creator of Claude Code</cite>
+          </div>
+
+          <!-- Curriculum -->
+          <section class="curriculum reveal" id="curriculum">
+            <div class="section-header">
+              <p class="section-kicker">Full Curriculum</p>
+              <h2>17 modules from the person who built Claude Code.</h2>
+              <p>
+                Each module includes the key insight, a detailed explanation, and a checklist
+                of what you should now understand. Check items off as you go.
+              </p>
+            </div>
+            <div class="module-stack" id="module-grid"></div>
+          </section>
+
+          <!-- Setup -->
+          <section class="setup-section reveal" id="setup">
+            <div class="section-header">
+              <p class="section-kicker">Drop-In Setup</p>
+              <h2>Install Boris's configuration into any project.</h2>
+              <p>
+                The setup includes agents, commands, hooks, permissions, and a CLAUDE.md
+                template — all ready to use. Run one command and the full setup is in your project.
+              </p>
+            </div>
+
+            <div class="setup-grid">
+              <div class="setup-card">
+                <h3>5 Custom Agents</h3>
+                <ul>
+                  <li>code-reviewer — Multi-agent PR review</li>
+                  <li>build-validator — Typecheck, lint, test, build</li>
+                  <li>code-simplifier — Post-implementation cleanup</li>
+                  <li>verify-app — E2E verification</li>
+                  <li>worktree-worker — Isolated parallel worker</li>
+                </ul>
+              </div>
+              <div class="setup-card">
+                <h3>4 Slash Commands</h3>
+                <ul>
+                  <li>/commit-push-pr — One-command ship</li>
+                  <li>/babysit — Auto-address PR reviews</li>
+                  <li>/feature-dev — Planning-first workflow</li>
+                  <li>/techdebt — Find and fix duplication</li>
+                </ul>
+              </div>
+              <div class="setup-card">
+                <h3>Hooks & Permissions</h3>
+                <ul>
+                  <li>PostToolUse auto-format on every edit</li>
+                  <li>Pre-allowed safe commands (test, lint, build)</li>
+                  <li>Slack MCP server pre-configured</li>
+                  <li>Path-scoped edit permissions</li>
+                </ul>
+              </div>
+              <div class="setup-card">
+                <h3>CLAUDE.md Template</h3>
+                <ul>
+                  <li>Development workflow steps baked in</li>
+                  <li>Core principles as instructions</li>
+                  <li>Corrections log ready to use</li>
+                  <li>Customizable for any project or team</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="code-block">
+              <span class="comment"># Clone the repo</span><br>
+              <span class="cmd">git clone https://github.com/jbellsolutions/boris-cherny-claude-code.git</span><br><br>
+              <span class="comment"># Install into your project</span><br>
+              <span class="cmd">cd boris-cherny-claude-code && ./setup/install.sh /path/to/your/project</span><br><br>
+              <span class="comment"># Or install globally</span><br>
+              <span class="cmd">./setup/install.sh --global</span><br><br>
+              <span class="comment"># Open Claude Code — everything is ready</span><br>
+              <span class="cmd">claude</span>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-links">
+          <a href="https://github.com/jbellsolutions/boris-cherny-claude-code">GitHub Repo</a>
+          <a href="https://howborisusesclaudecode.com/">howborisusesclaudecode.com</a>
+          <a href="https://x.com/bcherny">Boris Cherny on X</a>
+          <a href="https://every.to/podcast/how-to-use-claude-code-like-the-people-who-built-it">Every.to Podcast</a>
+        </div>
+        <p>Based on Boris Cherny's public tips, talks, and posts. Not affiliated with Anthropic.</p>
+      </footer>
+    </div>
+  </body>
+</html>

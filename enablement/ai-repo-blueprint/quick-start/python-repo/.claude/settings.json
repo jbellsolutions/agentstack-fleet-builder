@@ -1,0 +1,29 @@
+{
+  "_instructions": "Copy this file to .claude/settings.json in your project root",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ruff check --fix {{filePath}} 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pip install*)",
+      "Bash(pytest*)",
+      "Bash(ruff*)",
+      "Bash(python*)",
+      "Bash(git status)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git add*)",
+      "Bash(git commit*)"
+    ]
+  }
+}

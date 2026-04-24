@@ -1,0 +1,19 @@
+{
+  "project": "{{Project Name}}",
+  "updated": "2026-03-28",
+  "features": [
+    {
+      "id": "F001",
+      "category": "core",
+      "name": "Example Feature",
+      "description": "Replace with your first feature",
+      "status": "not_started",
+      "steps": [
+        {"step": "Design the interface", "status": "not_started"},
+        {"step": "Implement core logic", "status": "not_started"},
+        {"step": "Write tests", "status": "not_started"},
+        {"step": "Verify end-to-end", "status": "not_started"}
+      ]
+    }
+  ]
+}

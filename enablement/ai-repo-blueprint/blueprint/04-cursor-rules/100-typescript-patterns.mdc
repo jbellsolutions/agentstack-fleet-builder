@@ -1,0 +1,94 @@
+---
+description: TypeScript and React coding patterns
+globs:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/tsconfig*.json"
+---
+
+# TypeScript Patterns
+
+## Strict Mode
+
+- Always use `strict: true` in tsconfig. No exceptions.
+- Never use `any`. Use `unknown` when the type is truly unknown, then narrow.
+- Never use `@ts-ignore`. Use `@ts-expect-error` with a comment explaining why.
+
+## Interfaces and Types
+
+- Use `interface` for object shapes that might be extended.
+- Use `type` for unions, intersections, and computed types.
+- Prefix interfaces with `I` only if the project already does. Otherwise, don't.
+- Export types from the file that defines them.
+
+```typescript
+interface UserProfile {
+  id: string;
+  email: string;
+  name: string;
+  createdAt: Date;
+}
+
+type UserRole = "admin" | "member" | "viewer";
+```
+
+## Async/Await
+
+- Always use async/await over raw Promises and .then() chains.
+- Handle errors with try/catch at the call site, not with .catch().
+- Avoid fire-and-forget async calls. Unhandled rejections crash Node.
+- Use `Promise.all()` for independent concurrent operations.
+- Use `Promise.allSettled()` when you need results even if some fail.
+
+```typescript
+async function loadDashboard(userId: string): Promise<Dashboard> {
+  const [profile, orders, notifications] = await Promise.all([
+    fetchProfile(userId),
+    fetchOrders(userId),
+    fetchNotifications(userId),
+  ]);
+  return { profile, orders, notifications };
+}
+```
+
+## React Conventions
+
+- Function components only. No class components.
+- Props interface goes directly above the component.
+- Use named exports, not default exports.
+- Keep components under 100 lines. Extract subcomponents when they grow.
+- Custom hooks go in a `hooks/` directory or co-located with the feature.
+
+```tsx
+interface UserCardProps {
+  user: UserProfile;
+  onEdit: (userId: string) => void;
+}
+
+export function UserCard({ user, onEdit }: UserCardProps) {
+  return (
+    <div>
+      <h3>{user.name}</h3>
+      <button onClick={() => onEdit(user.id)}>Edit</button>
+    </div>
+  );
+}
+```
+
+## Error Handling
+
+- Create specific error classes for domain errors.
+- Use discriminated unions for result types when exceptions don't fit.
+- Validate external data at boundaries (API responses, user input, env vars).
+
+```typescript
+type Result<T> =
+  | { ok: true; data: T }
+  | { ok: false; error: string };
+```
+
+## Imports
+
+- Use absolute imports configured via tsconfig `paths`.
+- Group imports: external packages, then internal modules, then relative files.
+- No circular imports. If two modules import each other, extract shared types.

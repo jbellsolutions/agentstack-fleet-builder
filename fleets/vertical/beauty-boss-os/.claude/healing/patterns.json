@@ -1,0 +1,58 @@
+[
+  {
+    "id": "missing-client-config",
+    "description": "Agent run fails because client config doesn't exist",
+    "trigger": "Client config not found",
+    "fix": "Run the setup wizard: say 'set me up' to populate CLIENT_CONFIG.md",
+    "confidence": 1.0,
+    "source": "genome"
+  },
+  {
+    "id": "placeholder-in-delivery",
+    "description": "Template placeholder {{ not replaced in client deliverable",
+    "trigger": "{{ found in outputs/ directory",
+    "fix": "Check CLIENT_CONFIG.md — a field is likely empty. Re-run setup or manually populate.",
+    "confidence": 0.9,
+    "source": "genome"
+  },
+  {
+    "id": "blowout-env-missing",
+    "description": "Blowout cycle fails because .env file not configured",
+    "trigger": "API key not found or ANTHROPIC_API_KEY undefined",
+    "fix": "Run 'set up my Boss Blowout' to configure API keys in blowout/config/.env",
+    "confidence": 1.0,
+    "source": "local"
+  },
+  {
+    "id": "blowout-no-competitors",
+    "description": "Research phase fails because no competitors configured",
+    "trigger": "research-config.json has empty competitors array",
+    "fix": "Say 'update my competitors' to add 3-5 beauty businesses to research",
+    "confidence": 0.95,
+    "source": "local"
+  },
+  {
+    "id": "blowout-brand-voice-empty",
+    "description": "Generated content sounds generic because brand voice files are placeholder",
+    "trigger": "blowout/brand-voice/ files contain placeholder comments only",
+    "fix": "Run 'set up my Boss Blowout' to auto-generate brand voice from Beauty OS config",
+    "confidence": 0.9,
+    "source": "local"
+  },
+  {
+    "id": "node-python-bridge-json-parse",
+    "description": "Node child_process calling Python publisher fails on non-JSON stdout",
+    "trigger": "JSON.parse fails on publisher output with 'Unexpected token' error",
+    "fix": "Ensure Python script only outputs JSON.dumps() to stdout. Use stderr for debug logging.",
+    "confidence": 0.85,
+    "source": "genome"
+  },
+  {
+    "id": "publisher-chrome-profile-missing",
+    "description": "Auto-publishing fails because Chrome profile path is invalid",
+    "trigger": "Browser Use cannot find Chrome profile or session cookies",
+    "fix": "Check blowout/config/publish-config.json chrome_profile_path. Must point to an actual Chrome profile with logged-in social accounts.",
+    "confidence": 0.9,
+    "source": "local"
+  }
+]

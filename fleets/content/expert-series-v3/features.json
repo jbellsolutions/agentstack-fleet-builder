@@ -1,0 +1,56 @@
+{
+  "project": "expert-series-v3",
+  "updated": "2026-03-28",
+  "features": [
+    {
+      "name": "titans-council",
+      "description": "18-agent copywriter council producing positioning and GTM strategy through 3 deliberation rounds",
+      "status": "complete"
+    },
+    {
+      "name": "quality-gate",
+      "description": "3-agent quality gate (Creator 91/100, Critic 82/100, Approver APPROVED WITH REVISIONS) with 11 fixes applied",
+      "status": "complete"
+    },
+    {
+      "name": "individual-takes",
+      "description": "18 independent copywriter agent analyses of the Expert Series offer",
+      "status": "complete"
+    },
+    {
+      "name": "content-multiplier",
+      "description": "Up to 32 content pieces generated from the approved council output",
+      "status": "not-started"
+    },
+    {
+      "name": "four-engine-method",
+      "description": "Core mechanism architecture: extraction (Genius Tap), positioning (Titans Council), outbound (Cold Email Agent), authority (LinkedIn Autopilot)",
+      "status": "complete"
+    },
+    {
+      "name": "genius-tap-positioning",
+      "description": "Standalone entry product ($500) positioned as Engine 1 of the Expert Series",
+      "status": "complete"
+    },
+    {
+      "name": "expert-mode-upsell",
+      "description": "CEO-level AI coaching product defined as the Expert Series upsell path",
+      "status": "complete"
+    },
+    {
+      "name": "g-stack-audit",
+      "description": "Repository analysis and audit report card (38/100 raw, content A-)",
+      "status": "complete"
+    },
+    {
+      "name": "skills-pipeline",
+      "description": "8 operational skill definitions for pipeline commands (rerun, export, customize, review, setup, add-client, run-pipeline, run-content-multiplier)",
+      "status": "complete"
+    },
+    {
+      "name": "ai-readiness-infrastructure",
+      "description": "AGI-1 self-healing, self-learning, and multi-AI-tool readiness (AGENTS.md, GEMINI.md, llms.txt, .claude/, .cursor/)",
+      "status": "complete"
+    }
+  ]
+}

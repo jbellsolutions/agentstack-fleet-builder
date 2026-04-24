@@ -1,0 +1,334 @@
+{
+  "name": "RemoveNews - HubSpot Lead Sync",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hubspot-sync",
+        "responseMode": "onReceived",
+        "responseData": "allEntries",
+        "options": {}
+      },
+      "id": "webhook-hubspot",
+      "name": "Webhook - Lead Data",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "webhookId": "hubspot-sync-webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.HUBSPOT_ACCESS_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"filterGroups\": [\n    {\n      \"filters\": [\n        {\n          \"propertyName\": \"email\",\n          \"operator\": \"EQ\",\n          \"value\": \"{{ $json.body.email }}\"\n        }\n      ]\n    }\n  ],\n  \"properties\": [\"email\", \"firstname\", \"lastname\", \"source\", \"article_url\"]\n}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "hubspot-search-contact",
+      "name": "HubSpot - Search Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "contact-exists",
+              "leftValue": "={{ $json.total }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-contact-exists",
+      "name": "IF - Contact Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [710, 300]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.hubapi.com/crm/v3/objects/contacts/{{ $('HubSpot - Search Contact').item.json.results[0].id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.HUBSPOT_ACCESS_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"properties\": {\n    \"article_url\": \"{{ $('Webhook - Lead Data').item.json.body.articleUrl }}\",\n    \"removal_reasons\": \"{{ $('Webhook - Lead Data').item.json.body.reasons }}\",\n    \"opted_into_followup\": \"{{ $('Webhook - Lead Data').item.json.body.optedIntoFollowup }}\",\n    \"submission_id\": \"{{ $('Webhook - Lead Data').item.json.body.submissionId }}\",\n    \"lead_source\": \"removenews\",\n    \"last_submission_date\": \"{{ new Date().toISOString() }}\"\n  }\n}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "hubspot-update-contact",
+      "name": "HubSpot - Update Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 180]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.HUBSPOT_ACCESS_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"properties\": {\n    \"email\": \"{{ $('Webhook - Lead Data').item.json.body.email }}\",\n    \"firstname\": \"{{ $('Webhook - Lead Data').item.json.body.name.split(' ')[0] }}\",\n    \"lastname\": \"{{ $('Webhook - Lead Data').item.json.body.name.split(' ').slice(1).join(' ') }}\",\n    \"lead_source\": \"removenews\",\n    \"article_url\": \"{{ $('Webhook - Lead Data').item.json.body.articleUrl }}\",\n    \"removal_reasons\": \"{{ $('Webhook - Lead Data').item.json.body.reasons }}\",\n    \"opted_into_followup\": \"{{ $('Webhook - Lead Data').item.json.body.optedIntoFollowup }}\",\n    \"submission_id\": \"{{ $('Webhook - Lead Data').item.json.body.submissionId }}\",\n    \"last_submission_date\": \"{{ new Date().toISOString() }}\"\n  }\n}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "hubspot-create-contact",
+      "name": "HubSpot - Create Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/deals",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.HUBSPOT_ACCESS_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"properties\": {\n    \"dealname\": \"RemoveNews - {{ $('Webhook - Lead Data').item.json.body.name }} - Article Removal\",\n    \"pipeline\": \"{{$env.HUBSPOT_PIPELINE_ID}}\",\n    \"dealstage\": \"{{$env.HUBSPOT_DEALSTAGE_NEW}}\",\n    \"amount\": \"500\",\n    \"description\": \"Article removal request for: {{ $('Webhook - Lead Data').item.json.body.articleUrl }}\",\n    \"lead_source\": \"removenews\"\n  }\n}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "hubspot-create-deal",
+      "name": "HubSpot - Create Deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1170, 300]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.hubapi.com/crm/v3/objects/deals/{{ $json.id }}/associations/contacts/{{ $('IF - Contact Exists?').outputIndex === 0 ? $('HubSpot - Search Contact').item.json.results[0].id : $('HubSpot - Create Contact').item.json.id }}/deal_to_contact",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.HUBSPOT_ACCESS_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "hubspot-associate-deal",
+      "name": "HubSpot - Associate Deal to Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1400, 300]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{$env.APP_URL}}/api/lead/{{ $('Webhook - Lead Data').item.json.body.leadId }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.APP_INTERNAL_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hubspot_contact_id\": \"{{ $('IF - Contact Exists?').outputIndex === 0 ? $('HubSpot - Search Contact').item.json.results[0].id : $('HubSpot - Create Contact').item.json.id }}\",\n  \"hubspot_deal_id\": \"{{ $('HubSpot - Create Deal').item.json.id }}\",\n  \"hubspot_synced\": true\n}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "callback-update-lead",
+      "name": "Callback - Update Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1630, 300]
+    }
+  ],
+  "connections": {
+    "Webhook - Lead Data": {
+      "main": [
+        [
+          {
+            "node": "HubSpot - Search Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot - Search Contact": {
+      "main": [
+        [
+          {
+            "node": "IF - Contact Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Contact Exists?": {
+      "main": [
+        [
+          {
+            "node": "HubSpot - Update Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HubSpot - Create Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot - Update Contact": {
+      "main": [
+        [
+          {
+            "node": "HubSpot - Create Deal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot - Create Contact": {
+      "main": [
+        [
+          {
+            "node": "HubSpot - Create Deal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot - Create Deal": {
+      "main": [
+        [
+          {
+            "node": "HubSpot - Associate Deal to Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot - Associate Deal to Contact": {
+      "main": [
+        [
+          {
+            "node": "Callback - Update Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "RemoveNews",
+      "createdAt": "2026-04-03T00:00:00.000Z",
+      "updatedAt": "2026-04-03T00:00:00.000Z"
+    },
+    {
+      "name": "Production",
+      "createdAt": "2026-04-03T00:00:00.000Z",
+      "updatedAt": "2026-04-03T00:00:00.000Z"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2026-04-03T00:00:00.000Z",
+  "versionId": "1"
+}

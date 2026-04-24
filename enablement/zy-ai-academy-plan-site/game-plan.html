@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zy AI Academy — 90-Day Game Plan</title>
+<style>
+  :root {
+    --teal: #0D7C66; --teal-l: #E8F4F1; --teal-m: #12A085;
+    --orange: #E8651A; --orange-l: #FEF0E7;
+    --dark: #1A1A2E; --mid: #444; --lt: #777; --rule: #E2E8F0; --bg: #F7F9FB; --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--mid); }
+
+  /* NAV */
+  nav { background: var(--dark); padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 99; }
+  nav .logo { color: #fff; font-size: 16px; font-weight: 800; }
+  nav .logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { color: rgba(255,255,255,0.5); font-size: 13px; text-decoration: none; font-weight: 600; }
+  .nav-links a:hover { color: #fff; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--dark), #0D2E26); padding: 64px 40px; text-align: center; }
+  .hero .badge { display: inline-block; background: var(--orange); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 4px 14px; border-radius: 100px; margin-bottom: 20px; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(28px, 4.5vw, 48px); font-weight: 900; color: #fff; line-height: 1.1; max-width: 700px; margin: 0 auto 14px; letter-spacing: -1px; }
+  .hero h1 em { color: var(--orange); font-style: normal; }
+  .hero .sub { font-size: 17px; color: rgba(255,255,255,0.6); max-width: 560px; margin: 0 auto; }
+
+  /* SECTION */
+  .section { padding: 64px 40px; }
+  .section.alt { background: var(--white); }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+  h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 900; color: var(--dark); line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.5px; }
+  h2 em { color: var(--orange); font-style: normal; }
+  .lead { font-size: 16px; color: var(--lt); max-width: 660px; margin-bottom: 36px; line-height: 1.6; }
+  .rule { border: none; border-top: 1px solid var(--rule); margin: 48px 0; }
+
+  /* TIMELINE */
+  .timeline { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  @media(max-width:680px){ .timeline { grid-template-columns: 1fr; } }
+  .phase { background: var(--bg); border: 1px solid var(--rule); border-radius: 14px; padding: 24px; border-top: 4px solid var(--teal); }
+  .phase.p2 { border-top-color: var(--orange); }
+  .phase.p3 { border-top-color: var(--dark); }
+  .phase .phase-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+  .phase.p2 .phase-label { color: var(--orange); }
+  .phase.p3 .phase-label { color: var(--dark); }
+  .phase h3 { font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
+  .phase ul { list-style: none; }
+  .phase ul li { font-size: 13px; color: var(--mid); padding: 6px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 8px; align-items: flex-start; }
+  .phase ul li:last-child { border-bottom: none; }
+  .phase ul li .day { font-size: 11px; font-weight: 700; color: var(--lt); min-width: 36px; padding-top: 1px; }
+
+  /* REDDIT SECTION */
+  .reddit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:640px){ .reddit-grid { grid-template-columns: 1fr; } }
+  .sub-card {
+    background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: box-shadow 0.15s;
+  }
+  .sub-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+  .sub-card .sub-header { display: flex; align-items: center; gap: 10px; }
+  .sub-card .sub-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .sub-card .sub-name a { font-size: 15px; font-weight: 800; color: var(--dark); text-decoration: none; }
+  .sub-card .sub-name a:hover { color: var(--teal); }
+  .sub-card .sub-members { font-size: 12px; color: var(--lt); }
+  .sub-card .sub-why { font-size: 13px; color: var(--mid); line-height: 1.5; }
+  .sub-card .sub-angle { background: var(--teal-l); border-radius: 8px; padding: 10px 12px; }
+  .sub-card .sub-angle .angle-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+  .sub-card .sub-angle .angle-text { font-size: 13px; color: var(--dark); font-style: italic; line-height: 1.4; }
+  .sub-card .priority { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 100px; }
+  .pri-hot { background: #fde8e8; color: #c0392b; }
+  .pri-high { background: #fef0e7; color: var(--orange); }
+  .pri-med { background: var(--teal-l); color: var(--teal); }
+
+  /* THREAD TEMPLATES */
+  .thread-box { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+  .thread-box .thread-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .thread-box .thread-sub { font-size: 12px; font-weight: 700; color: var(--teal); }
+  .thread-box .thread-title { font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+  .thread-box .thread-body { font-size: 13px; color: var(--mid); line-height: 1.6; white-space: pre-wrap; background: var(--bg); border-radius: 8px; padding: 14px; border: 1px solid var(--rule); }
+  .thread-box .thread-tip { font-size: 12px; color: var(--lt); margin-top: 10px; font-style: italic; }
+  .thread-box .post-link { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--teal); text-decoration: none; }
+  .thread-box .post-link:hover { text-decoration: underline; }
+
+  /* TWITTER / X */
+  .x-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  @media(max-width:640px){ .x-grid { grid-template-columns: 1fr; } }
+  .x-card { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 20px; }
+  .x-card h3 { font-size: 14px; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+  .x-card p, .x-card ul { font-size: 13px; color: var(--mid); line-height: 1.55; }
+  .x-card ul { list-style: none; }
+  .x-card ul li { padding: 4px 0; border-bottom: 1px solid var(--rule); }
+  .x-card ul li:last-child { border-bottom: none; }
+  .x-card ul li a { color: var(--teal); text-decoration: none; font-weight: 600; }
+  .x-card ul li a:hover { text-decoration: underline; }
+  .x-card .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .hashtag { background: var(--teal-l); color: var(--teal); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 100px; }
+
+  .tweet-box { background: #f7f9fb; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 14px; position: relative; }
+  .tweet-box .tw-handle { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .tweet-box .tw-handle span { color: var(--lt); font-weight: 400; }
+  .tweet-box .tw-body { font-size: 14px; color: var(--mid); line-height: 1.6; white-space: pre-wrap; }
+  .tweet-box .tw-tip { font-size: 11px; color: var(--lt); margin-top: 8px; font-style: italic; }
+
+  /* KICKSTARTER */
+  .ks-layout { display: flex; flex-direction: column; gap: 0; }
+  .ks-row { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .ks-row:last-child { border-bottom: none; }
+  .ks-num { min-width: 44px; height: 44px; background: var(--teal); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; flex-shrink: 0; }
+  .ks-row.orange .ks-num { background: var(--orange); }
+  .ks-content h3 { font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+  .ks-content .ks-tip { font-size: 13px; color: var(--mid); line-height: 1.55; }
+  .ks-content .ks-example { font-size: 13px; color: var(--teal); font-style: italic; background: var(--teal-l); padding: 8px 12px; border-radius: 6px; margin-top: 8px; }
+  .ks-content .ks-example.orange-ex { color: var(--orange); background: var(--orange-l); }
+
+  /* PRELAUNCH CHECKLIST */
+  .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:600px){ .checklist { grid-template-columns: 1fr; } }
+  .check-item { display: flex; gap: 10px; align-items: flex-start; background: var(--white); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; }
+  .check-item .cb { width: 20px; height: 20px; border: 2px solid var(--rule); border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+  .check-item .cb.done { background: var(--teal); border-color: var(--teal); }
+  .check-item .ch-text { font-size: 13px; color: var(--mid); line-height: 1.45; }
+  .check-item .ch-text strong { display: block; color: var(--dark); font-size: 13px; margin-bottom: 2px; }
+
+  /* RULES BOX */
+  .rules-box { background: #fff8f0; border: 1px solid #f5c894; border-radius: 12px; padding: 20px 24px; margin-bottom: 28px; }
+  .rules-box h3 { font-size: 14px; font-weight: 800; color: var(--orange); margin-bottom: 10px; }
+  .rules-box ul { list-style: none; }
+  .rules-box ul li { font-size: 13px; color: var(--mid); padding: 5px 0; border-bottom: 1px solid rgba(245,200,148,0.3); }
+  .rules-box ul li:last-child { border-bottom: none; }
+  .rules-box ul li::before { content: "⚠️  "; }
+
+  /* CALLOUT */
+  .callout { background: var(--teal-l); border: 1px solid rgba(13,124,102,0.2); border-radius: 12px; padding: 20px 24px; margin: 24px 0; }
+  .callout strong { display: block; color: var(--teal); font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+  .callout p { font-size: 14px; color: var(--dark); line-height: 1.55; }
+
+  footer { background: var(--dark); padding: 24px 40px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<style>
+.plan-nav{position:sticky;top:0;z-index:9999;background:#0f1724ee;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;font-family:"Segoe UI",Arial,sans-serif;}
+.plan-nav a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;font-weight:600;transition:color .15s;}
+.plan-nav a:hover{color:#12A085;}
+.plan-nav .home{color:#12A085;display:flex;align-items:center;gap:6px;}
+.plan-nav .nav-title{color:#fff;font-size:13px;font-weight:700;letter-spacing:-0.3px;}
+.plan-nav .arrows{display:flex;gap:16px;}
+@media(max-width:640px){.plan-nav .nav-title{display:none;}.plan-nav{padding:10px 16px;}}
+</style>
+<nav class="plan-nav"><a href="index.html" class="home">&larr; All Documents</a><span class="nav-title">90-Day Game Plan</span><div class="arrows"><a href="landing-page.html">&larr; Prev</a><a href="tutor-kit.html">Next &rarr;</a></div></nav>
+
+<nav>
+  <div class="logo">Zy <span>AI</span> Academy — Game Plan</div>
+  <div class="nav-links">
+    <a href="#timeline">Timeline</a>
+    <a href="#reddit">Reddit</a>
+    <a href="#twitter">Twitter/X</a>
+    <a href="#kickstarter">Kickstarter</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge">90-Day Launch Playbook</div>
+  <h1>The <em>Exact Steps</em> to Get<br>Your First 100 Customers</h1>
+  <p class="sub">Clickable links, real thread templates, Kickstarter layout, and the full go-to-market plan. Print this. Work through it.</p>
+</div>
+
+<!-- TIMELINE -->
+<div class="section alt" id="timeline">
+  <div class="container">
+    <div class="section-tag">Phase Overview</div>
+    <h2>Your 90-Day <em>Launch Timeline</em></h2>
+    <p class="lead">Three phases. Each builds on the last. You do one hour a day with Zy — the platform does the rest.</p>
+    <div class="timeline">
+      <div class="phase">
+        <div class="phase-label">Phase 1 · Days 1–14</div>
+        <h3>🛠 Build &amp; Validate</h3>
+        <ul>
+          <li><span class="day">D1</span>Record the 2-min proof video with Zy (screen + voice)</li>
+          <li><span class="day">D2</span>Set up Gumroad presale page at $47</li>
+          <li><span class="day">D3</span>Post first Reddit thread (r/ChatGPT — see template below)</li>
+          <li><span class="day">D4</span>Create Math Tutor + Language Arts Custom GPTs</li>
+          <li><span class="day">D5</span>Post on Twitter/X first thread</li>
+          <li><span class="day">D7</span>Post on r/homeschool + r/Parenting</li>
+          <li><span class="day">D10</span>Film Mod #1 with Zy. Upload to YouTube.</li>
+          <li><span class="day">D14</span>Goal: 20 presale customers. Launch Kickstarter with social proof.</li>
+        </ul>
+      </div>
+      <div class="phase p2">
+        <div class="phase-label">Phase 2 · Days 15–45</div>
+        <h3>🚀 Kickstarter Live</h3>
+        <ul>
+          <li><span class="day">D15</span>Kickstarter goes live (Tuesday 8am EST)</li>
+          <li><span class="day">D15</span>Email your pre-launch list (even if it's 20 people)</li>
+          <li><span class="day">D16</span>Post update to every Reddit thread: "We launched!"</li>
+          <li><span class="day">D17</span>ProductHunt submission</li>
+          <li><span class="day">D20</span>Post Minecraft Mod #1 YouTube video</li>
+          <li><span class="day">D25</span>Reach out to 5 homeschool Facebook groups</li>
+          <li><span class="day">D30</span>Campaign update: show backer count + Zy milestone</li>
+          <li><span class="day">D45</span>Final 48-hour urgency push. Last chance emails.</li>
+        </ul>
+      </div>
+      <div class="phase p3">
+        <div class="phase-label">Phase 3 · Days 46–90</div>
+        <h3>📈 Scale &amp; Upsell</h3>
+        <ul>
+          <li><span class="day">D46</span>Campaign closes. Email all backers with thank you + onboarding.</li>
+          <li><span class="day">D50</span>Launch Gumroad at $97 (post-Kickstarter price)</li>
+          <li><span class="day">D55</span>Email backers: introduce the $297 Custom Plan upsell</li>
+          <li><span class="day">D60</span>Announce Academy Club — $97/mo membership opens</li>
+          <li><span class="day">D70</span>Open Certification waitlist (collect $1 deposit)</li>
+          <li><span class="day">D80</span>Daily YouTube content routine locked in</li>
+          <li><span class="day">D90</span>First certification cohort opens. 20 spots max.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REDDIT -->
+<div class="section" id="reddit">
+  <div class="container">
+    <div class="section-tag">Platform 1 — Reddit</div>
+    <h2>Your <em>Reddit Strategy</em> — Click &amp; Go</h2>
+    <p class="lead">You're brand new to Reddit — that's actually fine. New accounts can post immediately. These are the exact communities, exact post angles, and exact thread bodies to copy-paste and customize. Post one thread per day across different subreddits. Never post the same text twice.</p>
+
+    <div class="rules-box">
+      <h3>Reddit Rules — Read Before Posting</h3>
+      <ul>
+        <li>Never post a link to your product in the first post. Mention it in the comments only if people ask.</li>
+        <li>Give genuine value first. The thread should be useful even if they never buy anything.</li>
+        <li>Reply to every single comment for the first 24 hours. Reddit rewards engagement.</li>
+        <li>Post Tuesday–Thursday between 9am–1pm EST for maximum visibility.</li>
+        <li>Check each subreddit's rules before posting — some prohibit self-promotion in any form.</li>
+      </ul>
+    </div>
+
+    <h3 style="font-size:18px; font-weight:800; color:var(--dark); margin-bottom:20px;">The 10 Subreddits — In Priority Order</h3>
+    <div class="reddit-grid">
+
+      <div class="sub-card">
+        <div class="sub-header">
+          <div class="sub-icon" style="background:#FF4500; color:#fff;">r/</div>
+          <div>
+            <div class="sub-name"><a href="https://reddit.com/r/ChatGPT" target="_blank">r/ChatGPT</a> <span class="priority pri-hot">🔥 Post First</span></div>
+            <div class="sub-members">~7M members · Very high AI engagement</div>
+          </div>
+        </div>
+        <div class="sub-why">The biggest AI community on Reddit. Parents share ChatGPT use cases constantly. Your story (5-year-old doing 40 math questions/day) fits perfectly and will get organic traction fast.</div>
+        <div class="sub-angle">
+          <div class="angle-label">Best angle</div>
+          <div class="angle-text">"I built a ChatGPT tutor for my 5-year-old. 90 days later, here's what happened."</div>
+        </div>
+        <a class="post-link" href="https://reddit.com/r/ChatGPT/submit" target="_blank">→ Open r/ChatGPT to post</a>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-header">
+          <div class="sub-icon" style="background:#FF4500; color:#fff;">r/</div>
+          <div>
+            <div class="sub-name"><a href="https://reddit.com/r/homeschool" target="_blank">r/homeschool</a> <span class="priority pri-hot">🔥 Post First</span></div>
+            <div class="sub-members">~214K members · Highest purchase intent</div>
+          </div>
+        </div>
+        <div class="sub-why">These parents are ALREADY doing what you do — educating their kids at home. They are actively looking for tools. This is your highest-conversion community. One good post here can drive 30–50 buyers directly.</div>
+        <div class="sub-angle">
+          <div class="angle-label">Best angle</div>
+          <div class="angle-text">"How I use ChatGPT to run my son's daily math and reading — exact setup inside"</div>
+        </div>
+        <a class="post-link" href="https://reddit.com/r/homeschool/submit" target="_blank">→ Open r/homeschool to post</a>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-header">
+          <div class="sub-icon" style="background:#FF4500; color:#fff;">r/</div>
+          <div>
+            <div class="sub-name"><a href="https://reddit.com/r/Parenting" target="_blank">r/Parenting</a> <span class="priority pri-high">↑ High</span></div>
+            <div class="sub-members">~4.5M members · Broad parent audience</div>
+          </div>
+        </div>
+        <div class="sub-why">Massive reach. Parents here worry about screen time vs. education. Your angle — using AI to make screens educational — is exactly the kind of post that goes viral here.</div>
+        <div class="sub-angle">
+          <div class="angle-label">Best angle</div>
+          <div class="angle-text">"Gave up the homework battle. This is what we do instead. (AI + Minecraft)"</div>
+        </div>
+        <a class="post-link" href="https://reddit.com/r/Parenting/submit" target="_blank">→ Open r/Parenting to post</a>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-header">
+          <div class="sub-icon" style="background:#FF4500; color:#fff;">r/</div>
+          <div>
+            <div class="sub-name"><a href="https://reddit.com/r/daddit" target="_blank">r/daddit</a> <span class="priority pri-high">↑ High</span></div>
+            <div class="sub-members">~1.1M members · Dads only — your tribe</div>
+          </div>
+        </div>
+        <div class="sub-why">This is YOUR community. Dads sharing what works with their kids. A post from a dad ("I built my 5-year-old an AI tutor and now he's doing 40 math problems a day") will resonate deeply and personally here.</div>
+        <div class="sub-angle">
+          <div class="angle-label">Best angle</div>
+          <div class="angle-text">"Dad hack: built my son an AI tutor. He begs to do math now. Here's how."</div>
+        </div>
+        <a class="post-link" href="https://reddit.com/r/daddit/submit" target="_blank">→ Open r/daddit to post</a>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-header">
+          <div class="sub-icon" style="background:#FF4500; color:#fff;">r/</div>
+          <div>
+            <div class="sub-name"><a href="https://reddit.com/r/Minecraft" target="_blank">r/Minecraft</a> <span class="priority pri-high">↑ High</span></div>
+            <div class="sub-members">~6.5M members · Young + parent audience</div>
+          </div>
+        </div>
+        <div class="sub-why">Parents and kids both live here. Your Minecraft mod + AI coding angle is pure gold in this community. Show a mod Zy built and it will get upvotes from kids AND parents interested in the educational angle.</div>
+        <div class="sub-angle">
+          <div class="angle-label">Best angle</div>
+          <div class="angle-text">"My 5-year-old built his first Minecraft mod using AI. Here's the full walkthrough."</div>
+        </div>
+        <a class="post-link" href="https://reddit.com/r/Minecraft/submit" target="_blank">→ Open r/Minecraft to post</a>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-header">
+          <div class="sub-icon" style="background:#FF4500; color:#fff;">r/</div>
+          <div>
+            <div class="sub-name"><a href="https://reddit.com/r/artificial" target="_blank">r/artificial</a> <span class="priority pri-med">→ Medium</span></div>
+            <div class="sub-members">~1M members · AI enthusiasts</div>
+          </div>
+        </div>
+        <div class="sub-why">Tech-savvy AI users who love novel use cases. A "I used AI to tutor my toddler" post is exactly the kind of experiment they want to read about. Great for visibility and credibility.</div>
+        <div class="sub-angle">
+          <div class="angle-label">Best angle</div>
+          <div class="angle-text">"Used ChatGPT custom GPTs to build a daily tutor for a 5-year-old. Results after 90 days:"</div>
+        </div>
+        <a class="post-link" href="https://reddit.com/r/artificial/submit" target="_blank">→ Open r/artificial to post</a>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-header">
+          <div class="sub-icon" style="background:#FF4500; color:#fff;">r/</div>
+          <div>
+            <div class="sub-name"><a href="https://reddit.com/r/Homeschooling" target="_blank">r/Homeschooling</a> <span class="priority pri-med">→ Medium</span></div>
+            <div class="sub-members">~185K members · Separate from r/homeschool</div>
+          </div>
+        </div>
+        <div class="sub-why">Second major homeschool subreddit — different community from r/homeschool so you can post a variation of your thread here without overlap. Good secondary reach in the highest-purchase-intent audience.</div>
+        <div class="sub-angle">
+          <div class="angle-label">Best angle</div>
+          <div class="angle-text">"The AI tutor setup that made my 5-year-old ask to do extra math"</div>
+        </div>
+        <a class="post-link" href="https://reddit.com/r/Homeschooling/submit" target="_blank">→ Open r/Homeschooling to post</a>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-header">
+          <div class="sub-icon" style="background:#FF4500; color:#fff;">r/</div>
+          <div>
+            <div class="sub-name"><a href="https://reddit.com/r/learnprogramming" target="_blank">r/learnprogramming</a> <span class="priority pri-med">→ Medium</span></div>
+            <div class="sub-members">~4M members · People learning to code</div>
+          </div>
+        </div>
+        <div class="sub-why">Parents who want their kids to learn coding are VERY active here. The Minecraft mod angle positions coding as play, which is exactly what this audience wants for their children.</div>
+        <div class="sub-angle">
+          <div class="angle-label">Best angle</div>
+          <div class="angle-text">"How I'm teaching my 5-year-old to code using Minecraft mods and AI — no prior experience needed"</div>
+        </div>
+        <a class="post-link" href="https://reddit.com/r/learnprogramming/submit" target="_blank">→ Open r/learnprogramming to post</a>
+      </div>
+
+    </div><!-- /reddit-grid -->
+
+    <hr class="rule">
+
+    <h3 style="font-size:18px; font-weight:800; color:var(--dark); margin-bottom:20px;">5 Ready-to-Use Thread Templates</h3>
+    <p style="font-size:14px; color:var(--lt); margin-bottom:24px; font-style:italic;">Customize the details — change up the opening line every time you post so it doesn't feel copied. The structure is the formula; the words should feel fresh each time.</p>
+
+    <div class="thread-box">
+      <div class="thread-meta"><span class="sub-members" style="background:#ffe8e8; color:#c0392b; padding:3px 10px; border-radius:100px; font-weight:700; font-size:11px;">r/ChatGPT · Thread #1</span></div>
+      <div class="thread-title">I built a custom ChatGPT tutor for my 5-year-old. Here's exactly what happened after 90 days.</div>
+      <div class="thread-body">My son Zy is 5. He was getting bored with worksheets and I didn't want to fight him every night.
+
+I spent a few hours building him a custom ChatGPT tutor — one for math, one for language arts. Set it up on the family iPad. Told him it was his "learning robot."
+
+Here's where he is now:
+— Does 40 math problems voluntarily every day
+— Working at a 3rd grade math level
+— Communicates at a 9-10 year old level
+— Asks to do his sessions. No pushing needed.
+
+The setup is simpler than you'd think. Happy to share the exact prompt structure if anyone's interested.
+
+[Edit: getting a lot of DMs — I'm putting together the full system. Drop a comment if you want me to share it when it's ready.]</div>
+      <div class="thread-tip">💡 Do NOT link to your product in this post. Post the prompt structure in the comments if people ask. This builds credibility and drives DMs naturally.</div>
+      <a class="post-link" href="https://reddit.com/r/ChatGPT/submit" target="_blank">→ Post this on r/ChatGPT</a>
+    </div>
+
+    <div class="thread-box">
+      <div class="thread-meta"><span class="sub-members" style="background:#e8f4e8; color:#27ae60; padding:3px 10px; border-radius:100px; font-weight:700; font-size:11px;">r/homeschool · Thread #2</span></div>
+      <div class="thread-title">The exact ChatGPT setup I use to run my son's daily math and language arts (full breakdown)</div>
+      <div class="thread-body">We homeschool our 5-year-old (Zy) and I wanted to share what's been working for us since it's been a game-changer.
+
+Instead of a structured curriculum, I built him two Custom GPTs in ChatGPT — one for math, one for reading/writing. They're configured to:
+- Start at his current level and adjust difficulty automatically
+- Never give answers — only ask leading questions
+- Keep sessions to 20 minutes max
+- Be patient, encouraging, and never make him feel dumb
+
+The math tutor gives him 40 problems per session. He's now working at a 3rd grade level.
+
+Happy to share the exact system prompt if this is helpful. What tools are you all using?</div>
+      <div class="thread-tip">💡 This works because it provides immediate value to the community. End with a question — it invites replies and tells Reddit's algorithm the post is engaging.</div>
+      <a class="post-link" href="https://reddit.com/r/homeschool/submit" target="_blank">→ Post this on r/homeschool</a>
+    </div>
+
+    <div class="thread-box">
+      <div class="thread-meta"><span class="sub-members" style="background:#e8f0ff; color:#2980b9; padding:3px 10px; border-radius:100px; font-weight:700; font-size:11px;">r/daddit · Thread #3</span></div>
+      <div class="thread-title">Dad hack: my son begs to do math now. The thing that changed it.</div>
+      <div class="thread-body">I want to share something because it genuinely surprised me.
+
+My son Zy is 5. We were doing the homework battle thing every single night. Nothing worked — sticker charts, rewards, timeouts. He just didn't want to sit still.
+
+On a whim I set up a custom ChatGPT tutor for him. Told him it was a "math robot" that needed his help answering questions.
+
+First session: 20 minutes. He asked to do another one.
+
+We're 90 days in. He's at a 3rd grade math level. He does 40 problems a day. He reminds ME when it's time for his session.
+
+I'm not a tech person. Setup took me about an hour. Happy to share the exact setup — just ask in the comments.</div>
+      <div class="thread-tip">💡 The "dad" voice matters here. Keep it personal and relatable. Don't mention the product at all in the thread — the link in your bio is enough.</div>
+      <a class="post-link" href="https://reddit.com/r/daddit/submit" target="_blank">→ Post this on r/daddit</a>
+    </div>
+
+    <div class="thread-box">
+      <div class="thread-meta"><span class="sub-members" style="background:#fff8e8; color:#e67e22; padding:3px 10px; border-radius:100px; font-weight:700; font-size:11px;">r/Minecraft · Thread #4</span></div>
+      <div class="thread-title">My 5-year-old built his first working Minecraft Java mod using AI — here's the full walkthrough</div>
+      <div class="thread-body">Sharing this because I couldn't believe it worked.
+
+My son Zy is 5. He's obsessed with Minecraft. I've been experimenting with using ChatGPT/Claude to help him build his own mods — basically he tells the AI what he wants the mod to do, and I help him understand the code it spits out.
+
+Mod #1: Custom sword that shoots fireballs. He designed it himself.
+
+The process:
+1. Zy describes what he wants ("I want a sword that shoots fire when you swing it")
+2. We put that into Claude with a prompt that explains we're building a Java Edition mod
+3. Claude writes the code with an explanation in kid-friendly language
+4. We copy it into the mod folder and test it
+
+He now knows what a class is, what a method does, and why you need to compile. He's 5.
+
+Happy to share the exact prompt we use if anyone wants it.</div>
+      <div class="thread-tip">💡 Minecraft communities love technical specifics. Mention "Java Edition" and "mod folder" — it shows you know what you're talking about and earns trust fast.</div>
+      <a class="post-link" href="https://reddit.com/r/Minecraft/submit" target="_blank">→ Post this on r/Minecraft</a>
+    </div>
+
+    <div class="thread-box">
+      <div class="thread-meta"><span class="sub-members" style="background:#e8ffe8; color:#27ae60; padding:3px 10px; border-radius:100px; font-weight:700; font-size:11px;">r/Parenting · Thread #5</span></div>
+      <div class="thread-title">We stopped the homework battle completely. This is what we do instead.</div>
+      <div class="thread-body">Every parent I know has the same story: the nightly homework fight. Tears, arguments, everyone goes to bed stressed.
+
+We stopped doing homework about 4 months ago and replaced it with a 20-minute AI tutor session. Here's what changed:
+
+Before: 45 minutes of fighting to get 10 math problems done. Both of us miserable.
+After: 20 minutes of Zy doing 40 math problems. On his own. Asking to do more.
+
+The AI tutor doesn't get frustrated. It doesn't sigh. It doesn't compare him to other kids. It just meets him where he is and makes it feel like a game.
+
+He's working 2 grades ahead now. He's 5.
+
+I'm not posting this to sell anything — just sharing because I wish someone had told me this earlier. Happy to share exactly how we set it up.</div>
+      <div class="thread-tip">💡 "I'm not posting this to sell anything" is the magic line in r/Parenting. It pre-empts the mods and builds instant trust. You'll get DMs asking how to do it.</div>
+      <a class="post-link" href="https://reddit.com/r/Parenting/submit" target="_blank">→ Post this on r/Parenting</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- TWITTER / X -->
+<div class="section alt" id="twitter">
+  <div class="container">
+    <div class="section-tag">Platform 2 — Twitter / X</div>
+    <h2>Your <em>Twitter/X Strategy</em></h2>
+    <p class="lead">Twitter works through threads and engagement. One good thread can bring 500+ profile clicks in 24 hours. Start with threads, then move to daily one-liner insights. You don't need followers to go viral — you need the right hashtags and a hook that stops the scroll.</p>
+
+    <div class="x-grid">
+      <div class="x-card">
+        <h3>🏷️ Hashtags to Use on Every Post</h3>
+        <div class="tag-list">
+          <span class="hashtag">#AIEducation</span>
+          <span class="hashtag">#HomeschoolMom</span>
+          <span class="hashtag">#HomeschoolDad</span>
+          <span class="hashtag">#ChatGPT</span>
+          <span class="hashtag">#KidsLearning</span>
+          <span class="hashtag">#FutureOfLearning</span>
+          <span class="hashtag">#MinecraftEducation</span>
+          <span class="hashtag">#AITools</span>
+          <span class="hashtag">#EdTech</span>
+          <span class="hashtag">#ParentingWin</span>
+        </div>
+        <p style="margin-top:12px; font-size:13px; color:var(--lt);">Use 3–5 max per post. More than 5 looks spammy and hurts reach.</p>
+      </div>
+      <div class="x-card">
+        <h3>👥 Accounts to Follow &amp; Engage With First</h3>
+        <ul>
+          <li><a href="https://twitter.com/allikmiller" target="_blank">@allikmiller</a> — AI for business, 1M+ followers</li>
+          <li><a href="https://twitter.com/emollick" target="_blank">@emollick</a> — AI in education (Wharton professor)</li>
+          <li><a href="https://twitter.com/btibor91" target="_blank">@btibor91</a> — AI tools & productivity</li>
+          <li><a href="https://twitter.com/HomeschoolMom" target="_blank">Search "homeschool" on X</a> — find top homeschool voices</li>
+          <li><a href="https://twitter.com/search?q=%23AIEducation" target="_blank">Browse #AIEducation</a> — reply genuinely to top posts</li>
+          <li><a href="https://twitter.com/search?q=%23HomeschoolDad" target="_blank">Browse #HomeschoolDad</a> — this is your exact audience</li>
+        </ul>
+      </div>
+      <div class="x-card">
+        <h3>📅 Daily Posting Formula (1 per day, &lt;5 min)</h3>
+        <ul>
+          <li>Mon: What Zy learned today (1–2 sentences + screenshot)</li>
+          <li>Tue: One AI prompt tip for parents</li>
+          <li>Wed: Minecraft mod progress update</li>
+          <li>Thu: A question to the audience ("Does your kid fight homework?...")</li>
+          <li>Fri: Week recap thread (3–5 tweets)</li>
+          <li>Sat/Sun: Off. Or repost whatever performed best.</li>
+        </ul>
+      </div>
+      <div class="x-card">
+        <h3>⚡ Engagement Tactics That Work</h3>
+        <ul>
+          <li>Reply to every comment within 1 hour of posting</li>
+          <li>Quote-tweet your own posts with an update 24 hrs later</li>
+          <li>Ask a question at the end of every thread ("What would you add?")</li>
+          <li>Post between 8–10am or 6–8pm EST for max visibility</li>
+          <li>Add "🧵" to the end of any thread's first tweet — it signals more is coming</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px; font-weight:800; color:var(--dark); margin:32px 0 16px;">3 Ready-to-Use Twitter Threads</h3>
+
+    <div class="tweet-box">
+      <div class="tw-handle">@YourHandle <span>· Thread #1 — Post this first</span></div>
+      <div class="tw-body">I built my son a custom AI tutor.
+
+He's 5. He now does 40 math problems a day without being asked.
+
+Here's exactly how I set it up 🧵
+
+—
+
+Tweet 2:
+The problem: homework battles every night. I'd spend 45 minutes trying to get him to do 10 problems.
+
+I gave up. Tried something different.
+
+—
+
+Tweet 3:
+I built him a Custom GPT in ChatGPT. Called it his "math robot."
+
+Key settings:
+• Never gives the answer — only hints
+• Adjusts difficulty based on how he's doing
+• Keeps sessions to 20 min max
+• Always encouraging, never frustrated
+
+—
+
+Tweet 4:
+After 90 days:
+
+✓ 3rd grade math level (he's 5)
+✓ 40 problems/day voluntarily
+✓ 9-10yr communication level
+✓ Asks ME when it's time for his session
+
+—
+
+Tweet 5:
+The setup took me about an hour.
+
+The only cost: a free ChatGPT account.
+
+I'm putting together the full guide — follow and reply "tutor" if you want it when it drops.
+
+#AIEducation #HomeschoolDad #ChatGPT</div>
+      <div class="tw-tip">💡 The word "tutor" in the last tweet gives you a reason to DM everyone who replies. Those DMs become your email list.</div>
+    </div>
+
+    <div class="tweet-box">
+      <div class="tw-handle">@YourHandle <span>· Thread #2 — Post 3 days later</span></div>
+      <div class="tw-body">My 5-year-old built a Minecraft mod using AI.
+
+He can't read chapter books yet. He can write Java code.
+
+Here's how we did it 🧵
+
+—
+
+Tweet 2:
+Zy is obsessed with Minecraft. Instead of fighting it, I leaned in.
+
+We use Claude and ChatGPT as his coding assistant. He designs, the AI writes, we test together.
+
+—
+
+Tweet 3:
+Mod #1: A sword that shoots fireballs when you swing it.
+
+His idea. His design. He tested it for 2 hours.
+
+He now knows what a "method" is. He's 5.
+
+—
+
+Tweet 4:
+The session structure:
+1. Zy describes what he wants (in his own words)
+2. We type it into Claude together
+3. Claude writes the code with kid-friendly explanations
+4. We copy it in and test
+5. When it breaks, we debug together
+
+—
+
+Tweet 5:
+This is what "vibe coding" looks like for kids.
+
+No textbooks. No worksheets. Just a kid building things he actually cares about.
+
+More of this coming. Follow along 👇
+
+#MinecraftEducation #AITools #KidsLearning #HomeschoolDad</div>
+      <div class="tw-tip">💡 "He can't read chapter books yet. He can write Java code." — That line will get screenshots and quote-tweets. It's the hook.</div>
+    </div>
+
+    <div class="tweet-box">
+      <div class="tw-handle">@YourHandle <span>· One-Liner Post — Use daily</span></div>
+      <div class="tw-body">Zy update:
+
+Today he asked if he could do TWO math sessions.
+
+He's 5. He's doing 3rd grade math. The AI never gets frustrated with him.
+
+I genuinely don't know why we made learning so complicated.
+
+#AIEducation #HomeschoolDad</div>
+      <div class="tw-tip">💡 Short posts like this often outperform long threads. Post one of these every day between the big threads. It keeps you visible without requiring production effort.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- KICKSTARTER -->
+<div class="section" id="kickstarter">
+  <div class="container">
+    <div class="section-tag">Launch Platform — Kickstarter</div>
+    <h2>The <em>Kickstarter Campaign</em> Layout</h2>
+    <p class="lead">Research shows 28% of total funds come in the first 3 days. Day one momentum determines everything. This is the exact page structure that works for education/digital products. Set your goal at $2,000 — achievable, creates immediate momentum, unlocks Kickstarter's algorithm.</p>
+
+    <div class="callout">
+      <strong>⏰ Launch on a Tuesday at 8am EST</strong>
+      <p>Data from successful campaigns consistently shows Tuesday morning launches perform best. Avoid November–December entirely (holiday noise). Set your campaign to run 30 days exactly — not 60. Shorter campaigns create urgency. Longer ones stall out.</p>
+    </div>
+
+    <div class="ks-layout">
+      <div class="ks-row">
+        <div class="ks-num">1</div>
+        <div class="ks-content">
+          <h3>Campaign Video (2 minutes max)</h3>
+          <div class="ks-tip">This is the #1 factor in conversion. It doesn't need to be expensive — it needs to be real. Record it on your phone if you have to. What matters: authenticity over production.</div>
+          <div class="ks-example">Structure: 0:00–0:20 Hook — show Zy's session on screen, just audio/hands. No face needed. "This is my son. He's 5. He just did 40 math problems." | 0:20–0:50 Problem — homework battles every parent knows. | 0:50–1:30 Demo — show the dashboard, show the Custom GPT session. | 1:30–2:00 CTA — "We're launching Zy AI Academy. Get founding family access at the link below."</div>
+        </div>
+      </div>
+      <div class="ks-row">
+        <div class="ks-num">2</div>
+        <div class="ks-content">
+          <h3>Hero Headline + Sub-headline</h3>
+          <div class="ks-tip">This is what appears in Kickstarter search results. Clear beats clever. Lead with the outcome, not the product.</div>
+          <div class="ks-example">Headline: "Zy AI Academy — AI Tutoring + Minecraft Coding for Kids"<br>Sub: "A done-for-you system that makes your child want to learn every day. Built by a dad. Proven on his 5-year-old."</div>
+        </div>
+      </div>
+      <div class="ks-row">
+        <div class="ks-num">3</div>
+        <div class="ks-content">
+          <h3>The Problem Section</h3>
+          <div class="ks-tip">Articulate the parent's pain better than they can — Hormozi's golden rule. 3 short paragraphs. Make them feel seen before you offer anything.</div>
+          <div class="ks-example orange-ex">"You know your kid is smart. But homework time is a war zone every single night. Traditional tutoring costs $80/hr and your kid zones out anyway. And you know AI is going to change education — but you have no idea where to start."</div>
+        </div>
+      </div>
+      <div class="ks-row orange">
+        <div class="ks-num">4</div>
+        <div class="ks-content">
+          <h3>The Proof Section — Zy's Story</h3>
+          <div class="ks-tip">This is where Zy's privacy protection actually HELPS you. "I won't show you my son's face. But I'll show you his results." Screenshots of math scores, session logs, progress. Real data is more convincing than a face.</div>
+          <div class="ks-example">Before/After format: "Month 1: Zy wouldn't sit still for 5 minutes. Month 3: 40 math problems a day, 3rd grade level, never asked." Show the ChatGPT screen. Show the streak. Data is the proof.</div>
+        </div>
+      </div>
+      <div class="ks-row">
+        <div class="ks-num">5</div>
+        <div class="ks-content">
+          <h3>What You Get (Offer Stack)</h3>
+          <div class="ks-tip">List every component with a "retail value" next to it. Make the total value obvious before showing the price. Hormozi's value stack principle: perceived value must dramatically exceed the price.</div>
+          <div class="ks-example">✓ Math Tutor Custom GPT ($97 value) | ✓ Language Arts Tutor Custom GPT ($97 value) | ✓ 5 Minecraft Mod Projects ($197 value) | ✓ Parent Dashboard access ($47 value) | ✓ Lifetime updates (priceless) | Total value: $438 | Your price today: $47</div>
+        </div>
+      </div>
+      <div class="ks-row">
+        <div class="ks-num">6</div>
+        <div class="ks-content">
+          <h3>Reward Tiers (Keep It Simple — 3 max)</h3>
+          <div class="ks-tip">Too many tiers causes decision paralysis. Three options only. One should clearly be the best deal.</div>
+          <div class="ks-example">Early Bird ($47) — Full system, lifetime access. ← Make this the obvious choice. | Standard ($97) — For backers who join after early bird sells out. | Custom Plan ($297) — Done-for-you setup + live call. Cap at 20 spots.</div>
+        </div>
+      </div>
+      <div class="ks-row orange">
+        <div class="ks-num">7</div>
+        <div class="ks-content">
+          <h3>The Guarantee</h3>
+          <div class="ks-tip">Put the guarantee near the price — not at the bottom of the page. Risk reversal at the moment of purchase decision is the most powerful conversion tool on the page.</div>
+          <div class="ks-example orange-ex">"🛡️ 30-Day Guarantee: If your child doesn't complete 10 sessions in 30 days, we'll refund every penny. We take the risk so you don't have to."</div>
+        </div>
+      </div>
+      <div class="ks-row">
+        <div class="ks-num">8</div>
+        <div class="ks-content">
+          <h3>About Justin (The Founder Story)</h3>
+          <div class="ks-tip">Keep it to 3 sentences. Parents don't care about credentials — they care that you're a real parent who figured this out the hard way. Lead with the relatable, not the impressive.</div>
+          <div class="ks-example">"I'm Justin. I'm a dad. I built this for my son Zy because I couldn't find anything like it. It worked better than I expected. Now I want every family to have it."</div>
+        </div>
+      </div>
+      <div class="ks-row">
+        <div class="ks-num">9</div>
+        <div class="ks-content">
+          <h3>FAQ Section (5 questions minimum)</h3>
+          <div class="ks-tip">The FAQ answers objections before the buyer can raise them. Write the FAQ based on the objections you've seen in Reddit comments and DMs. "Do I need ChatGPT Plus?" "What age?" "Is it a subscription?" "What if my kid doesn't use it?"</div>
+        </div>
+      </div>
+      <div class="ks-row orange">
+        <div class="ks-num">10</div>
+        <div class="ks-content">
+          <h3>Pre-Launch Email List (Most Important Step)</h3>
+          <div class="ks-tip">28% of total campaign funds come in the first 3 days. Those funds come from your pre-launch list. Start collecting emails NOW — before the campaign page is live. Even 50 emails can fund your day-one goal and trigger Kickstarter's algorithm to feature you.</div>
+          <div class="ks-example">Set up a free Gumroad page or a Mailchimp landing page TODAY. Drive Reddit and Twitter traffic there. Ask people to "join the waitlist." When the campaign goes live, these are your day-one backers.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <h3 style="font-size:18px; font-weight:800; color:var(--dark); margin-bottom:20px;">Pre-Launch Checklist</h3>
+    <div class="checklist">
+      <div class="check-item"><div class="cb"></div><div class="ch-text"><strong>Record the 2-minute proof video</strong>Screen recording of Zy's session + your voice narrating. Phone quality is fine.</div></div>
+      <div class="check-item"><div class="cb"></div><div class="ch-text"><strong>Build the Math + Language Arts Custom GPTs</strong>In ChatGPT. Screenshot the config. This is your product demo.</div></div>
+      <div class="check-item"><div class="cb"></div><div class="ch-text"><strong>Create a pre-launch email capture page</strong>Gumroad, Mailchimp, or a simple Google Form. Collect emails for 2 weeks before launch.</div></div>
+      <div class="check-item"><div class="cb"></div><div class="ch-text"><strong>Post your first Reddit thread</strong>r/ChatGPT. No product link. Just the story. Let the DMs come in.</div></div>
+      <div class="check-item"><div class="cb"></div><div class="ch-text"><strong>Post your first Twitter thread</strong>The "40 math problems" story. Pin it to your profile.</div></div>
+      <div class="check-item"><div class="cb"></div><div class="ch-text"><strong>Film Minecraft Mod #1 walkthrough</strong>Zy builds the fireball sword mod. Screen + voice. Upload to YouTube.</div></div>
+      <div class="check-item"><div class="cb"></div><div class="ch-text"><strong>Create a Kickstarter account</strong><a href="https://kickstarter.com/signup" target="_blank" style="color:var(--teal);">kickstarter.com/signup</a> — verify your ID, connect a bank account. Takes 2–3 days to approve.</div></div>
+      <div class="check-item"><div class="cb"></div><div class="ch-text"><strong>Set campaign goal at $2,000</strong>Low goal = fast success = Kickstarter features you. Stretch goals can be announced mid-campaign.</div></div>
+      <div class="check-item"><div class="cb"></div><div class="ch-text"><strong>Get 20 pre-launch email subscribers</strong>Tell them: "Get founding family pricing ($47) when we launch on [date]."</div></div>
+      <div class="check-item"><div class="cb"></div><div class="ch-text"><strong>Schedule your launch email</strong>Send 7 days before, 1 day before, and 2x on launch day (morning + evening).</div></div>
+    </div>
+
+  </div>
+</div>
+
+<footer>Zy AI Academy · Game Plan Document · justin@usingaitoscale.com · April 2026</footer>
+
+</body>
+</html>

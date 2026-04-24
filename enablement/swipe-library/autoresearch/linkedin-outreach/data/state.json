@@ -1,0 +1,128 @@
+{
+  "target_id": "target_5_linkedin_outreach",
+  "current_run": 10,
+  "total_runs": 10,
+  "status": "complete",
+  "total_messages_generated": 140,
+  "messages_kept": 136,
+  "messages_discarded": 4,
+  "discard_reasons": ["weak value_signal", "weak curiosity", "generic flattery"],
+  "run_summaries": {
+    "run_1": {
+      "focus": "baseline generation",
+      "messages_generated": 45,
+      "messages_discarded": 2,
+      "avg_score": 7.6,
+      "weakest_criterion": "curiosity (7.0)",
+      "strongest_pattern": "buchan_radical_transparency (9.0)",
+      "mutation_for_next": "boost curiosity via open loops, withheld data, counterintuitive claims"
+    },
+    "run_2": {
+      "focus": "curiosity optimization",
+      "messages_generated": 15,
+      "messages_discarded": 0,
+      "avg_score": 8.6,
+      "weakest_criterion": "authenticity (7.5)",
+      "strongest_pattern": "buchan_counterintuitive + abraham_preeminence (8.8)",
+      "mutation_for_next": "recover authenticity while maintaining curiosity"
+    },
+    "run_3": {
+      "focus": "authenticity recovery + DM generation",
+      "messages_generated": 12,
+      "messages_discarded": 0,
+      "avg_score": 8.3,
+      "weakest_criterion": "brevity (7.8)",
+      "strongest_pattern": "artifact_proof + buchan_no_pressure (8.6)",
+      "mutation_for_next": "maximize value_signal in connection requests"
+    },
+    "run_4": {
+      "focus": "value_signal maximization",
+      "messages_generated": 10,
+      "messages_discarded": 0,
+      "avg_score": 8.5,
+      "weakest_criterion": "authenticity (7.2 in heavy-stat messages)",
+      "strongest_pattern": "present_tense_pain + personalized_demo (9.0)",
+      "mutation_for_next": "final balance of all criteria"
+    },
+    "run_5": {
+      "focus": "final balanced optimization",
+      "messages_generated": 15,
+      "messages_discarded": 0,
+      "avg_score": 8.8,
+      "strongest_patterns": [
+        "specific_proof + buchan_charm + demo_tease (9.2)",
+        "buchan_radical_transparency + abraham_clear_model (9.2)",
+        "counterintuitive_story + abraham_preeminence_reversal (9.2)"
+      ]
+    },
+    "run_6": {
+      "focus": "radical_transparency_x_preeminence_fusion + micro_case_studies",
+      "messages_generated": 13,
+      "messages_discarded": 0,
+      "avg_score": 9.0,
+      "weakest_criterion": "curiosity in follow-ups (7.3)",
+      "strongest_pattern": "micro_proof_story + ultra_brevity (9.4)",
+      "mutation_for_next": "stress test ultra-brevity — find the floor"
+    },
+    "run_7": {
+      "focus": "ultra_brevity_stress_test",
+      "messages_generated": 15,
+      "messages_discarded": 0,
+      "avg_score": 9.0,
+      "weakest_criterion": "authenticity in sub-100 char messages (6.0)",
+      "strongest_patterns": [
+        "rhythmic_proof + personalization (9.4)",
+        "story_continuation DM + artifact + bet (9.4)"
+      ],
+      "mutation_for_next": "test content-reference personalization"
+    },
+    "run_8": {
+      "focus": "content_reference_dm_optimization",
+      "messages_generated": 13,
+      "messages_discarded": 0,
+      "avg_score": 9.0,
+      "weakest_criterion": "brevity in deep-personalization DMs (7.0)",
+      "strongest_pattern": "content_reference_bridge + proof (9.6)",
+      "mutation_for_next": "hybrid best patterns stress test"
+    },
+    "run_9": {
+      "focus": "hybrid_best_patterns_stress_test",
+      "messages_generated": 13,
+      "messages_discarded": 0,
+      "avg_score": 9.1,
+      "weakest_criterion": "curiosity in follow-ups (7.0)",
+      "strongest_patterns": [
+        "content_ref + empathy + rhythmic_proof (9.6)",
+        "mutual_proof_exchange + scarcity (9.6)"
+      ],
+      "mutation_for_next": "championship round — combine all winners"
+    },
+    "run_10": {
+      "focus": "final_championship_round",
+      "messages_generated": 13,
+      "messages_discarded": 0,
+      "avg_score": 9.3,
+      "strongest_patterns": [
+        "comment_ref + proof + instant_artifact (9.8 — ALL-TIME HIGH)",
+        "content_ref + rhythmic_proof (9.6)",
+        "their_proof + your_proof + scarcity (9.6)",
+        "content_agreement + named_proof + exclusive_pick (9.4)"
+      ]
+    }
+  },
+  "round_2_evolution": {
+    "avg_score_progression": [9.0, 9.0, 9.0, 9.1, 9.3],
+    "ceiling_progression": [9.4, 9.4, 9.6, 9.6, 9.8],
+    "round_1_best": 9.2,
+    "round_2_best": 9.8,
+    "improvement": "+6.5%"
+  },
+  "top_patterns_overall": [
+    {"pattern": "comment_ref + proof + instant_artifact", "avg_score": 9.8, "description": "Reference their specific comment, add rhythmic proof, link immediate demo"},
+    {"pattern": "content_ref + empathy + rhythmic_proof", "avg_score": 9.6, "description": "Reference their post, show empathy, deliver proof in rhythmic fragments"},
+    {"pattern": "mutual_proof_exchange + scarcity", "avg_score": 9.6, "description": "Open with THEIR proof, match with yours, add numbered scarcity"},
+    {"pattern": "micro_proof_story + ultra_brevity", "avg_score": 9.4, "description": "Dense proof in rhythmic fragments under 150 chars"},
+    {"pattern": "content_agreement + named_proof + exclusive_pick", "avg_score": 9.4, "description": "Agree with their content, add named case study, position them as top pick"}
+  ],
+  "completed_at": "2026-03-26T00:00:00Z"
+}

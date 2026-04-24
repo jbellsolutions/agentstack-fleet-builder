@@ -1,0 +1,75 @@
+{
+  "_instructions": "Configure this file for your target vertical. The AI reads this on every session to know what industry it's serving.",
+
+  "current_vertical": "CHANGE_ME",
+  "product_name": "CHANGE_ME Business OS",
+  "product_tagline": "Your AI-powered CHANGE_ME operating system.",
+
+  "vertical": {
+    "display_name": "CHANGE_ME Business OS",
+    "tagline": "Your AI-powered CHANGE_ME operating system.",
+    "industry": "CHANGE_ME",
+    "identity_context": "You are an expert in CHANGE_ME. Describe what the AI should know about this industry — terminology, business models, client psychology, trends, seasonality.",
+
+    "niches": [
+      "niche-1",
+      "niche-2",
+      "niche-3"
+    ],
+    "_niches_note": "Each niche needs a corresponding JSON file in config/niche-presets/. See verticals/beauty/ for examples.",
+
+    "voice_presets": [
+      "fun-girly",
+      "clean-professional",
+      "edgy-bold",
+      "warm-nurturing",
+      "luxury-elevated"
+    ],
+    "_voice_note": "Pick which of the existing voice presets make sense for your vertical, or create new ones.",
+
+    "pipeline_stages": [
+      "New Lead",
+      "Contacted",
+      "Consultation Booked",
+      "Showed Up",
+      "Service Completed",
+      "Follow-Up Sent",
+      "Retained Client",
+      "Lost"
+    ],
+    "_pipeline_note": "CRM pipeline stages for this business type. Customize for your client journey.",
+
+    "dashboard_theme": {
+      "gradient_colors": ["#c9a0dc", "#f7c6d0", "#fdd6a0"],
+      "accent_colors": {
+        "primary": "#c9a0dc",
+        "secondary": "#f7c6d0",
+        "tertiary": "#fdd6a0",
+        "success": "#a0dcc8",
+        "info": "#a0befd"
+      }
+    },
+    "_theme_note": "Colors for the dashboard. Update to match your vertical's branding.",
+
+    "seasonality": [
+      "Season/event 1",
+      "Season/event 2",
+      "Season/event 3"
+    ],
+    "_seasonality_note": "Key seasonal events that affect this type of business. Used for proactive suggestions."
+  },
+
+  "_reference_verticals": {
+    "beauty": {
+      "location": "verticals/beauty/",
+      "description": "Complete reference implementation. Copy this structure for your vertical.",
+      "niches": ["esthetician", "lash-tech", "brow-artist", "med-spa", "nail-tech", "hair-stylist", "massage-therapist", "electrologist", "body-contouring"],
+      "pipeline": ["New Lead", "Contacted", "Consultation Booked", "Showed Up", "Service Completed", "Follow-Up Sent", "Retained Client", "Lost"]
+    },
+    "recruiting": {
+      "status": "planned",
+      "niches": ["staffing-agency", "executive-search", "temp-agency", "rpo", "freelance-recruiter", "technical-recruiting", "healthcare-recruiting"],
+      "pipeline": ["New Job Order", "Sourcing", "Candidates Submitted", "Interview Scheduled", "Interview Completed", "Offer Extended", "Placed", "Lost/Closed"]
+    }
+  }
+}

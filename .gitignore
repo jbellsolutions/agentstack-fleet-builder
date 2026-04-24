@@ -1,0 +1,13 @@
+node_modules
+.DS_Store
+.env
+.env.local
+.env.*.local
+.next
+dist
+coverage
+apps/intake/node_modules
+apps/intake/.next
+apps/intake/data
+tmp
+

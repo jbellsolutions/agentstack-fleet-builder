@@ -1,0 +1,227 @@
+{
+  "agent_name": "Job Board / Hiring Signal Scraper",
+  "agent_id": "ai-integrators-hiring-signals",
+  "version": "1.0",
+  "description": "Monitors LinkedIn job postings for roles that signal AI/VA need (virtual assistant, operations coordinator, admin assistant, AI specialist). Captures hiring company info and decision-maker profiles. Also monitors existing prospect list for buying signals in their posts. Alerts via Slack for hot signals.",
+  "based_on_template": "LinkedIn Buying Signal Detector",
+  "template_url": "https://www.airtop.ai/templates/linkedin-buying-signal-detector",
+
+  "trigger_type": "scheduled",
+  "schedule": {
+    "cron": "0 7 * * 1-5",
+    "timezone": "America/New_York",
+    "description": "Runs at 7 AM EST, Monday through Friday"
+  },
+
+  "inputs": {
+    "job_search_keywords": {
+      "description": "Job titles to search for on LinkedIn Jobs",
+      "type": "array",
+      "values": [
+        "virtual assistant",
+        "executive assistant",
+        "operations coordinator",
+        "administrative assistant",
+        "AI specialist",
+        "automation manager",
+        "operations manager",
+        "AI operations",
+        "business operations associate",
+        "remote assistant"
+      ]
+    },
+    "job_search_filters": {
+      "location": "United States",
+      "date_posted": "Past week",
+      "company_size": ["1-10", "11-50", "51-200"],
+      "experience_level": ["Entry level", "Associate", "Mid-Senior level"]
+    },
+    "prospect_list_sheet_url": {
+      "description": "Google Sheet with existing prospects to monitor for buying signals",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED",
+      "required_columns": ["first_name", "last_name", "linkedin_url"]
+    },
+    "buying_signal_keywords": {
+      "description": "Keywords in prospect posts that indicate buying intent",
+      "type": "array",
+      "values": [
+        "hiring",
+        "looking for help",
+        "need someone",
+        "scaling team",
+        "overwhelmed",
+        "too much work",
+        "delegate",
+        "bottleneck",
+        "burned out",
+        "wearing too many hats",
+        "can't find good people",
+        "staffing challenges",
+        "need an assistant",
+        "looking for a VA",
+        "want to automate",
+        "AI for my business",
+        "need to outsource",
+        "drowning in work"
+      ]
+    },
+    "slack_channel": {
+      "description": "Slack channel for hot signal alerts",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED"
+    },
+    "days_to_analyze": {
+      "description": "How many days back to look at prospect posts",
+      "type": "integer",
+      "value": 7
+    },
+    "google_sheet_url": {
+      "description": "Google Sheet for hiring signal output",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED"
+    }
+  },
+
+  "outputs": {
+    "format": "google_sheets_multi_tab",
+    "tabs": {
+      "job_posting_leads": {
+        "columns": [
+          "capture_date",
+          "company_name",
+          "company_size",
+          "company_industry",
+          "company_linkedin_url",
+          "job_title_posted",
+          "job_posting_url",
+          "job_description_summary",
+          "decision_maker_name",
+          "decision_maker_title",
+          "decision_maker_linkedin_url",
+          "icp_scored",
+          "status"
+        ]
+      },
+      "buying_signal_alerts": {
+        "columns": [
+          "detection_date",
+          "prospect_name",
+          "prospect_linkedin_url",
+          "signal_type",
+          "post_url",
+          "post_content_summary",
+          "signal_keywords_matched",
+          "suggested_action",
+          "action_taken",
+          "icp_score"
+        ]
+      }
+    },
+    "slack_alerts": {
+      "trigger": "When a buying signal is detected for a prospect with ICP score >= 60",
+      "message_format": "🔥 *Buying Signal Detected*\n*Prospect:* {{prospect_name}} ({{prospect_title}} at {{company}})\n*Signal:* {{signal_type}}\n*Post:* {{post_content_summary}}\n*Suggested Action:* {{suggested_action}}\n*Profile:* {{linkedin_url}}"
+    }
+  },
+
+  "suggested_actions": {
+    "types": [
+      {
+        "action": "Send connection request immediately",
+        "condition": "Not yet connected, ICP score >= 60, strong hiring signal"
+      },
+      {
+        "action": "Engage with their post (like + comment)",
+        "condition": "Already connected, buying signal post, warm up before DM"
+      },
+      {
+        "action": "Send DM with relevant case study",
+        "condition": "Already connected, strong signal, ICP score >= 80"
+      },
+      {
+        "action": "Push to cold email pipeline",
+        "condition": "Not connected, ICP score >= 80, email available from enrichment"
+      },
+      {
+        "action": "Add to nurture list",
+        "condition": "Moderate signal, ICP score 60-79"
+      }
+    ]
+  },
+
+  "target_industries": [
+    "Digital Marketing Agency",
+    "Social Media Agency",
+    "Creative Agency",
+    "Staffing/Recruiting",
+    "Insurance",
+    "Real Estate",
+    "E-commerce",
+    "SaaS",
+    "Professional Services",
+    "Home Services",
+    "Healthcare Practice",
+    "Financial Services"
+  ],
+
+  "icp_criteria": {
+    "minimum_company_size": 5,
+    "maximum_company_size": 500,
+    "preferred_titles_for_decision_maker": [
+      "Founder", "CEO", "Owner", "COO", "VP Operations",
+      "Director of Operations", "Managing Director", "President"
+    ]
+  },
+
+  "integration_webhook": {
+    "description": "Webhook for hiring signal alerts and new leads",
+    "url": "TO_BE_CONFIGURED",
+    "method": "POST",
+    "payload_format": {
+      "event": "hiring_signal_detected",
+      "signal_type": "{{signal_type}}",
+      "lead": {
+        "company_name": "{{company_name}}",
+        "job_title_posted": "{{job_title_posted}}",
+        "decision_maker_name": "{{decision_maker_name}}",
+        "decision_maker_linkedin_url": "{{decision_maker_linkedin_url}}",
+        "urgency": "high"
+      }
+    }
+  },
+
+  "safety_limits": {
+    "max_job_listings_to_scan": 50,
+    "max_prospect_profiles_to_monitor": 100,
+    "min_delay_between_page_loads_seconds": 4,
+    "max_daily_runs": 1
+  },
+
+  "estimated_credits_per_run": {
+    "min": 100,
+    "max": 200,
+    "notes": "Moderate usage — LinkedIn Jobs search + prospect profile scanning"
+  },
+
+  "build_notes": {
+    "priority": "HIGH - Build Week 2",
+    "estimated_build_time": "3-4 hours",
+    "template_customizations": [
+      "Start from LinkedIn Buying Signal Detector template",
+      "Add LinkedIn Jobs search component (not in original template)",
+      "Configure job title keyword list",
+      "Add decision-maker identification logic (find CEO/founder of hiring company)",
+      "Set up Slack webhook for hot signal alerts",
+      "Configure suggested action assignment based on signal + score"
+    ],
+    "testing_checklist": [
+      "Test LinkedIn Jobs search with each keyword",
+      "Verify job posting data extraction accuracy",
+      "Test decision-maker identification for 5 companies",
+      "Confirm buying signal detection on prospect posts",
+      "Test Slack alert delivery and formatting",
+      "Validate suggested action logic",
+      "Check Google Sheet output for both tabs"
+    ]
+  }
+}

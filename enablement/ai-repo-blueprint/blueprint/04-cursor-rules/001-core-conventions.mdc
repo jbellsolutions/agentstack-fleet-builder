@@ -1,0 +1,58 @@
+---
+description: Team-wide coding conventions and workflow standards
+alwaysApply: true
+---
+
+# Core Conventions
+
+## Code Style
+
+- Functions do one thing. If you need to add "and" to describe it, split it.
+- Keep functions under 50 lines. Extract helpers for complex logic.
+- Name variables for what they contain: `userEmail` not `data` or `result`.
+- Name functions for what they do: `fetchUserProfile` not `handleStuff`.
+- Use constants for magic numbers and strings. `MAX_RETRIES = 3` not `3`.
+- Early returns over deeply nested if/else chains.
+
+## Error Handling
+
+- Never swallow errors silently. Log or propagate.
+- Error messages should say what went wrong and suggest what to do.
+- Validate inputs at function boundaries. Don't trust caller data.
+- Clean up resources (connections, file handles) in error paths.
+
+## Commit Messages
+
+Format: `type: short description`
+
+Types:
+- `feat:` new feature
+- `fix:` bug fix
+- `refactor:` code change that doesn't add features or fix bugs
+- `test:` adding or updating tests
+- `docs:` documentation changes
+- `chore:` build, CI, dependency updates
+
+Keep the first line under 72 characters. Add a blank line and body for context when the "why" isn't obvious.
+
+## Pull Requests
+
+- PR title matches the commit message format
+- Description explains what changed and why
+- Link to the issue or ticket being addressed
+- Include test plan: how was this verified?
+- Keep PRs focused. One concern per PR.
+
+## Testing
+
+- Write tests for new features and bug fixes
+- Test behavior, not implementation details
+- Each test is independent -- no shared mutable state
+- Test names describe the scenario: `it("returns 404 when user not found")`
+
+## File Organization
+
+- Group related files together
+- Co-locate tests with source (or follow existing project convention)
+- One component/class/module per file
+- Index files only re-export, they don't contain logic

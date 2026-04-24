@@ -1,0 +1,15 @@
+{
+  "target": "council-agent-system-prompts",
+  "completed_runs": 10,
+  "total_runs": 10,
+  "status": "complete",
+  "best_scores": {
+    "eugene_schwartz": 9.04,
+    "jay_abraham": 8.76,
+    "dan_kennedy": 9.24,
+    "alex_hormozi": 9.68,
+    "todd_brown": 9.2
+  },
+  "total_variants_evaluated": 145,
+  "timestamp": "2026-03-26T11:51:34.349838"
+}

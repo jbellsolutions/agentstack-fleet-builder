@@ -1,0 +1,103 @@
+# Dragon Ball Z Level System for AI Daily Tutor
+# XP = 1 per day the pipeline runs with new content.
+# Level-up triggers a special Slack announcement.
+
+levels:
+  - id: 1
+    name: "Novice"
+    emoji: "🥋"
+    xp_required: 0
+    description: "You've just started your AI journey. Basics first."
+    skills:
+      - "Basic prompting — write clear, specific prompts"
+      - "Claude.ai chat interface — artifacts, projects"
+      - "Artifacts — create docs, code, and diagrams"
+      - "System prompts — set context and persona"
+    daily_tips:
+      - "Try asking Claude to rewrite something you wrote — compare the outputs."
+      - "Create an artifact today: ask Claude to make a markdown doc or Python script."
+      - "Use a system prompt: start your next Claude chat with 'You are an expert in...'"
+      - "Ask Claude 'what questions should I be asking about [topic]?' — it maps the space."
+      - "Create a Project in Claude.ai and set custom instructions for your workflow."
+      - "Ask Claude to explain a concept in 3 different ways — pick the one that clicks."
+      - "Use Claude to write a prompt template you can reuse for recurring tasks."
+
+  - id: 2
+    name: "Beginner"
+    emoji: "⚡"
+    xp_required: 7
+    description: "You've built a habit. Time to get into the real tools."
+    skills:
+      - "Claude Code CLI — install, authenticate, run your first session"
+      - "Projects & custom instructions — persistent context"
+      - "Slash commands — /clear, /compact, /help"
+      - "MCP basics — what it is and how to install a server"
+      - "Memory across sessions — CLAUDE.md files"
+    daily_tips:
+      - "Install Claude Code today: `npm install -g @anthropic-ai/claude-code`"
+      - "Set up a CLAUDE.md in your project — put your stack and conventions in it."
+      - "Try /compact in a long Claude Code session to free up context."
+      - "Install the filesystem MCP server and let Claude read your project directory."
+      - "Create a custom instruction in Claude.ai Projects for your most common task."
+      - "Use Claude Code to explain a codebase you've never seen before."
+      - "Ask Claude to generate a CLAUDE.md for an existing project — just paste your structure."
+
+  - id: 3
+    name: "Practitioner"
+    emoji: "🔥"
+    xp_required: 30
+    description: "You're building real things. Tool use and automation are your weapons."
+    skills:
+      - "MCP servers — connect Claude to Slack, GitHub, Notion, and more"
+      - "Tool use in the API — define tools, parse calls, handle results"
+      - "Claude Code advanced — multi-file edits, hooks, worktrees"
+      - "Slash commands deep dive — /review, /pr, custom commands"
+      - "Routines — automated daily/weekly workflows"
+    daily_tips:
+      - "Set up the Slack MCP server — let Claude post to channels programmatically."
+      - "Build a custom slash command in Claude Code for your most repeated task."
+      - "Try Claude Code hooks — run a linter or test on every file edit automatically."
+      - "Use Claude with tool_use to build a mini-API wrapper for something you do daily."
+      - "Create a Routine: a SKILL.md file that Claude runs on a schedule."
+      - "Use git worktrees in Claude Code to work on two branches simultaneously."
+      - "Chain 3 MCP tools in one Claude session — fetch data, process it, post results."
+
+  - id: 4
+    name: "Over 9000"
+    emoji: "💥"
+    xp_required: 90
+    description: "Your power level is undetectable. Multi-agent systems are your domain."
+    skills:
+      - "Multi-agent orchestration — orchestrator + subagents pattern"
+      - "Automated pipelines — scheduled tasks, event-driven workflows"
+      - "API integration — build Claude-powered microservices"
+      - "Cost optimization — model routing, caching, prompt compression"
+      - "Claude Code in CI/CD — automated code review and testing"
+    daily_tips:
+      - "Build an orchestrator agent that spawns specialized subagents for different tasks."
+      - "Set up a scheduled Claude task that runs daily without you touching it."
+      - "Route tasks by complexity: Haiku for simple, Sonnet for medium, Opus for complex."
+      - "Use prompt caching to cut costs on repeated context — check your API usage."
+      - "Add Claude Code to your CI pipeline — automated PR review on every push."
+      - "Build an event-driven pipeline: webhook → Claude → action."
+      - "Use extended thinking for your hardest architectural decisions."
+
+  - id: 5
+    name: "Super Saiyan"
+    emoji: "🌟"
+    xp_required: 180
+    description: "You build AI-powered systems that make other people's jaws drop."
+    skills:
+      - "Build AI-powered products — end-to-end, production-ready"
+      - "Full automation — pipelines that run without human intervention"
+      - "Agentic workflows — agents that plan, decide, and execute"
+      - "Teach others — document and share your systems"
+      - "Stay on the frontier — deploy new capabilities same-day as release"
+    daily_tips:
+      - "Ship something today that uses Claude that other people can actually use."
+      - "Write documentation for one of your AI systems — make it teachable."
+      - "Build a self-improving system: one that logs its own failures and adapts."
+      - "Create a demo of your best Claude workflow and share it publicly."
+      - "Identify a bottleneck in your business and build an agent to eliminate it."
+      - "Review your oldest automation — can Claude make it 10x better today?"
+      - "Mentor someone else on AI — you cement your knowledge by teaching it."

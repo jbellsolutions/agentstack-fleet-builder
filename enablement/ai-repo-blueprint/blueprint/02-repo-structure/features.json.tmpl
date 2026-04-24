@@ -1,0 +1,45 @@
+{
+  "project": "{{PROJECT_NAME}}",
+  "version": "0.1.0",
+  "lastUpdated": "{{CURRENT_DATE}}",
+  "categories": [
+    {
+      "name": "{{CATEGORY_NAME}}",
+      "description": "{{CATEGORY_DESCRIPTION}}",
+      "features": [
+        {
+          "id": "{{FEATURE_ID}}",
+          "name": "{{FEATURE_NAME}}",
+          "description": "{{FEATURE_DESCRIPTION}}",
+          "priority": "high",
+          "status": "not-started",
+          "steps": [
+            {
+              "id": "{{FEATURE_ID}}-01",
+              "description": "{{STEP_DESCRIPTION}}",
+              "status": "not-started",
+              "files": []
+            },
+            {
+              "id": "{{FEATURE_ID}}-02",
+              "description": "{{STEP_DESCRIPTION}}",
+              "status": "not-started",
+              "files": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "statusValues": [
+    "not-started",
+    "in-progress",
+    "blocked",
+    "done"
+  ],
+  "rules": {
+    "mutableFields": ["status", "files"],
+    "immutableFields": ["id", "name", "description", "priority"],
+    "note": "Only status and files should be updated during development. To change scope, edit the feature definition deliberately."
+  }
+}

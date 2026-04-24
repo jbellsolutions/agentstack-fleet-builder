@@ -1,0 +1,26 @@
+# Beauty Boss OS
+
+> Premium AI-powered business operating system for beauty professionals. Includes the Boss Blowout — a fully automated social media content engine.
+
+## What This Is
+
+The premium edition of Beauty Business OS. Everything from the base product (AI business partner, content creation, CRM management, dashboard) plus the Boss Blowout — an automated pipeline that researches competitors, generates 50-200+ content pieces in your voice, produces publishable assets, and auto-posts to Instagram, TikTok, Facebook, and LinkedIn.
+
+## Key Files
+
+- `CLAUDE.md` — Master AI instructions (base setup + Boss Blowout setup wizard)
+- `CLIENT_CONFIG.md` — User business profile + Blowout configuration
+- `blowout/` — Eddie Vibe Marketer engine (8 Node.js scripts, Python auto-publisher, 18 Titan copywriter agents)
+- `agents/` — 4 specialized agents (COO, Content, GHL, Image)
+- `config/` — 11 niche presets + 5 voice presets
+- `dashboard/index.html` — Dashboard with Boss Blowout tab
+- `blowout/BLOWOUT-GUIDE.md` — Customer-facing Blowout guide
+
+## How It Works
+
+Base: User opens in Claude Code, says "set me up," answers questions, gets AI business partner.
+Blowout: User says "set up my Boss Blowout," configures API keys and competitors, then says "run my Blowout" for automated content cycles.
+
+## Two-Product Architecture
+
+This is the Boss edition ($1,000-$2,500 + $350/mo). The base Beauty Business OS ($500-$1,500 + $200/mo) lives at a separate repo without the blowout/ directory.

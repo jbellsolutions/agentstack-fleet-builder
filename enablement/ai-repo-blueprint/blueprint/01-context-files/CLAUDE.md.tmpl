@@ -1,0 +1,90 @@
+# {{PROJECT_NAME}}
+
+## Project Overview
+
+{{PROJECT_NAME}} is a {{TECH_STACK}} project.
+
+{{PROJECT_DESCRIPTION}}
+
+## Commands
+
+| Action | Command |
+|--------|---------|
+| Build | `{{BUILD_CMD}}` |
+| Test | `{{TEST_CMD}}` |
+| Lint | `{{LINT_CMD}}` |
+| Dev server | `{{DEV_CMD}}` |
+| Type check | `{{TYPECHECK_CMD}}` |
+
+## Code Style
+
+{{STYLE_RULES}}
+
+- Follow existing patterns in the codebase. When in doubt, look at neighboring files.
+- Keep functions under 50 lines. Extract helpers when logic gets dense.
+- Name variables for what they hold, not what they do. `userEmail` not `result`.
+- Error messages should say what went wrong and what to do about it.
+- Every public function gets a one-line description.
+
+## Architecture
+
+{{ARCHITECTURE_NOTES}}
+
+## Session Startup Checklist
+
+When starting a new session:
+
+1. Read the last 10 git commits: `git log --oneline -10`
+2. Read `docs/progress.md` or `claude-progress.txt` if they exist
+3. Check for any failing tests: `{{TEST_CMD}}`
+4. Pick up the next task from the task tracker or ask what to work on
+5. State what you plan to do before writing code
+
+## Session End Instructions
+
+Before ending a session:
+
+1. Commit all changes with a descriptive message
+2. Update `docs/progress.md` with what was done, what's left, and any blockers
+3. If tests are failing, note which ones and why
+4. Leave a summary of the session's work
+
+## Compaction Rules
+
+When compacting context, preserve:
+
+- List of files modified in this session
+- Test commands and their last results
+- Architectural decisions made during the session
+- Unresolved issues or blockers
+- The current task and its status
+
+Do not preserve:
+- Full file contents that were only read, not modified
+- Exploratory searches that didn't lead anywhere
+- Verbose error output (keep the error message, drop the stack trace)
+
+## Search Strategy
+
+When looking for code:
+
+1. Start broad with short queries (2-3 words)
+2. Evaluate the results -- do they match what you're looking for?
+3. Narrow with file type filters or path constraints
+4. If nothing comes back, try synonyms or different naming conventions
+5. Check imports and references to trace connections between files
+
+## Thinking Guidelines
+
+{{THINKING_GUIDELINES}}
+
+Use extended thinking for:
+- Planning multi-file changes
+- Debugging test failures
+- Architectural decisions
+- Any task with more than 3 steps
+
+Skip extended thinking for:
+- Simple edits to a single file
+- Running commands
+- Reading files to answer questions

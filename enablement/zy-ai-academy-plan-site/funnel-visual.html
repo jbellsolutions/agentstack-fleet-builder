@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zy AI Academy — Full Value Ladder & Funnel</title>
+<style>
+  :root {
+    --teal: #0D7C66; --teal-l: #E8F4F1; --teal-m: #12A085;
+    --orange: #E8651A; --orange-l: #FEF0E7;
+    --dark: #1A1A2E; --mid: #444; --lt: #888; --rule: #E2E8F0; --bg: #F7F9FB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f1724; color: #fff; min-height: 100vh; }
+
+  .page { max-width: 1100px; margin: 0 auto; padding: 60px 32px; }
+
+  /* HEADER */
+  .header { text-align: center; margin-bottom: 64px; }
+  .header .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-m); margin-bottom: 14px; }
+  .header h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 900; line-height: 1.1; letter-spacing: -1px; }
+  .header h1 span { color: var(--orange); }
+  .header .sub { font-size: 17px; color: rgba(255,255,255,0.55); margin-top: 14px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+  /* FUNNEL WRAPPER */
+  .funnel { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  /* TIER CARD */
+  .tier {
+    width: 100%; max-width: 780px;
+    border-radius: 16px; padding: 0;
+    position: relative; margin-bottom: 6px;
+    overflow: hidden;
+  }
+  .tier-inner {
+    display: grid; grid-template-columns: 200px 1fr;
+    min-height: 130px;
+  }
+  .tier-left {
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 24px 20px; gap: 6px;
+    position: relative;
+  }
+  .tier-right {
+    padding: 24px 28px;
+    display: flex; flex-direction: column;
+    justify-content: center; gap: 8px;
+    border-left: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* Tier colors */
+  .t1 { background: linear-gradient(135deg, #0D2E26, #153d32); border: 1px solid #1e5c4a; }
+  .t1 .tier-left { background: rgba(13,124,102,0.3); }
+  .t2 { background: linear-gradient(135deg, #2a1a0e, #3d2510); border: 1px solid #6b3d18; }
+  .t2 .tier-left { background: rgba(232,101,26,0.25); }
+  .t3 { background: linear-gradient(135deg, #1a1a2e, #232340); border: 1px solid #3a3a7a; }
+  .t3 .tier-left { background: rgba(100,100,220,0.2); }
+  .t4 { background: linear-gradient(135deg, #2e1a00, #4a2d00); border: 1px solid #7a4d00; }
+  .t4 .tier-left { background: rgba(255,180,0,0.2); }
+  .t5 { background: linear-gradient(135deg, #0a0a1a, #161630); border: 1px solid #404080; }
+  .t5 .tier-left { background: rgba(120,80,255,0.2); }
+
+  .tier-num { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; }
+  .tier-price { font-size: 38px; font-weight: 900; line-height: 1; }
+  .tier-period { font-size: 12px; opacity: 0.55; font-weight: 500; }
+  .tier-badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 100px; margin-top: 4px;
+  }
+
+  .t1 .tier-price { color: #2ee8b8; }
+  .t1 .tier-badge { background: rgba(46,232,184,0.15); color: #2ee8b8; border: 1px solid rgba(46,232,184,0.3); }
+  .t2 .tier-price { color: #ff9a5c; }
+  .t2 .tier-badge { background: rgba(255,154,92,0.15); color: #ff9a5c; border: 1px solid rgba(255,154,92,0.3); }
+  .t3 .tier-price { color: #8888ff; }
+  .t3 .tier-badge { background: rgba(136,136,255,0.15); color: #8888ff; border: 1px solid rgba(136,136,255,0.3); }
+  .t4 .tier-price { color: #ffcc44; }
+  .t4 .tier-badge { background: rgba(255,204,68,0.15); color: #ffcc44; border: 1px solid rgba(255,204,68,0.3); }
+  .t5 .tier-price { color: #cc88ff; }
+  .t5 .tier-badge { background: rgba(204,136,255,0.15); color: #cc88ff; border: 1px solid rgba(204,136,255,0.3); }
+
+  .tier-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .tier-tagline { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.4; margin-bottom: 8px; }
+  .tier-items { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12px; padding: 4px 10px; border-radius: 6px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* ARROW CONNECTOR */
+  .arrow-connector {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 2px; padding: 6px 0;
+  }
+  .arrow-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+  .arrow-line { width: 2px; height: 16px; background: rgba(255,255,255,0.1); }
+  .arrow-head {
+    width: 0; height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid rgba(255,255,255,0.15);
+  }
+  .arrow-label { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+  /* REVENUE PROJECTION */
+  .revenue-section { margin-top: 64px; }
+  .revenue-section h2 { font-size: 22px; font-weight: 800; margin-bottom: 24px; text-align: center; color: rgba(255,255,255,0.85); }
+  .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .rev-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 20px; text-align: center;
+  }
+  .rev-card .scenario { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+  .rev-card .amount { font-size: 28px; font-weight: 900; color: #2ee8b8; margin-bottom: 4px; }
+  .rev-card .detail { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.4; }
+
+  /* CERTIFICATION DETAIL */
+  .cert-section { margin-top: 64px; }
+  .cert-section h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+  .cert-section .cert-sub { font-size: 15px; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
+  .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .cert-grid { grid-template-columns: 1fr; } .tier-inner { grid-template-columns: 1fr; } .tier-left { padding: 16px; } }
+  .cert-card {
+    background: rgba(255,180,0,0.06); border: 1px solid rgba(255,180,0,0.2);
+    border-radius: 12px; padding: 22px;
+  }
+  .cert-card h3 { font-size: 14px; font-weight: 800; color: #ffcc44; margin-bottom: 8px; }
+  .cert-card ul { list-style: none; }
+  .cert-card ul li { font-size: 13px; color: rgba(255,255,255,0.65); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .cert-card ul li:last-child { border-bottom: none; }
+  .cert-card ul li::before { content: "→ "; color: #ffcc44; }
+
+  /* FOOTER NOTE */
+  .footer-note { text-align: center; margin-top: 48px; font-size: 13px; color: rgba(255,255,255,0.25); }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<style>
+.plan-nav{position:sticky;top:0;z-index:9999;background:#0f1724ee;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;font-family:"Segoe UI",Arial,sans-serif;}
+.plan-nav a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;font-weight:600;transition:color .15s;}
+.plan-nav a:hover{color:#12A085;}
+.plan-nav .home{color:#12A085;display:flex;align-items:center;gap:6px;}
+.plan-nav .nav-title{color:#fff;font-size:13px;font-weight:700;letter-spacing:-0.3px;}
+.plan-nav .arrows{display:flex;gap:16px;}
+@media(max-width:640px){.plan-nav .nav-title{display:none;}.plan-nav{padding:10px 16px;}}
+</style>
+<nav class="plan-nav"><a href="index.html" class="home">&larr; All Documents</a><span class="nav-title">Funnel &amp; Value Ladder</span><div class="arrows"><a href="simplified-model.html">&larr; Prev</a><a href="landing-page.html">Next &rarr;</a></div></nav>
+<div class="page">
+
+  <div class="header">
+    <div class="eyebrow">Complete Business Architecture</div>
+    <h1>The Zy AI Academy<br><span>Full Value Ladder</span></h1>
+    <p class="sub">One entry point. Five revenue streams. One hour a day with Zy.</p>
+  </div>
+
+  <div class="funnel">
+
+    <!-- TIER 1 -->
+    <div class="tier t1" style="max-width:660px;">
+      <div class="tier-inner">
+        <div class="tier-left">
+          <div class="tier-num">Tier 1 · Entry</div>
+          <div class="tier-price">$47</div>
+          <div class="tier-period">one-time · Kickstarter price</div>
+          <div class="tier-badge">🚀 Founding Family</div>
+        </div>
+        <div class="tier-right">
+          <div class="tier-name">The System — AI Tutor + Minecraft Mods</div>
+          <div class="tier-tagline">Done-for-you Custom GPT tutors for math & language arts. All 5 Minecraft mod projects. Dashboard access. Lifetime updates. Setup under 1 hour.</div>
+          <div class="tier-items">
+            <span class="chip">Math Tutor GPT</span>
+            <span class="chip">Language Arts GPT</span>
+            <span class="chip">5 Minecraft Mods</span>
+            <span class="chip">Parent Dashboard</span>
+            <span class="chip">Lifetime Updates</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector">
+      <div class="arrow-dot"></div><div class="arrow-line"></div><div class="arrow-head"></div>
+      <div class="arrow-label">Upsell #1 — offered at checkout</div>
+    </div>
+
+    <!-- TIER 2 -->
+    <div class="tier t2" style="max-width:720px;">
+      <div class="tier-inner">
+        <div class="tier-left">
+          <div class="tier-num">Tier 2 · Upsell</div>
+          <div class="tier-price">$297</div>
+          <div class="tier-period">one-time · done-for-you</div>
+          <div class="tier-badge">⭐ Custom Plan</div>
+        </div>
+        <div class="tier-right">
+          <div class="tier-name">Done-For-You Setup + Live Onboarding</div>
+          <div class="tier-tagline">We configure every tutor specifically for your child's level, learning style, and goals. Includes one 30-min live call + 90 days priority support.</div>
+          <div class="tier-items">
+            <span class="chip">Child-specific tutor config</span>
+            <span class="chip">30-min live call</span>
+            <span class="chip">Custom mod project</span>
+            <span class="chip">90-day priority support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector">
+      <div class="arrow-dot"></div><div class="arrow-line"></div><div class="arrow-head"></div>
+      <div class="arrow-label">Upsell #2 — offered after first 30 days</div>
+    </div>
+
+    <!-- TIER 3 -->
+    <div class="tier t3" style="max-width:780px;">
+      <div class="tier-inner">
+        <div class="tier-left">
+          <div class="tier-num">Tier 3 · Recurring</div>
+          <div class="tier-price">$97</div>
+          <div class="tier-period">per month · cancel anytime</div>
+          <div class="tier-badge">🔄 Academy Club</div>
+        </div>
+        <div class="tier-right">
+          <div class="tier-name">Monthly Curriculum Drops + Community</div>
+          <div class="tier-tagline">A new Minecraft mod every month. New prompt packs. Parent & kid challenges. Monthly group session. The subscription that keeps the streak alive.</div>
+          <div class="tier-items">
+            <span class="chip">New mod every month</span>
+            <span class="chip">New tutor prompt packs</span>
+            <span class="chip">Monthly group session</span>
+            <span class="chip">Parent community</span>
+            <span class="chip">Early access drops</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector">
+      <div class="arrow-dot"></div><div class="arrow-line"></div><div class="arrow-head"></div>
+      <div class="arrow-label">Upsell #3 — offered at 60 days to active members</div>
+    </div>
+
+    <!-- TIER 4 -->
+    <div class="tier t4" style="max-width:840px;">
+      <div class="tier-inner">
+        <div class="tier-left">
+          <div class="tier-num">Tier 4 · Certification</div>
+          <div class="tier-price">$497</div>
+          <div class="tier-period">one-time · limited cohorts</div>
+          <div class="tier-badge">🏆 AI Tutor Cert</div>
+        </div>
+        <div class="tier-right">
+          <div class="tier-name">Certified Zy AI Academy Tutor</div>
+          <div class="tier-tagline">Get certified to set up and run the Zy AI Academy system for other families. Access to the marketplace. Automated matching. You set your rates — platform takes 15%.</div>
+          <div class="tier-items">
+            <span class="chip">Certification credential</span>
+            <span class="chip">Marketplace listing</span>
+            <span class="chip">Done-for-you templates</span>
+            <span class="chip">Automated intake (Audrey)</span>
+            <span class="chip">Set your own rates</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector">
+      <div class="arrow-dot"></div><div class="arrow-line"></div><div class="arrow-head"></div>
+      <div class="arrow-label">Enterprise — outbound to schools & co-ops</div>
+    </div>
+
+    <!-- TIER 5 -->
+    <div class="tier t5" style="max-width:900px;">
+      <div class="tier-inner">
+        <div class="tier-left">
+          <div class="tier-num">Tier 5 · Enterprise</div>
+          <div class="tier-price">$2K+</div>
+          <div class="tier-period">per school / co-op</div>
+          <div class="tier-badge">🏫 School License</div>
+        </div>
+        <div class="tier-right">
+          <div class="tier-name">School & Homeschool Co-op Licensing</div>
+          <div class="tier-tagline">Full Zy AI Academy system licensed for a classroom, homeschool co-op, or after-school program. Teacher dashboard, bulk student onboarding, curriculum customization.</div>
+          <div class="tier-items">
+            <span class="chip">Teacher dashboard</span>
+            <span class="chip">Bulk student setup</span>
+            <span class="chip">Curriculum customization</span>
+            <span class="chip">Onboarding support</span>
+            <span class="chip">Annual renewal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /funnel -->
+
+  <!-- REVENUE PROJECTION -->
+  <div class="revenue-section">
+    <h2>Revenue Projections — 90 Days Post-Launch</h2>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="scenario">Conservative</div>
+        <div class="amount">$8,100</div>
+        <div class="detail">100 × $47 + 15 × $297 + 10 × $97/mo + 2 × $497</div>
+      </div>
+      <div class="rev-card">
+        <div class="scenario">Moderate</div>
+        <div class="amount">$21,500</div>
+        <div class="detail">300 × $47 + 30 × $297 + 30 × $97/mo + 10 × $497</div>
+      </div>
+      <div class="rev-card">
+        <div class="scenario">Strong</div>
+        <div class="amount">$48,000</div>
+        <div class="detail">500 × $47 + 80 × $297 + 80 × $97/mo + 30 × $497 + 1 school</div>
+      </div>
+      <div class="rev-card">
+        <div class="scenario">Monthly Recurring (at 80 members)</div>
+        <div class="amount">$7,760</div>
+        <div class="detail">Recurring base once Academy Club is running. Grows every month.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATION DETAIL -->
+  <div class="cert-section">
+    <h2>🏆 The $497 AI Tutor Certification — What's Inside</h2>
+    <p class="cert-sub">This is a productized certification — not a coaching program. One cohort, one payment, lifetime credential. Justin delivers it once and it runs on automation.</p>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <h3>📚 What They Learn</h3>
+        <ul>
+          <li>How to configure Custom GPT tutors for any child age 4–12</li>
+          <li>How to run a skill assessment + set baseline level</li>
+          <li>How to build a daily habit system for any family</li>
+          <li>How to guide a child through Minecraft mod building with AI</li>
+          <li>How to track progress and adjust tutor difficulty</li>
+          <li>How to handle the 5 most common parent objections</li>
+        </ul>
+      </div>
+      <div class="cert-card">
+        <h3>📦 What They Get</h3>
+        <ul>
+          <li>Certification credential (digital badge + certificate)</li>
+          <li>All 12 done-for-you Custom GPT tutor templates</li>
+          <li>Marketplace profile listing (matched with parents)</li>
+          <li>Audrey intake flow — handles all new client vetting</li>
+          <li>Rate-setting guide (typical: $30–75/hr)</li>
+          <li>Private certified tutor Slack community</li>
+        </ul>
+      </div>
+      <div class="cert-card">
+        <h3>⚙️ How It Runs</h3>
+        <ul>
+          <li>4-module self-paced course (video + worksheets)</li>
+          <li>Final assessment to earn credential</li>
+          <li>One live cohort Q&A call (recorded for async)</li>
+          <li>Marketplace onboarding is automatic after cert</li>
+          <li>Platform takes 15% of every session booked</li>
+          <li>Justin's time: ~2 hours per cohort</li>
+        </ul>
+      </div>
+      <div class="cert-card">
+        <h3>💰 Revenue Math</h3>
+        <ul>
+          <li>20 certifications/cohort × $497 = $9,940 upfront</li>
+          <li>20 tutors × 4 sessions/wk × $50 avg = $4,000/wk in sessions</li>
+          <li>Platform's 15% cut = $600/wk passive</li>
+          <li>At 50 certified tutors: ~$1,500/wk recurring</li>
+          <li>Cohort 2 runs from same content. Near-zero marginal cost.</li>
+          <li>This is the highest-leverage tier in the funnel.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Zy AI Academy · Built by Justin · justin@usingaitoscale.com · April 2026
+  </div>
+
+</div>
+</body>
+</html>

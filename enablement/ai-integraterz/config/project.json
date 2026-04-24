@@ -1,0 +1,81 @@
+{
+  "project_id": "ai-integraterz",
+  "project_name": "AI Integraterz",
+  "owner": "Justin Bell",
+  "owner_email": "justin@usingaitoscale.com",
+  "website": "usingaitoscale.com",
+  "version": "1.0.0",
+
+  "products": {
+    "training_package": {
+      "name": "AI Integraterz Training Package",
+      "step": 1,
+      "price_usd": 997,
+      "delivery_days": 7,
+      "guarantee": "Double your money back"
+    },
+    "ai_integrator": {
+      "name": "AI Integrator Full System",
+      "step": 2,
+      "price_usd": 2000,
+      "downsell_name": "AI Integrator (Person Only)",
+      "downsell_price_usd": 1000,
+      "billing": "one-time",
+      "note": "Default sell is full system ($2K). Downsell is just the person ($1K)."
+    },
+    "training_contracts": {
+      "name": "Training Contracts (Ongoing Coaching + Certification)",
+      "step": 3,
+      "price_per_seat_usd": 300,
+      "billing": "monthly",
+      "guarantee": "Double output in 30 days or money back",
+      "note": "Unlocked by Integrator placement. Sell seats to the client's team."
+    }
+  },
+
+  "optional_modules": {
+    "expert_series": {
+      "repo": "https://github.com/jbellsolutions/expert-series-v3",
+      "description": "Titans Council positioning + Content Multiplier",
+      "enabled": false
+    },
+    "gtm_deploy": {
+      "repo": "https://github.com/jbellsolutions/gtm-company",
+      "description": "Full autonomous GTM — email SDR, LinkedIn, content engine",
+      "enabled": false
+    },
+    "titans_council": {
+      "repo": "https://github.com/jbellsolutions/titans-of-direct-response-mastermind-council",
+      "description": "18-agent copywriter positioning council",
+      "enabled": false
+    }
+  },
+
+  "agents": [
+    "orchestrator",
+    "extraction",
+    "automation-mapper",
+    "contract-generator",
+    "training-builder",
+    "integrator-onboarding",
+    "coaching-setup",
+    "delivery-packager",
+    "client-slack-setup",
+    "30-day-checkpoint",
+    "roi-report",
+    "transcript-parser",
+    "content-engine",
+    "expert-series",
+    "gtm-deploy"
+  ],
+
+  "slack_channel": "#ai-integraterz-ops",
+  "supabase_tables": [
+    "agent_runs",
+    "clients",
+    "deliverables",
+    "coaching_seats",
+    "episodes",
+    "memories"
+  ]
+}

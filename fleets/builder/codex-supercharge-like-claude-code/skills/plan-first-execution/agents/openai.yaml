@@ -1,0 +1,6 @@
+interface:
+  display_name: "Plan First Execution"
+  short_description: "Plan, execute, and recover cleanly"
+  default_prompt: "Use $plan-first-execution to turn this task into a plan, implementation path, and recovery loop."
+policy:
+  allow_implicit_invocation: true

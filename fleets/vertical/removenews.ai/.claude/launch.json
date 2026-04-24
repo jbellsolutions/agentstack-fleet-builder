@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "removenews-dev",
+      "runtimeExecutable": "/Users/home/.local/share/fnm/aliases/default/bin/npx",
+      "runtimeArgs": ["next", "dev", "--turbopack", "-p", "3000"],
+      "port": 3000
+    }
+  ]
+}

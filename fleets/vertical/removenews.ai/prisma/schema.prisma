@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum ScrapeStatus {
+  PENDING
+  PROCESSING
+  COMPLETE
+  FAILED
+}
+
+enum LetterStatus {
+  PENDING
+  GENERATING
+  COMPLETE
+  FAILED
+}
+
+enum JobType {
+  SCRAPE
+  GENERATE_LETTER
+  HUBSPOT_SYNC
+  SLACK_ALERT
+  FOLLOWUP
+}
+
+enum JobStatus {
+  QUEUED
+  PROCESSING
+  COMPLETE
+  FAILED
+}
+
+// ─── Models ──────────────────────────────────────────────────────────────────
+
+model Lead {
+  id                  String       @id @default(cuid())
+  name                String
+  email               String
+  source              String       @default("removenews")
+  hubspot_contact_id  String?
+  opted_into_followup Boolean      @default(false)
+  followup_sent       Boolean      @default(false)
+  followup_sent_at    DateTime?
+  converted           Boolean      @default(false)
+  created_at          DateTime     @default(now())
+
+  submissions         Submission[]
+
+  @@index([email])
+  @@index([created_at])
+  @@index([source])
+  @@index([converted, created_at])
+}
+
+model Submission {
+  id                     String        @id @default(cuid())
+  lead_id                String?
+  article_url            String
+  reasons                String[]
+  context_answers        Json          @default("{}")
+  generated_letter       String        @default("")
+  editor_contact         Json          @default("{}")
+  editorial_desk_contact Json          @default("{}")
+  scrape_status          ScrapeStatus  @default(PENDING)
+  scrape_data            Json?
+  letter_status          LetterStatus  @default(PENDING)
+  email_opened           Boolean       @default(false)
+  created_at             DateTime      @default(now())
+  updated_at             DateTime      @updatedAt
+
+  lead                   Lead?         @relation(fields: [lead_id], references: [id], onDelete: Cascade)
+  jobs                   N8nJob[]
+
+  @@index([lead_id])
+  @@index([scrape_status])
+  @@index([letter_status])
+  @@index([created_at])
+  @@index([article_url])
+}
+
+model N8nJob {
+  id            String    @id @default(cuid())
+  submission_id String
+  job_type      JobType
+  status        JobStatus @default(QUEUED)
+  payload       Json      @default("{}")
+  result        Json?
+  error         String?
+  attempts      Int       @default(0)
+  max_attempts  Int       @default(3)
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+
+  submission    Submission @relation(fields: [submission_id], references: [id], onDelete: Cascade)
+
+  @@index([submission_id])
+  @@index([status])
+  @@index([job_type])
+  @@index([created_at])
+  @@index([submission_id, status])
+  @@index([status, created_at])
+}

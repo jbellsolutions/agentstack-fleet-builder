@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+.env
+
+# Mac
+.DS_Store
+
+# App outputs
+jobs/
+input/
+work/
+exports/
+logs/
+dashboard.log
+dashboard.pid
+*.log
+*.mp4
+*.wav
+*.png
+
+# Editors
+.vscode/
+.idea/

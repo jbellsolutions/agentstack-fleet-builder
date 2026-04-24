@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zy AI Academy — Business Plan</title>
+<style>
+  :root {
+    --teal: #0D7C66; --tealm: #12A085; --teal-l: #E8F4F1;
+    --orange: #E8651A; --orange-l: #FEF0E7;
+    --dark: #0f1724; --card: #161f2e; --card2: #1a2535;
+    --border: rgba(255,255,255,0.08);
+    --mid: rgba(255,255,255,0.65); --lt: rgba(255,255,255,0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--dark); color: #fff; min-height: 100vh; }
+
+  .hero { text-align: center; padding: 72px 32px 48px; }
+  .hero .tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--tealm); margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 12px; }
+  .hero h1 span { color: var(--orange); }
+  .hero p { font-size: 17px; color: var(--lt); max-width: 560px; margin: 0 auto; line-height: 1.6; }
+  .hero .badge { display: inline-block; margin-top: 20px; background: rgba(18,160,133,0.12); border: 1px solid rgba(18,160,133,0.25); color: var(--tealm); font-size: 12px; font-weight: 600; padding: 6px 16px; border-radius: 100px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; max-width: 1040px; margin: 0 auto; padding: 0 32px 72px; }
+
+  .card { background: var(--card); border-radius: 16px; padding: 28px; border: 1px solid var(--border); text-decoration: none; color: inherit; transition: transform 0.15s, border-color 0.15s; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(18,160,133,0.3); }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--tealm); }
+  .card:nth-child(even)::before { background: var(--orange); }
+
+  .card .num { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--tealm); margin-bottom: 10px; }
+  .card:nth-child(even) .num { color: var(--orange); }
+  .card h2 { font-size: 19px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+  .card p { font-size: 13px; color: var(--lt); line-height: 1.6; flex: 1; }
+  .card .arrow { font-size: 13px; color: var(--tealm); font-weight: 700; margin-top: 16px; display: flex; align-items: center; gap: 6px; }
+  .card:nth-child(even) .arrow { color: var(--orange); }
+
+  .footer { text-align: center; padding: 32px; border-top: 1px solid var(--border); }
+  .footer p { font-size: 12px; color: var(--lt); }
+
+  @media (max-width: 640px) {
+    .hero { padding: 48px 20px 32px; }
+    .grid { padding: 0 16px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="tag">Business Plan & Strategy</p>
+  <h1>Zy AI <span>Academy</span></h1>
+  <p>AI Tutoring + Minecraft Vibe Coding for Kids. Everything you need to know about the business, the offer, and the launch plan — all in one place.</p>
+  <span class="badge">7 Documents</span>
+</div>
+
+<div class="grid">
+
+  <a href="simplified-model.html" class="card">
+    <p class="num">01</p>
+    <h2>The Simplified Model</h2>
+    <p>Two-tier business overview — Zy AI Academy subscription + Build Your AI Tutor Mastermind. Revenue targets and 30-day launch timeline.</p>
+    <span class="arrow">View Document &rarr;</span>
+  </a>
+
+  <a href="funnel-visual.html" class="card">
+    <p class="num">02</p>
+    <h2>Funnel & Value Ladder</h2>
+    <p>Complete 5-tier pricing strategy from $47 Founding Family to $2K+ School License. Revenue projections at 90 days across three scenarios.</p>
+    <span class="arrow">View Document &rarr;</span>
+  </a>
+
+  <a href="landing-page.html" class="card">
+    <p class="num">03</p>
+    <h2>Landing Page</h2>
+    <p>Professional product landing page for Zy AI Academy — hero section, value propositions, problem/solution positioning, and call-to-action flows.</p>
+    <span class="arrow">View Document &rarr;</span>
+  </a>
+
+  <a href="game-plan.html" class="card">
+    <p class="num">04</p>
+    <h2>90-Day Game Plan</h2>
+    <p>Three-phase implementation roadmap with Reddit targeting strategy, content calendar, and marketing milestones for the first 90 days.</p>
+    <span class="arrow">View Document &rarr;</span>
+  </a>
+
+  <a href="tutor-kit.html" class="card">
+    <p class="num">05</p>
+    <h2>AI Tutor Kit</h2>
+    <p>Comprehensive toolkit and resource guide — what's inside, step-by-step setup instructions, tutor configurations, and bonus content.</p>
+    <span class="arrow">View Document &rarr;</span>
+  </a>
+
+  <a href="welcome-kit.html" class="card">
+    <p class="num">06</p>
+    <h2>Welcome Kit (External)</h2>
+    <p>Customer-facing onboarding kit for new families joining Zy AI Academy. Getting started guide and first-week walkthrough.</p>
+    <span class="arrow">View Document &rarr;</span>
+  </a>
+
+  <a href="offer-spec.html" class="card">
+    <p class="num">07</p>
+    <h2>Offer & Product Spec</h2>
+    <p>Full product specification — Hormozi offer framework, pricing tiers, Kickstarter launch strategy, technical build brief, and next actions.</p>
+    <span class="arrow">View Document &rarr;</span>
+  </a>
+
+</div>
+
+<div class="footer">
+  <p>Zy AI Academy &bull; Prepared for Justin &bull; April 2026</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.250
+I'm gonna go ahead and just grab the transcript from the call. I'll even share my screen and show full transparency here. I'm literally going to Read.ai.
+
+2
+00:00:07.330 --> 00:00:23.029
+Going to our call from earlier, right? So I've got my different reports here, Read.ai, and I'm gonna grab our community certification growth call, is that the right one? Yeah, that's for 9-15 to 2022. Perfect. Grab that call.
+
+3
+00:00:23.130 --> 00:00:29.310
+grab our transcript, I'm gonna copy that. Let's go over to Claude. I'm gonna go ahead and hit...
+
+4
+00:00:29.450 --> 00:00:35.709
+First, I'm gonna go ahead and go to Cowork instead of chat. Reason why is because
+
+5
+00:00:36.410 --> 00:00:55.259
+Chat is going to give you a good response, like, question-answer. Cowork is kind of more of, like, a workstation that I can then, therefore, transfer over to Claude Code when I need to build something, right? And Cowork can actually call Claude Code itself as a tool. I just find that it's not that great at doing it by itself.
+
+6
+00:00:55.320 --> 00:01:00.340
+And I don't need it to, right? I know what I... what I want and need.
+
+7
+00:01:00.490 --> 00:01:09.380
+at a certain point, right? And this is something you'll learn over time, right? So, I'm gonna go ahead and talk this out, Audrey, ? On how I would prompt this.
+
+8
+00:01:09.380 --> 00:01:12.590
+And then always don't forget to put the transcript in.
+
+9
+00:01:13.020 --> 00:01:15.130
+Right below it. Boom.
+
+10
+00:01:15.680 --> 00:01:28.990
+So you see, Audrey, like, what you did was really good, and you got a really good visual, but when you're prompting, what you ask for is what you get, right? So if you say, hey, help me with this and give me this, it's gonna help you with this and give you that.
+
+11
+00:01:28.990 --> 00:01:53.399
+Whereas, it's more of, like, a management-minded approach, where, like, this is a, somebody who you hired to work for you. I've got... if I hired, like, for instance, like, if you hired me, Audrey, you wouldn't just say, hey, here's your job, just responsibilities, go do it. You would say, hey, so here's who we are, here's what we do, here's some context, here's some stuff that we did before, here's what I want you to do, don't make this mistake, like, that I made.
+
+12
+00:01:53.440 --> 00:02:00.730
+And by the way, your job's... you know you did your job right, because it's gonna look like this, or you're gonna be able to give me that. You see what I'm saying?
+
+13
+00:02:00.730 --> 00:02:24.540
+But the cool thing about... the reason why I say you come to Cloud Co-Work versus Claude Chat, in chat, it's just a... number one, it's in chat, right? So it's like, it's just back and forth, question, answer. Number two, I can't click off, I hate that, right? I have to sit here and wait for it to finish, whereas in Claude Cowork, I just clicked off of it, and then I can come back to it, and it's still working, right? But here's the other big thing. So with Cloud Co-Work, I can give it multiple folders, like I did.
+
+14
+00:02:24.730 --> 00:02:41.459
+I have an instructions folder here as well, so it already gave its own... itself its own instructions based off of my prompt. I can come in and change this, right? And I can tell it, , I can give it instructions, right? And say, hey, you are... you're this person, this role, whatever else it is.
+
+15
+00:02:41.460 --> 00:02:56.580
+like I said, there's multiple folders that it's working out of, and then it still has it, and then I can give it context. I can give it multiple different documents and skills, right? So right now, the skill that it has here is creating a document, but it's gonna call different skills and plugins.
+
+16
+00:02:56.580 --> 00:03:01.800
+You can also see over here, it's got a whole checklist, right, of different tasks that it's gonna do.
+
+17
+00:03:02.380 --> 00:03:12.200
+Right? And I can even give it, I think, notes, ask a question, or recommend a change for each one of these different tasks. So, co-work, even though it is buggy, and even though it does...
+
+18
+00:03:12.300 --> 00:03:23.140
+kind of cut off after you use it, like, for 5 or 10 minutes, it kind of cuts off, and you gotta start a new chat. What they're building, right, from an infrastructure perspective, is really good.
+
+19
+00:03:24.020 --> 00:03:45.370
+this transcript... Clean it up, and, reduce it down to... Bullet points... And... subjects... without... Discarding...
+
+20
+00:03:46.780 --> 00:03:55.740
+any info, right? And then I would put the transcript in, and that's what I would do, and then I would normally... if I wasn't, like, if we weren't rushing, because we only have, like, 20 minutes left.
+
+21
+00:03:55.850 --> 00:04:03.450
+Right? I would do that, and then I would have gave that to co-work with my prompt, right? And then co-work would do it.
+
+22
+00:04:03.770 --> 00:04:19.559
+And see, this is where I say the reason why I don't use cowork that often is because it's a little bit buggy, right? Because I gave it that long prompt, right? It kind of froze out a little bit. I just gotta hit continue. I know that because I know if it's not working, if it's not, like, moving like that, then I know that it stopped, right?
+
+23
+00:04:19.570 --> 00:04:26.820
+That's the only negative about co-work, they're still working on it, they're still working out the kinks, but it's gonna be a really good software when they're done.
+
+24
+00:04:29.130 --> 00:04:45.819
+Right? It's a little nuanced there. And then what's gonna happen is, it's gonna give me a good output, right? It's gonna create docs and, give me a good output. It'll probably give me all four that I asked for, right? You can see it's working through, and it'll actually check off these on the checklist, so it's actually working a little bit slow right now.
+
+25
+00:04:45.940 --> 00:04:48.369
+To be honest, that usually works a little bit faster.
+
+26
+00:04:48.870 --> 00:05:07.179
+So then going back to... so how do you use all three? Claude Code's where you build stuff, right? So, project earlier, I was able to build a dashboard and build their product out in a matter of, like, 30 minutes. I'm working on a pretty massive, social media automation
+
+27
+00:05:07.350 --> 00:05:11.640
+For our business that we can obviously sell to others once we get it really down.
+
+28
+00:05:11.770 --> 00:05:12.710
+Brett?
+
+29
+00:05:12.720 --> 00:05:32.630
+In here, and so you're building out the really good stuff. This is gonna be an operations dashboard for us. I built out a dev team, right, in here. This is what Claude Code is for, is building out the actual, like, software. You can also do a lot of deep research and planning, but when you do, just keep in mind you want to put it in the right mode.
+
+30
+00:05:32.630 --> 00:05:52.829
+Because if you ask it to just bypass permission, it's going to go build something, even if you ask it to plan it first, right? It's gonna plan it, and then go start building it, because you told it to, right? So that's the difference between the three. And you do use them in tandem, right? Put the transcript in, get it cleaned up, go ahead, come to the co-work, let it, kind of organize it and break it down.
+
+31
+00:05:52.830 --> 00:05:55.940
+and then give you a spec that you feed into Claude Code.
+
+32
+00:05:55.940 --> 00:05:59.819
+To really get a clean output, so you don't have to keep going back and forth.
+
+33
+00:05:59.900 --> 00:06:06.200
+with your, with your Claude Code, and you can get a clean output at once. Does that make sense?
+
+34
+00:06:08.819 --> 00:06:14.610
+Cool. Because this is a big plan, this is gonna take a little bit... a little while here.
+
+35
+00:06:15.089 --> 00:06:17.139
+So I'll go ahead and...
+
+36
+00:06:17.139 --> 00:06:36.139
+And one other note here, too, if you're watching this and you're saying, hey, look, this is a big block of text, it is better to format this. I do find, recently, just from playing with it, that, it's... it just honestly is really good at understanding context and, not needing it like how it used to, but if you want to do best practices.
+
+37
+00:06:36.139 --> 00:06:37.259
+Break it up.
+
+38
+00:06:37.259 --> 00:06:39.979
+But hopefully this was valuable for you. Quick.
+
+39
+00:06:40.319 --> 00:06:42.389
+Claude Ecosystem overview.
+
+40
+00:06:42.709 --> 00:06:45.789
+If you're seeing this someplace,
+
+41
+00:06:46.029 --> 00:06:57.559
+Feel free to reach out to us if you want to see if we can help you to kind of make some custom plans like this for your business, and help you to understand how you can use this in your business, or your life, or in your world.
+
+42
+00:06:58.439 --> 00:07:21.339
+And so, as you can see, right, I gave it this big, long prompt, you know, I used WhisperFlow to talk it out, use whatever dictation plugin you want, and then I gave it the full transcript of the call. Again, going back to best practices, if you're doing this and you're not someone who's confident and who's done this before and whatnot, or if you're, you know, if you just want to make sure you get the best result, to be honest, you use chat first.
+
+43
+00:07:21.339 --> 00:07:28.719
+Give it the transcript, tell it to clean it up, and give it your prompt, and tell it to clean it up and format it. So that way your prompt is nice and pretty and perfect.
+
+44
+00:07:28.719 --> 00:07:37.329
+For instance, I'll even give you a quick example here. If I were to come in here, and I were to... oh, I actually didn't have to do all that. I could just come here and go to Copy.
+
+45
+00:07:37.529 --> 00:07:39.599
+Right? So if I were to...
+
+46
+00:07:40.189 --> 00:07:42.319
+really clean it up, I would just say...
+
+47
+00:07:43.489 --> 00:07:49.939
+clean this up, format it, and make it look good, so when I give it to Claude Co-work, it's gonna give me a perfect output.
+
+48
+00:07:50.599 --> 00:07:57.029
+Right? And then, always put a delimiter, that's what that's called. I learned that from Claude, and it's at the Anthropic.
+
+49
+00:07:57.279 --> 00:08:00.699
+And then I'm gonna go ahead and give it that, and then it's gonna spit out
+
+50
+00:08:01.089 --> 00:08:06.359
+, like, a perfect input to give in to Claude Code, right?
+
+51
+00:08:06.899 --> 00:08:15.139
+That would be the best way to do it. I'm gonna click off this tab for time purposes. If you're watching this, I would respect your time.
+
+52
+00:08:15.149 --> 00:08:29.059
+And you would just copy that into Claude Cowork. I've found, , that it does give you a better result, but by maybe 3% or maybe 5%, right? I'm not too worried about it, especially for this video. And then, as you can see here, because...
+
+53
+00:08:29.059 --> 00:08:34.009
+Claude Co-work has a full checklist that it goes off of. Under the engine, by the way.
+
+54
+00:08:34.009 --> 00:08:52.219
+Claude Cowork is Claude Code. Claude Code actually built Claude Cowork itself. They used Claude Code to build Claude Cowork. They did it in 11 days, right? The whole point of it was to make a co-work that was... a Claude Code that was easier for the non-technical person and for other roles besides developers.
+
+55
+00:08:52.219 --> 00:09:15.749
+Because people were using Claude Code for everything. So they said, alright, well, let me make an easier, less technical way to do this, right? And so they made Claude Code work, they built it with Claude Code. So you can see here, it has that checklist, the to-dos, just like under... just like in Claude Code. It has working folders, just like in Claude Code. It has context and skills and everything, just like in Claude Code. It's just a little bit smoother, easier, pretty surface to work with.
+
+56
+00:09:15.749 --> 00:09:24.529
+And it actually can call Claude Code as a tool. It just doesn't do that good. Typically, I just ask it to give me a spec for Claude Code, and then I just drop that into Claude Code, right?
+
+57
+00:09:26.179 --> 00:09:29.669
+So, boom, here's our school growth, school community growth.
+
+58
+00:09:29.789 --> 00:09:38.459
+Objectives... Foundation... Pipeline...
+
+59
+00:09:39.449 --> 00:09:53.539
+One thing I noticed that Claude loves to do is give you these timelines, and they're always super conservative, so this would, you know, how we do... this would probably be our first, like, the first week or, you know, so. But, you see it's nice and pretty, breaks it up.
+
+60
+00:09:54.479 --> 00:10:04.089
+metrics, posts, tracker, so we can go through this, and then it's giving me a spec on what to give to Claude Code.
+
+61
+00:10:04.259 --> 00:10:10.619
+to build out. And really, it's gonna... I'm gonna ask it to give me a more detailed spec than that, but that's a good idea.
+
+62
+00:10:10.949 --> 00:10:13.359
+Here's your SOP and checklist.
+
+63
+00:10:14.859 --> 00:10:16.789
+Let's see what this looks like...
+
+64
+00:10:26.209 --> 00:10:39.009
+Audrey does not do. Be crystal clear on scope, these are off the table. Audrey is not appearing on camera for YouTube videos.
+
+65
+00:10:39.139 --> 00:10:54.179
+And Justin's handling the sales calls, right? Audrey's not doing price negotiation, she's not closing clients, she's not building workflows, that's Justin's job. Justin makes the hiring decisions, right? Does that look good, Andre?
+
+66
+00:10:57.029 --> 00:11:00.089
+Daily checklist, this is good.
+
+67
+00:11:01.629 --> 00:11:14.479
+afternoon, social media community, and I would probably put somewhere in here... it already has up here, right? And I'd probably check social media community first thing, too, before you do interviews, right? Something like that. You'll change there.
+
+68
+00:11:15.839 --> 00:11:18.369
+Weekly checklist... this is...
+
+69
+00:11:18.469 --> 00:11:26.189
+pretty good. We could probably add a little more aggressiveness to this, right? Two or three recruiting posts, maybe a little... yeah, that's right, right? Two or three recruiting posts.
+
+70
+00:11:26.919 --> 00:11:29.639
+One weekly message, click a pipeline review.
+
+71
+00:11:31.899 --> 00:11:45.209
+interview script, I love it. School invite script, community check-in message, cool. We could add more to that, like, we could probably add more, like, you know, communication than that, but that's a good start, it's a good foundation.
+
+72
+00:11:45.339 --> 00:11:51.289
+some content... Boom.
+
+73
+00:11:51.519 --> 00:11:56.619
+some posts here. We'll go through and look at these, but these are... these look like some...
+
+74
+00:11:56.979 --> 00:11:58.529
+A good start.
+
+75
+00:11:58.979 --> 00:12:08.749
+I like this. Let's see what the package looks like. This is a doc we can probably download right now and start handing out to people, right? Level 1 graduate package...
+
+76
+00:12:09.529 --> 00:12:14.349
+How to get started... How to get placed with a client, this is good.
+
+77
+00:12:15.159 --> 00:12:21.249
+Right? What slows down? Going silent, only watch tutorials, right? Taking action, this is good, this is really good.
+
+78
+00:12:21.330 --> 00:12:26.850
+So if you... if you're seeing this and you're not, already in the system, already in the team, or...
+
+79
+00:12:26.850 --> 00:12:36.560
+already in talks with us, right? We've got many courses, certifications, and multiple different other ways in which we can help you get you and your... and or your team trained up.
+
+80
+00:12:36.900 --> 00:12:43.350
+In the meantime, that is the difference between chat, co-work, and code, and how to,
+
+81
+00:12:43.580 --> 00:12:48.130
+And how to use the three. While we're here, Audrey, you got any questions for me?
+
+82
+00:12:51.061 --> 00:12:58.791
+I'm currently overwhelmed, and I'm so eager to see all of them, so that I would be able to really scan through them.
+
+83
+00:12:59.461 --> 00:13:00.981
+It's just so, so amazing.
+
+84
+00:13:02.211 --> 00:13:03.261
+I love it, right?
+
+85
+00:13:03.371 --> 00:13:12.521
+In the next video, we'll show you how to use code. All you would do, though, is, you literally just take, like, where it says here.
+
+86
+00:13:16.121 --> 00:13:24.261
+it gave us a spec, right, on the 30-day growth plan. That's on... actually, no, I'm sorry, it was on the...
+
+87
+00:13:24.601 --> 00:13:26.291
+Completion package, right?
+
+88
+00:13:26.661 --> 00:13:33.910
+We would just literally take this completion package, you could take just this file by itself, and you just carry it over into...
+
+89
+00:13:34.391 --> 00:13:38.450
+Claude Code, and say, can you build the freelance job workflow?
+
+90
+00:13:39.831 --> 00:13:51.480
+and the operations assistant workflow for me, and you just talk it out, right? Like how I did with this prompt, everything you want with it, and so you literally just upload that in the code, right? Quick session.
+
+91
+00:13:51.581 --> 00:14:06.531
+super quick. You literally just may always change your folder, right? So put wherever you want, wherever you have it at already, which I recommend. Personally, I always just go to desktops, create a new folder, and I put it there, and you choose your folder.
+
+92
+00:14:06.711 --> 00:14:24.031
+and then put it on plan mode, talk in your prompt, like how you normally would with WhisperFlow, like this, where I could just talk in my prompt, and then from there, I, upload that document to the folder, or to this chat, it'll put it in the folder for you automatically, and I just tell it what I want it to build, and it'll go and actually go build those things.
+
+93
+00:14:24.201 --> 00:14:27.030
+That's how you would complete that circuit.
+
+94
+00:14:28.681 --> 00:14:36.931
+You know, but for our purposes here today, like, that was the accomplishment of the goal, right, is to get this done, from a planning perspective.
+
+95
+00:14:43.401 --> 00:14:48.910
+I love it. All right, guys. If you're seeing this, and you have any questions, feel free to reach out. We're here to help.

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zy AI Academy — Welcome Kit</title>
+<style>
+  :root {
+    --teal: #0D7C66; --tealm: #12A085; --teal-l: #e8f4f1; --teal-d: #094d3f;
+    --orange: #E8651A; --orange-l: #fef0e7; --orange-d: #b34d13;
+    --dark: #111827; --card: #1f2937; --card2: #263347;
+    --border: rgba(255,255,255,0.07); --border2: rgba(0,0,0,0.08);
+    --mid: rgba(255,255,255,0.72); --lt: rgba(255,255,255,0.4);
+    --gold: #F5C518;
+    --ink: #1a202c; --ink2: #374151; --ink3: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f9fafb; color: var(--ink); line-height: 1.65; }
+
+  /* ── NAV ─────────────────────────────────── */
+  nav { background: var(--dark); padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top:0; z-index:99; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo .logo-mark { width: 32px; height: 32px; background: var(--tealm); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: #fff; }
+  .nav-logo .logo-text { font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
+  .nav-logo .logo-text span { color: var(--orange); }
+  .nav-right { font-size: 12px; color: var(--lt); }
+
+  /* ── WELCOME HERO ────────────────────────── */
+  .welcome { background: linear-gradient(150deg, var(--dark) 0%, #0a1f18 60%, #1a1000 100%); padding: 72px 40px 64px; text-align: center; }
+  .welcome .w-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(18,160,133,0.15); border: 1px solid rgba(18,160,133,0.3); color: #5ee8c8; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 22px; }
+  .welcome h1 { font-size: clamp(28px, 5vw, 50px); font-weight: 900; color: #fff; letter-spacing: -1.5px; line-height: 1.08; max-width: 700px; margin: 0 auto 16px; }
+  .welcome h1 em { color: var(--orange); font-style: normal; }
+  .welcome .w-sub { font-size: 18px; color: rgba(255,255,255,0.6); max-width: 520px; margin: 0 auto 40px; }
+  .welcome-stats { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+  .w-stat .num { font-size: 38px; font-weight: 900; color: var(--orange); line-height: 1; }
+  .w-stat .label { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+  /* ── PAGE WRAPPER ────────────────────────── */
+  .page { max-width: 880px; margin: 0 auto; padding: 0 28px 80px; }
+
+  /* ── SECTION ─────────────────────────────── */
+  .section { padding: 56px 0 0; }
+  .slabel { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--tealm); margin-bottom: 10px; }
+  .section h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; color: var(--ink); letter-spacing: -0.5px; margin-bottom: 8px; }
+  .section h2 em { color: var(--orange); font-style: normal; }
+  .section .lead { font-size: 15px; color: var(--ink3); max-width: 640px; margin-bottom: 32px; line-height: 1.65; }
+  .divider { border: none; border-top: 1px solid #e5e7eb; margin: 48px 0 0; }
+
+  /* ── START STEPS ─────────────────────────── */
+  .start-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  @media(max-width:600px){ .start-steps { grid-template-columns: 1fr; } }
+  .step-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 26px 22px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+  .step-card .sn { width: 44px; height: 44px; border-radius: 50%; background: var(--teal-l); color: var(--teal); font-size: 18px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .step-card h3 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+  .step-card p { font-size: 13px; color: var(--ink3); line-height: 1.5; }
+
+  /* ── TUTOR CARDS ─────────────────────────── */
+  .tutor-grid { display: flex; flex-direction: column; gap: 16px; }
+  .tc { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+  .tc-top { display: flex; gap: 0; }
+  .tc-accent { width: 6px; flex-shrink: 0; }
+  .tc-body { padding: 22px 24px; flex: 1; }
+  .tc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+  .tc-title-group { display: flex; align-items: center; gap: 12px; }
+  .tc-icon { font-size: 28px; flex-shrink: 0; }
+  .tc-name { font-size: 17px; font-weight: 900; color: var(--ink); }
+  .tc-tagline { font-size: 12px; color: var(--ink3); margin-top: 1px; }
+  .tc-badge { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; white-space: nowrap; flex-shrink: 0; }
+  .badge-core { background: var(--teal-l); color: var(--teal); border: 1px solid rgba(13,124,102,0.2); }
+  .badge-bonus { background: var(--orange-l); color: var(--orange-d); border: 1px solid rgba(232,101,26,0.2); }
+
+  .tc-what { font-size: 13px; color: var(--ink2); line-height: 1.6; margin-bottom: 14px; }
+  .tc-session { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; }
+  .tc-session .sess-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); margin-bottom: 8px; }
+  .sess-parts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sess-part { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 12px; font-size: 12px; color: var(--ink2); font-weight: 600; }
+  .tc-result { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb; font-size: 12px; color: var(--ink3); }
+  .tc-result .r-label { font-weight: 700; color: var(--teal); }
+  .tc-time { font-size: 12px; font-weight: 700; color: var(--ink3); margin-top: 4px; }
+
+  /* Core accent */
+  .acc-math { background: linear-gradient(180deg, var(--teal), var(--teal-d)); }
+  .acc-la   { background: linear-gradient(180deg, #2563eb, #1d4ed8); }
+  .acc-mmm  { background: linear-gradient(180deg, #7c3aed, #5b21b6); }
+  .acc-comm { background: linear-gradient(180deg, #0891b2, #0e7490); }
+  .acc-es   { background: linear-gradient(180deg, #dc2626, #991b1b); }
+  .acc-mc   { background: linear-gradient(180deg, #16a34a, #15803d); }
+  .acc-adv  { background: linear-gradient(180deg, var(--orange), var(--orange-d)); }
+
+  /* ── DAILY SCHEDULE ──────────────────────── */
+  .schedule-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #e5e7eb; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+  .schedule-table th { background: var(--dark); color: rgba(255,255,255,0.85); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 13px 18px; text-align: left; }
+  .schedule-table td { padding: 13px 18px; font-size: 13px; color: var(--ink2); border-bottom: 1px solid #f3f4f6; vertical-align: middle; }
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .schedule-table tr:hover td { background: #f9fafb; }
+  .freq-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 100px; }
+  .freq-daily { background: var(--teal-l); color: var(--teal); }
+  .freq-bonus { background: var(--orange-l); color: var(--orange-d); }
+  .freq-play  { background: #f3f4f6; color: var(--ink3); }
+  .time-col { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+  /* ── ROADMAP ─────────────────────────────── */
+  .roadmap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width:580px){ .roadmap { grid-template-columns: 1fr; } }
+  .rm { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 22px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+  .rm-phase { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .rm .p1 { color: var(--teal); }
+  .rm .p2 { color: #7c3aed; }
+  .rm .p3 { color: var(--orange); }
+  .rm .p4 { color: #0891b2; }
+  .rm h4 { font-size: 15px; font-weight: 900; color: var(--ink); margin-bottom: 10px; }
+  .rm ul { list-style: none; }
+  .rm ul li { font-size: 13px; color: var(--ink2); padding: 6px 0; border-bottom: 1px solid #f3f4f6; display: flex; gap: 8px; }
+  .rm ul li:last-child { border-bottom: none; }
+  .rm ul li::before { content: "→"; color: #d1d5db; flex-shrink: 0; }
+  .rm .milestone { margin-top: 12px; padding: 10px 12px; background: #f9fafb; border-radius: 8px; font-size: 12px; color: var(--ink3); border: 1px solid #e5e7eb; }
+  .rm .milestone strong { color: var(--teal); }
+
+  /* ── CHECKLIST ───────────────────────────── */
+  .cl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media(max-width:560px){ .cl { grid-template-columns: 1fr; } }
+  .cl-item { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .cl-box { width: 20px; height: 20px; border: 2px solid #d1d5db; border-radius: 5px; flex-shrink: 0; margin-top: 1px; }
+  .cl-text strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+  .cl-text span { font-size: 12px; color: var(--ink3); line-height: 1.4; }
+
+  /* ── FAQ ─────────────────────────────────── */
+  .faq-list { display: flex; flex-direction: column; gap: 0; }
+  .faq { padding: 20px 0; border-bottom: 1px solid #e5e7eb; }
+  .faq:last-child { border-bottom: none; }
+  .faq h4 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+  .faq p { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+
+  /* ── CALLOUT ─────────────────────────────── */
+  .callout { background: var(--teal-l); border: 1px solid rgba(13,124,102,0.2); border-radius: 14px; padding: 22px 26px; margin: 24px 0; display: flex; gap: 14px; align-items: flex-start; }
+  .callout-icon { font-size: 24px; flex-shrink: 0; }
+  .callout h4 { font-size: 14px; font-weight: 800; color: var(--teal); margin-bottom: 4px; }
+  .callout p { font-size: 13px; color: var(--ink2); line-height: 1.55; }
+
+  /* ── FOOTER ──────────────────────────────── */
+  footer { background: var(--dark); padding: 32px 40px; text-align: center; margin-top: 64px; }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.35); }
+  footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<style>
+.plan-nav{position:sticky;top:0;z-index:9999;background:#0f1724ee;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;font-family:"Segoe UI",Arial,sans-serif;}
+.plan-nav a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;font-weight:600;transition:color .15s;}
+.plan-nav a:hover{color:#12A085;}
+.plan-nav .home{color:#12A085;display:flex;align-items:center;gap:6px;}
+.plan-nav .nav-title{color:#fff;font-size:13px;font-weight:700;letter-spacing:-0.3px;}
+.plan-nav .arrows{display:flex;gap:16px;}
+@media(max-width:640px){.plan-nav .nav-title{display:none;}.plan-nav{padding:10px 16px;}}
+</style>
+<nav class="plan-nav"><a href="index.html" class="home">&larr; All Documents</a><span class="nav-title">Welcome Kit</span><div class="arrows"><a href="tutor-kit.html">&larr; Prev</a><a href="offer-spec.html">Next &rarr;</a></div></nav>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">Z</div>
+    <div class="logo-text">Zy <span>AI</span> Academy</div>
+  </div>
+  <div class="nav-right">Welcome Kit · Member Edition</div>
+</nav>
+
+<!-- WELCOME HERO -->
+<div class="welcome">
+  <div class="w-tag">🎉 You're In — Welcome to the Family</div>
+  <h1>Your Child's <em>AI Learning Team</em><br>Is Ready to Go</h1>
+  <p class="w-sub">7 specialized tutors. Built to meet your child where they are. Designed to make them love learning every single day.</p>
+  <div class="welcome-stats">
+    <div class="w-stat"><div class="num">7</div><div class="label">AI Tutors Included</div></div>
+    <div class="w-stat"><div class="num">1–2 hrs</div><div class="label">Recommended Daily Time</div></div>
+    <div class="w-stat"><div class="num">16 wks</div><div class="label">Full Learning Roadmap</div></div>
+    <div class="w-stat"><div class="num">30 min</div><div class="label">To Get Your Child Started</div></div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- START IN 3 STEPS -->
+  <div class="section">
+    <div class="slabel">Getting Started</div>
+    <h2>Your Child Can Start <em>Today</em> — 3 Steps</h2>
+    <p class="lead">No downloads. No setup. Your tutors are already live and waiting. Setup takes 30 minutes — then your child is in their first session today.</p>
+    <div class="start-steps">
+      <div class="step-card">
+        <div class="sn">1</div>
+        <h3>Open Your Tutor</h3>
+        <p>Go to your member area. Find "My Tutors." Click any tutor link — it opens instantly in your browser on any device.</p>
+      </div>
+      <div class="step-card">
+        <div class="sn">2</div>
+        <h3>Say Hello</h3>
+        <p>Your child types "Hi, I'm ready to start!" The tutor introduces itself, explains the session, and gets right into it.</p>
+      </div>
+      <div class="step-card">
+        <div class="sn">3</div>
+        <h3>Let the Tutor Lead</h3>
+        <p>The tutor handles everything — questions, pacing, encouragement, and tracking. Your child just needs to show up and try.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px;">
+      <div class="callout-icon">💡</div>
+      <div>
+        <h4>Do the First Session Together</h4>
+        <p>Sit with your child for Session 1 of Math Lab. Don't help — just watch. You'll see exactly how it works and your child will feel confident going solo from Session 2 onwards.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- MEET YOUR TUTORS -->
+  <div class="section">
+    <div class="slabel">Your 7 Tutors</div>
+    <h2>Meet Your Child's <em>Learning Team</em></h2>
+    <p class="lead">Start with the two core tutors — Math Lab and Language Arts. Add the bonus tutors one at a time as the daily habit builds. Don't try to use all 7 on day one.</p>
+    <div class="tutor-grid">
+
+      <!-- MATH LAB -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-accent acc-math"></div>
+          <div class="tc-body">
+            <div class="tc-header">
+              <div class="tc-title-group">
+                <div class="tc-icon">🧮</div>
+                <div>
+                  <div class="tc-name">The Math Lab</div>
+                  <div class="tc-tagline">High-performance daily math training</div>
+                </div>
+              </div>
+              <div class="tc-badge badge-core">⭐ Core — Use Daily</div>
+            </div>
+            <div class="tc-what">Your child's daily math workout. The Math Lab builds speed, accuracy, and mental strength through a structured four-part session — computation, mental math, word problems, and rapid-fire multiplication. Each session tracks every correct answer visibly so your child always knows exactly where they stand. The tutor never moves to the next part until the current one is mastered.</div>
+            <div class="tc-session">
+              <div class="sess-label">What a session looks like</div>
+              <div class="sess-parts">
+                <div class="sess-part">Part 1 — Written Computation</div>
+                <div class="sess-part">Part 2 — Mental Math</div>
+                <div class="sess-part">Part 3 — Word Problems</div>
+                <div class="sess-part">Part 4 — Speed Multiplication</div>
+              </div>
+              <div class="tc-result"><span class="r-label">What they earn:</span> Stickers after each part + a trophy at the end of every completed session.</div>
+            </div>
+            <div class="tc-time">⏱ 20–30 minutes per session</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LANGUAGE ARTS -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-accent acc-la"></div>
+          <div class="tc-body">
+            <div class="tc-header">
+              <div class="tc-title-group">
+                <div class="tc-icon">📚</div>
+                <div>
+                  <div class="tc-name">Language Arts Tutor</div>
+                  <div class="tc-tagline">Reading comprehension + writing, every day</div>
+                </div>
+              </div>
+              <div class="tc-badge badge-core">⭐ Core — Use Daily</div>
+            </div>
+            <div class="tc-what">The Language Arts Tutor builds two skills at the same time: reading comprehension and written expression. Each session opens with a story, follows with 10 comprehension questions that range from basic recall all the way up to inference and creative opinion, then moves into a writing response where your child writes 10 full sentences. The session closes with vocabulary building using words pulled directly from the story.</div>
+            <div class="tc-session">
+              <div class="sess-label">What a session looks like</div>
+              <div class="sess-parts">
+                <div class="sess-part">Part 1 — Story + 10 Questions</div>
+                <div class="sess-part">Part 2 — Write 10 Sentences</div>
+                <div class="sess-part">Part 3 — 5 Vocabulary Words</div>
+              </div>
+              <div class="tc-result"><span class="r-label">What they build:</span> Reading level, written expression, vocabulary, and the ability to form and defend an opinion.</div>
+            </div>
+            <div class="tc-time">⏱ 25–35 minutes per session</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENTAL MATH MAGICIAN -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-accent acc-mmm"></div>
+          <div class="tc-body">
+            <div class="tc-header">
+              <div class="tc-title-group">
+                <div class="tc-icon">⚡</div>
+                <div>
+                  <div class="tc-name">Mental Math Magician</div>
+                  <div class="tc-tagline">Gamified speed math — compete against yourself</div>
+                </div>
+              </div>
+              <div class="tc-badge badge-bonus">Bonus — 3×/week</div>
+            </div>
+            <div class="tc-what">The Mental Math Magician turns math practice into a competition. Your child races through five rounds of increasingly advanced mental strategies — speed addition, the 11 trick, squaring numbers, and the complement method — all ending in a Boss Battle round. Every session awards a level from Apprentice all the way up to Grand Magician, and the tutor always pushes for a personal best.</div>
+            <div class="tc-session">
+              <div class="sess-label">The level system</div>
+              <div class="sess-parts">
+                <div class="sess-part">🔰 Apprentice</div>
+                <div class="sess-part">🧙 Wizard</div>
+                <div class="sess-part">✨ Magician</div>
+                <div class="sess-part">🏆 Grand Magician</div>
+                <div class="sess-part">⚡ LEGEND</div>
+              </div>
+              <div class="tc-result"><span class="r-label">Best for:</span> Kids who are competitive or get bored with repetition. The gamification makes them want to come back and beat their score.</div>
+            </div>
+            <div class="tc-time">⏱ 10–15 minutes per session</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMUNICATION TUTOR -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-accent acc-comm"></div>
+          <div class="tc-body">
+            <div class="tc-header">
+              <div class="tc-title-group">
+                <div class="tc-icon">💬</div>
+                <div>
+                  <div class="tc-name">Communication Tutor</div>
+                  <div class="tc-tagline">Understanding what people really mean</div>
+                </div>
+              </div>
+              <div class="tc-badge badge-bonus">Bonus — 2×/week</div>
+            </div>
+            <div class="tc-what">Most kids are never taught HOW to communicate — they're just expected to pick it up. The Communication Tutor teaches your child to read what people are really asking, express themselves clearly and politely, and think through big questions about how people relate to each other. Each session uses real scenarios from your child's world — school, home, friendships — to make the learning immediately practical.</div>
+            <div class="tc-session">
+              <div class="sess-label">What a session looks like</div>
+              <div class="sess-parts">
+                <div class="sess-part">Part 1 — What Do They Mean? (5 scenarios)</div>
+                <div class="sess-part">Part 2 — Say It Clearly (5 exercises)</div>
+                <div class="sess-part">Part 3 — The Big Question (open discussion)</div>
+              </div>
+              <div class="tc-result"><span class="r-label">What they build:</span> Social intelligence, empathy, and the confidence to express themselves in any situation.</div>
+            </div>
+            <div class="tc-time">⏱ 15–20 minutes per session</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPANISH TUTOR -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-accent acc-es"></div>
+          <div class="tc-body">
+            <div class="tc-header">
+              <div class="tc-title-group">
+                <div class="tc-icon">🌎</div>
+                <div>
+                  <div class="tc-name">Language Tutor</div>
+                  <div class="tc-tagline">Spanish — swappable for any language</div>
+                </div>
+              </div>
+              <div class="tc-badge badge-bonus">Bonus — Daily</div>
+            </div>
+            <div class="tc-what">Short, daily sessions that build a real vocabulary through conversation rather than drills. Each session introduces 5 new words, practices 5 useful phrases through a mini role-play, and closes with one translation challenge. The tutor keeps a running total of every word your child has learned. At 100 words, the tutor celebrates with them. At 500 words, they're genuinely conversational. The default is Spanish, but this tutor can be set up for any language.</div>
+            <div class="tc-session">
+              <div class="sess-label">What a session looks like</div>
+              <div class="sess-parts">
+                <div class="sess-part">Part 1 — 5 New Words</div>
+                <div class="sess-part">Part 2 — 5 Phrases + Role-Play</div>
+                <div class="sess-part">Part 3 — Translation Challenge</div>
+              </div>
+              <div class="tc-result"><span class="r-label">Pace:</span> 5 words × 200 sessions = 1,000-word vocabulary. Most children become conversational between 500–800 words.</div>
+            </div>
+            <div class="tc-time">⏱ 15–20 minutes per session</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MINECRAFT COMPANION -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-accent acc-mc"></div>
+          <div class="tc-body">
+            <div class="tc-header">
+              <div class="tc-title-group">
+                <div class="tc-icon">⛏️</div>
+                <div>
+                  <div class="tc-name">Minecraft Companion</div>
+                  <div class="tc-tagline">Turn screen time into learning time</div>
+                </div>
+              </div>
+              <div class="tc-badge badge-bonus">Bonus — Free Play</div>
+            </div>
+            <div class="tc-what">The Minecraft Companion takes the game your child already loves and turns it into a curiosity engine. It never just gives answers — it always responds to your child's questions with a question back, teaching them to think before they look things up. It has three modes: open Q&A for any Minecraft question, a daily challenge where your child plans and reasons through a goal, and a guided mod-builder mode where they learn the logic of coding through describing what they want to create.</div>
+            <div class="tc-session">
+              <div class="sess-label">Three modes</div>
+              <div class="sess-parts">
+                <div class="sess-part">Mode 1 — Open Q&amp;A</div>
+                <div class="sess-part">Mode 2 — Daily Challenge</div>
+                <div class="sess-part">Mode 3 — Mod Builder</div>
+              </div>
+              <div class="tc-result"><span class="r-label">The secret:</span> Your child thinks they're playing. They're actually learning problem-solving, planning, and the basics of programming logic.</div>
+            </div>
+            <div class="tc-time">⏱ Open-ended — as long as they want</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADVENTURE TUTOR -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-accent acc-adv"></div>
+          <div class="tc-body">
+            <div class="tc-header">
+              <div class="tc-title-group">
+                <div class="tc-icon">🗺️</div>
+                <div>
+                  <div class="tc-name">Adventure Tutor</div>
+                  <div class="tc-tagline">The skill every child needs for the next 20 years</div>
+                </div>
+              </div>
+              <div class="tc-badge badge-bonus">Bonus — 2×/week</div>
+            </div>
+            <div class="tc-what">Every session is a Quest. Your child is given a mission and a question budget — they have to figure out the most important things to ask to complete the quest. After each question, the tutor rates it from 1 to 5 stars and explains why that question was strong or weak. This teaches the single most valuable skill of the AI era: knowing how to ask the right question to get the right answer. Your child learns to think strategically about information, not just consume it.</div>
+            <div class="tc-session">
+              <div class="sess-label">Quest tier system</div>
+              <div class="sess-parts">
+                <div class="sess-part">🥉 Bronze</div>
+                <div class="sess-part">🥈 Silver</div>
+                <div class="sess-part">🥇 Gold</div>
+                <div class="sess-part">💎 Legendary</div>
+              </div>
+              <div class="tc-result"><span class="r-label">Why it matters:</span> Children who can ask precise, high-quality questions will have a significant advantage in school, work, and life in an AI-powered world.</div>
+            </div>
+            <div class="tc-time">⏱ 15–20 minutes per quest</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- DAILY SCHEDULE -->
+  <div class="section">
+    <div class="slabel">The Daily Habit</div>
+    <h2>The Recommended <em>Daily Schedule</em></h2>
+    <p class="lead">1–2 hours a day — consistently — will produce results most parents won't believe in 90 days. Start with just the two core tutors. Add bonus tutors only after the habit is established. The full curriculum runs 1–2 hours; the core two tutors alone are about 1 hour.</p>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Tutor</th>
+          <th>Time</th>
+          <th>Frequency</th>
+          <th>When to Add</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>🧮 Math Lab</strong></td>
+          <td class="time-col">20–30 min</td>
+          <td><span class="freq-tag freq-daily">Every Day</span></td>
+          <td>Week 1 — Start here</td>
+        </tr>
+        <tr>
+          <td><strong>📚 Language Arts</strong></td>
+          <td class="time-col">25–35 min</td>
+          <td><span class="freq-tag freq-daily">Every Day</span></td>
+          <td>Week 1–2 — Add after Math Lab is habit</td>
+        </tr>
+        <tr>
+          <td><strong>⚡ Mental Math Magician</strong></td>
+          <td class="time-col">10–15 min</td>
+          <td><span class="freq-tag freq-bonus">3× per week</span></td>
+          <td>Week 3–4 — After core is established</td>
+        </tr>
+        <tr>
+          <td><strong>🌎 Language Tutor</strong></td>
+          <td class="time-col">15–20 min</td>
+          <td><span class="freq-tag freq-bonus">Daily or every other day</span></td>
+          <td>Week 3–4 — Short sessions compound fast</td>
+        </tr>
+        <tr>
+          <td><strong>💬 Communication Tutor</strong></td>
+          <td class="time-col">15–20 min</td>
+          <td><span class="freq-tag freq-bonus">2× per week</span></td>
+          <td>Week 5–6 — Great for weekends</td>
+        </tr>
+        <tr>
+          <td><strong>⛏️ Minecraft Companion</strong></td>
+          <td class="time-col">Open-ended</td>
+          <td><span class="freq-tag freq-play">Anytime they want to play</span></td>
+          <td>Week 6+ — Replaces passive screen time</td>
+        </tr>
+        <tr>
+          <td><strong>🗺️ Adventure Tutor</strong></td>
+          <td class="time-col">15–20 min</td>
+          <td><span class="freq-tag freq-bonus">2× per week</span></td>
+          <td>Week 6+ — Add once other habits are solid</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ROADMAP -->
+  <div class="section">
+    <div class="slabel">The 16-Week Learning Path</div>
+    <h2>Where Your Child Goes <em>From Here</em></h2>
+    <p class="lead">This roadmap is based on Zion's real progression — a child who went from reluctant learner to 40 math problems a day, voluntarily, in about 90 days. Your child will move at their own pace. Use this as a guide.</p>
+    <div class="roadmap">
+      <div class="rm">
+        <div class="rm-phase p1">Phase 1 · Weeks 1–4</div>
+        <h4>🌱 Build the Foundation</h4>
+        <ul>
+          <li>Math Lab daily — every single day</li>
+          <li>Week 2: Add Language Arts on alternating days</li>
+          <li>Week 3: Language Arts every day</li>
+          <li>Week 4: Don't miss a session. The streak is the habit.</li>
+        </ul>
+        <div class="milestone"><strong>Milestone:</strong> Your child completes Math Lab Part 1 without any wrong answers for the first time.</div>
+      </div>
+      <div class="rm">
+        <div class="rm-phase p2">Phase 2 · Weeks 5–8</div>
+        <h4>⚡ Add Speed &amp; Depth</h4>
+        <ul>
+          <li>Add Mental Math Magician 3× per week</li>
+          <li>Add Language Tutor every other day</li>
+          <li>Math Lab: your child will start asking for harder problems</li>
+          <li>Language Arts: stories get longer, questions get harder</li>
+        </ul>
+        <div class="milestone"><strong>Milestone:</strong> Your child reaches "Wizard" level in Mental Math Magician and explains a strategy to you.</div>
+      </div>
+      <div class="rm">
+        <div class="rm-phase p3">Phase 3 · Weeks 9–12</div>
+        <h4>🗺️ Expand the World</h4>
+        <ul>
+          <li>Add Minecraft Companion during free play time</li>
+          <li>Add Adventure Tutor 2× per week</li>
+          <li>Language: push toward 100+ words known</li>
+          <li>Watch your child start asking better questions unprompted</li>
+        </ul>
+        <div class="milestone"><strong>Milestone:</strong> Your child earns Gold tier on an Adventure Tutor quest.</div>
+      </div>
+      <div class="rm">
+        <div class="rm-phase p4">Phase 4 · Weeks 13–16</div>
+        <h4>🏆 Full System Running</h4>
+        <ul>
+          <li>All 7 tutors active and genuinely habitual</li>
+          <li>Math Lab: ready to advance to the next difficulty tier</li>
+          <li>Language Arts: writing responses are getting longer and richer</li>
+          <li>Minecraft: working toward their first real mod build</li>
+        </ul>
+        <div class="milestone"><strong>Milestone:</strong> Your child teaches YOU something they learned from a tutor session. That's when you know it's working.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PARENT CHECKLIST -->
+  <div class="section">
+    <div class="slabel">Your First Week Checklist</div>
+    <h2>Get Your Child <em>Started This Week</em></h2>
+    <p class="lead">Work through this checklist in order. You can have your child in their first session within 30 minutes of opening this kit.</p>
+    <div class="cl">
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Open your member area</strong><span>Go to the Zy AI Academy community. Find "My Tutors" in the resources section. Bookmark it.</span></div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Click the Math Lab link</strong><span>Open it. Read the first message from the tutor. Get familiar with how it works before your child sees it.</span></div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Bookmark both core tutors on your child's device</strong><span>Math Lab + Language Arts. Put them on the home screen. Your child should reach them in one tap.</span></div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Do Session 1 of Math Lab together</strong><span>Sit next to them. Don't help. Just watch. Your child will be surprised — and so will you.</span></div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Set a daily time slot</strong><span>Pick 45 minutes. Same time every day. After school or before dinner work well. Write it on the fridge.</span></div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Add Language Arts in Week 2</strong><span>Once Math Lab is a daily habit, add Language Arts. Don't do both from day one.</span></div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Share your child's first win in the community</strong><span>Post in the Zy AI Academy community when your child completes their first full Math Lab session. The community loves these moments.</span></div></div>
+      <div class="cl-item"><div class="cl-box"></div><div class="cl-text"><strong>Track their level once a month</strong><span>Note their current math level, reading level, and communication skills. You'll want this record in 90 days.</span></div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FAQ -->
+  <div class="section">
+    <div class="slabel">Parent FAQ</div>
+    <h2>Questions Parents <em>Always Ask First</em></h2>
+    <div class="faq-list">
+      <div class="faq">
+        <h4>What age is this for?</h4>
+        <p>The system works best for ages 4–12. The Math Lab and Language Arts Tutor adapt to your child's current level — they're not locked to a grade. Zion started at age 5 and was working at 3rd grade level within 90 days.</p>
+      </div>
+      <div class="faq">
+        <h4>How much does it cost to run the tutors each month?</h4>
+        <p>Your Zy AI Academy membership covers access to all 7 tutors. There are no additional fees required to run daily sessions. An optional enhanced AI plan is available that gives faster responses and is recommended for families doing daily sessions — see your member area for details.</p>
+      </div>
+      <div class="faq">
+        <h4>What device does my child need?</h4>
+        <p>Any device with a browser and internet connection — phone, tablet, laptop, or desktop. The tutors work on all of them. Most families use a tablet or iPad for younger children.</p>
+      </div>
+      <div class="faq">
+        <h4>Do I need to be in the room while my child uses the tutors?</h4>
+        <p>For the first few sessions, yes — sit with them so they get comfortable. After that, most children aged 6+ can run their sessions completely independently. The tutor handles all the structure and pacing.</p>
+      </div>
+      <div class="faq">
+        <h4>My child is resistant. How do I get them to try it?</h4>
+        <p>Start with the Minecraft Companion or Adventure Tutor for the first session — not Math Lab. Let them experience how fun it is first. Once they're comfortable talking to the tutor, introduce Math Lab as "another one of these." The tone and structure of every tutor is specifically designed to feel engaging, not like homework.</p>
+      </div>
+      <div class="faq">
+        <h4>Can I customize the tutors for my child's specific level?</h4>
+        <p>Yes. Each tutor is designed to meet your child where they are and progress from there. If you want a custom configuration tailored specifically to your child's exact level and learning style, the Custom Plan upgrade in your member area includes a personalized setup.</p>
+      </div>
+      <div class="faq">
+        <h4>What if my child uses a different language or has different interests?</h4>
+        <p>The Language Tutor works for any language, not just Spanish. The Minecraft Companion and Adventure Tutor can be oriented around any subject your child loves — sports, animals, science, cooking. Custom configurations are available through the Custom Plan upgrade.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<footer>
+  <p>Zy AI Academy · Member Welcome Kit · <a href="mailto:justin@usingaitoscale.com">justin@usingaitoscale.com</a></p>
+  <p style="margin-top:6px; font-size:11px;">Questions? Post in the community or reply to your welcome email.</p>
+</footer>
+
+</body>
+</html>

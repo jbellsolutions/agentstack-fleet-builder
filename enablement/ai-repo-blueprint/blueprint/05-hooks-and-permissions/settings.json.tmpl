@@ -1,0 +1,73 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/main/settings-schema.json",
+
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(git status)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git branch*)",
+      "Bash({{LINT_CMD}})",
+      "Bash({{TEST_CMD}})",
+      "Bash({{TYPECHECK_CMD}})",
+      "Bash({{BUILD_CMD}})"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)",
+      "Bash(curl*)",
+      "Bash(wget*)"
+    ]
+  },
+
+  "hooks": {
+    "afterEdit": [
+      {
+        "description": "Auto-lint after file edit",
+        "command": "{{LINT_CMD}} --fix {{FILE}} 2>/dev/null || true",
+        "conditions": {
+          "filePatterns": ["**/*.{{FILE_EXT}}"]
+        }
+      }
+    ],
+    "beforeWrite": [
+      {
+        "description": "Block writes to protected directories",
+        "command": "echo '{{FILE}}' | grep -qE '^(dist/|build/|node_modules/|\\.env)' && echo 'BLOCKED: Cannot write to protected path' && exit 1 || exit 0",
+        "conditions": {
+          "filePatterns": ["dist/**", "build/**", "node_modules/**", ".env"]
+        }
+      }
+    ],
+    "afterWrite": [
+      {
+        "description": "Auto-format after file write",
+        "command": "{{FORMAT_CMD}} {{FILE}} 2>/dev/null || true",
+        "conditions": {
+          "filePatterns": ["**/*.{{FILE_EXT}}"]
+        }
+      }
+    ],
+    "beforeCommit": [
+      {
+        "description": "Run tests before commit",
+        "command": "{{TEST_CMD}}"
+      },
+      {
+        "description": "Run lint before commit",
+        "command": "{{LINT_CMD}}"
+      }
+    ]
+  },
+
+  "context": {
+    "readFiles": [
+      "CLAUDE.md",
+      "docs/progress.md"
+    ]
+  }
+}

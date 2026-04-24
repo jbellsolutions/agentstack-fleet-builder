@@ -1,0 +1,7 @@
+{
+  "baseline": {"gstack": 74, "ai_readiness": 72, "self_healing": 28, "total": 174},
+  "rescore":   {"gstack": 87, "ai_readiness": 84, "self_healing": 40, "total": 211},
+  "delta":     {"gstack": 13, "ai_readiness": 12, "self_healing": 12, "total": 37},
+  "regression": false,
+  "timestamp": "2026-04-03T00:00:00Z"
+}

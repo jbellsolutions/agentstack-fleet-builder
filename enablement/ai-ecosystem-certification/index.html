@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Ecosystem Certification</title>
+    <meta
+      name="description"
+      content="Login-gated certification portal for the AI Ecosystem Certification covering Codex, Gemini, Anti-Gravity, Superset, and multi-model routing workflows."
+    />
+    <meta property="og:title" content="AI Ecosystem Certification" />
+    <meta
+      property="og:description"
+      content="Design and run your own multi-model AI ecosystem. Install Codex, Gemini CLI, Anti-Gravity, and Superset, then route intelligently across all of them."
+    />
+    <meta property="og:image" content="site/assets/brand/social-card.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark"></span>
+          <div>
+            <p class="eyebrow">Certification Portal</p>
+            <p class="brand-name">AI Ecosystem</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#benefits">Benefits</a>
+          <a href="#curriculum">Curriculum</a>
+          <button class="nav-button hidden" id="logout-button" type="button">Log Out</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="auth-shell reveal" id="auth-view">
+          <div class="auth-copy">
+            <p class="eyebrow" id="hero-kicker">Beyond Claude Code</p>
+            <h1 id="hero-title">AI Ecosystem Certification</h1>
+            <p class="hero-headline" id="hero-headline"></p>
+            <p class="hero-subheadline" id="hero-subheadline"></p>
+            <div class="stat-ribbon" id="stat-ribbon"></div>
+
+            <div class="marketing-grid" id="benefits">
+              <article class="marketing-card">
+                <p class="card-label">What This Is</p>
+                <h2>A complete multi-model training portal.</h2>
+                <p>
+                  Learn how to install, configure, and operate Codex, Gemini, Anti-Gravity, and
+                  Superset so you can run one coordinated AI ecosystem instead of isolated tools.
+                </p>
+              </article>
+              <article class="marketing-card">
+                <p class="card-label">Why You Should Do This</p>
+                <h2>Route smarter, lower spend, ship faster.</h2>
+                <p>
+                  This certification is built to help you avoid single-model lock-in and apply the
+                  routing patterns that can reduce AI costs by 60 to 80 percent while improving output.
+                </p>
+              </article>
+            </div>
+
+            <section class="audience-panel">
+              <div>
+                <p class="section-kicker">Who It Is For</p>
+                <div class="pill-list" id="audience-list"></div>
+              </div>
+              <div>
+                <p class="section-kicker">What You Will Leave With</p>
+                <div class="check-list" id="outcome-list"></div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="login-card">
+            <img
+              class="login-art"
+              src="site/assets/brand/hero-art.png"
+              alt="AI Ecosystem Certification artwork"
+            />
+            <div class="login-copy">
+              <p class="section-kicker" id="login-title">Get Free Access</p>
+              <h2>Unlock the certification portal.</h2>
+              <p id="login-subheadline">
+                Enter your email to access the full module library and get notified as new lessons drop.
+              </p>
+            </div>
+            <form id="login-form" class="login-form">
+              <label class="field">
+                <span>Email</span>
+                <input id="email" type="email" name="email" placeholder="you@company.com" required />
+              </label>
+              <label class="remember-row">
+                <input id="newsletter-optin" type="checkbox" checked />
+                <span>Also subscribe this email to the Kit newsletter</span>
+              </label>
+              <button class="button button-primary button-full" type="submit">Get Access</button>
+              <p class="form-note" id="login-feedback">
+                Static email gate for the course portal. With a Kit form action configured, this
+                can also capture the email for your newsletter list.
+              </p>
+            </form>
+            <iframe name="kit-optin-frame" class="sr-only-frame" title="Kit opt-in target"></iframe>
+          </aside>
+        </section>
+
+        <section class="portal hidden" id="portal-view">
+          <div class="portal-hero reveal">
+            <div>
+              <p class="eyebrow">Certification Dashboard</p>
+              <h2 id="portal-title">Welcome to the course.</h2>
+              <p class="portal-copy">
+                Watch the modules in order, then use each checklist to solidify your routing logic,
+                orchestration habits, and ecosystem setup decisions.
+              </p>
+            </div>
+            <div class="portal-card">
+              <p class="section-kicker">Progress Path</p>
+              <p class="portal-stat">Single Model -> Multi-Model Operator</p>
+              <p class="portal-small">Built for builders, operators, and AI implementation leaders.</p>
+            </div>
+          </div>
+
+          <section class="curriculum reveal" id="curriculum">
+            <div class="section-header">
+              <p class="section-kicker">Video Curriculum</p>
+              <h2>Watch the certification in the exact lesson order.</h2>
+              <p>
+                Each module includes a full lesson plus a practical checklist so the ideas turn into
+                real implementation decisions in your environment.
+              </p>
+            </div>
+            <div class="module-stack" id="module-grid"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

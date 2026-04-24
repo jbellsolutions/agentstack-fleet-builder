@@ -1,0 +1,211 @@
+{
+  "agent_name": "LinkedIn Connection Builder",
+  "agent_id": "ai-integrators-connection-builder",
+  "version": "1.0",
+  "description": "Sends personalized LinkedIn connection requests to Hot and Warm scored leads. Selects the most appropriate message template based on context (hiring signal, saw post, mutual connection, etc.). Personalizes each note with something specific about the prospect. Enforces daily limits and randomized timing.",
+  "based_on_template": "Automated LinkedIn Connection Builder",
+  "template_url": "https://www.airtop.ai/templates/automated-linkedin-connection-builder",
+
+  "trigger_type": "scheduled",
+  "schedule": {
+    "cron": "0 10 * * 1-5",
+    "timezone": "America/New_York",
+    "description": "Runs at 10 AM EST, Monday through Friday"
+  },
+
+  "inputs": {
+    "scored_leads_sheet_url": {
+      "description": "Google Sheet with scored leads (output of Agent 2)",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED",
+      "filter": "Only process rows where priority_tier IN ('HOT', 'WARM') AND connection_sent = false"
+    },
+    "connection_templates_file": {
+      "description": "YAML file with connection request message templates",
+      "type": "string",
+      "value": "connection_messages.yaml"
+    },
+    "daily_limit": {
+      "description": "Maximum connection requests per day",
+      "type": "integer",
+      "value": 10
+    },
+    "linkedin_account": {
+      "description": "LinkedIn account to send connection requests from",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED",
+      "notes": "Must be logged into Airtop browser session"
+    }
+  },
+
+  "outputs": {
+    "format": "google_sheets_update",
+    "columns_updated": [
+      "connection_sent",
+      "connection_sent_date",
+      "connection_template_used",
+      "connection_message_text",
+      "connection_status"
+    ],
+    "connection_log_sheet": {
+      "description": "Separate log tab tracking all connection requests",
+      "columns": [
+        "date",
+        "first_name",
+        "last_name",
+        "linkedin_url",
+        "template_used",
+        "personalization_snippet",
+        "message_sent",
+        "status",
+        "accepted_date"
+      ]
+    }
+  },
+
+  "template_selection_logic": {
+    "description": "How the agent selects which connection message template to use",
+    "priority_order": [
+      {
+        "template": "hiring_signal",
+        "condition": "Lead has detected_signals containing 'Posted VA/admin job' or 'hiring challenges'"
+      },
+      {
+        "template": "saw_post_pain_point",
+        "condition": "Lead was captured from a specific post comment (has post_url and comment_text)"
+      },
+      {
+        "template": "engaged_with_you",
+        "condition": "Lead liked or commented on Justin's LinkedIn post"
+      },
+      {
+        "template": "competitor_engaged",
+        "condition": "Lead was captured from competitor content monitoring (Agent 4)"
+      },
+      {
+        "template": "shared_engagement",
+        "condition": "Both lead and Justin engaged with the same post"
+      },
+      {
+        "template": "mutual_connection",
+        "condition": "LinkedIn shows mutual connections"
+      },
+      {
+        "template": "active_poster",
+        "condition": "Lead engagement_level is 'Power Poster' or 'Regular Poster'"
+      },
+      {
+        "template": "same_industry",
+        "condition": "Lead industry matches target industries"
+      },
+      {
+        "template": "event_context",
+        "condition": "Lead recently posted about or attended a relevant event"
+      },
+      {
+        "template": "local_connection",
+        "condition": "Lead is in the same geographic area"
+      }
+    ]
+  },
+
+  "personalization_rules": {
+    "required": "Every connection note MUST reference something specific about the person",
+    "sources": [
+      "Their recent post topic (from comment_text or post_url)",
+      "Their company name",
+      "Their industry",
+      "A mutual connection name",
+      "A specific hiring signal detected"
+    ],
+    "forbidden": [
+      "Generic compliments without specifics",
+      "Pricing or offer details",
+      "Links to websites or calendars",
+      "Emojis",
+      "Questions (save for DM after acceptance)",
+      "Messages over 300 characters"
+    ]
+  },
+
+  "target_industries": [
+    "Digital Marketing Agency",
+    "Social Media Agency",
+    "Creative Agency",
+    "Staffing/Recruiting",
+    "Insurance",
+    "Real Estate",
+    "E-commerce",
+    "SaaS",
+    "Professional Services",
+    "Home Services",
+    "Healthcare Practice",
+    "Financial Services"
+  ],
+
+  "icp_criteria": {
+    "minimum_score": 60,
+    "minimum_tier": "WARM",
+    "notes": "Only send connection requests to leads scored WARM (60+) or HOT (80+). HOT leads get priority in the daily queue."
+  },
+
+  "integration_webhook": {
+    "description": "Webhook to notify when connection requests are sent",
+    "url": "TO_BE_CONFIGURED",
+    "method": "POST",
+    "payload_format": {
+      "event": "connection_request_sent",
+      "lead": {
+        "first_name": "{{first_name}}",
+        "last_name": "{{last_name}}",
+        "linkedin_url": "{{linkedin_url}}",
+        "template_used": "{{template_used}}",
+        "message_sent": "{{message_sent}}",
+        "icp_score": "{{total_icp_score}}"
+      }
+    }
+  },
+
+  "safety_limits": {
+    "max_connections_per_day": 10,
+    "min_delay_between_requests_seconds": 120,
+    "max_delay_between_requests_seconds": 300,
+    "randomize_timing": true,
+    "max_daily_runs": 1,
+    "no_weekend_runs": true,
+    "warmup_schedule": {
+      "week_1": 5,
+      "week_2": 7,
+      "week_3_plus": 10
+    },
+    "skip_if_already_connected": true,
+    "skip_if_pending_request": true,
+    "skip_if_request_sent_last_30_days": true
+  },
+
+  "estimated_credits_per_run": {
+    "min": 50,
+    "max": 100,
+    "notes": "Lower credit usage since profile data is already enriched by Agent 2"
+  },
+
+  "build_notes": {
+    "priority": "CRITICAL - Build Week 1",
+    "estimated_build_time": "2-3 hours",
+    "template_customizations": [
+      "Implement template selection logic based on lead context",
+      "Add personalization engine using lead data from Agent 2",
+      "Configure 300-character limit enforcement",
+      "Set up connection log Google Sheet tab",
+      "Implement warmup schedule (5/day week 1, 7/day week 2, 10/day week 3+)"
+    ],
+    "testing_checklist": [
+      "Test template selection with different lead contexts",
+      "Verify all messages are under 300 characters after personalization",
+      "Confirm daily limit enforcement (stop at 10)",
+      "Test randomized timing between requests",
+      "Verify skip logic for already-connected profiles",
+      "Check connection log updates correctly"
+    ]
+  }
+}

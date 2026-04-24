@@ -1,0 +1,49 @@
+# Learning sources for the daily "learning nudge" section.
+# These are login-gated platforms that can't be scraped automatically.
+# You update progress manually; the system nudges you when you fall behind pace.
+
+learning_sources:
+  - id: anthropic_skilljar_claude_code_in_action
+    name: "Claude Code in Action"
+    url: "https://anthropic.skilljar.com/claude-code-in-action"
+    platform: skilljar
+    current_lesson: ""          # Fill: e.g. "Module 3 - Tool Use"
+    total_lessons: null         # Fill: total lesson count if known
+    progress_pct: 0             # Fill: 0-100
+    target_pace_days_per_lesson: 2
+    last_progress_date: null    # Fill: YYYY-MM-DD when you last worked on it
+
+  - id: anthropic_skilljar_hub
+    name: "Anthropic Learning Hub"
+    url: "https://anthropic.skilljar.com/"
+    platform: skilljar
+    current_lesson: ""
+    progress_pct: 0
+    target_pace_days_per_lesson: 3
+    last_progress_date: null
+
+  - id: claudecertifications_code_in_action
+    name: "Claude Certifications - Claude Code in Action"
+    url: "https://claudecertifications.com/courses/claude-code-in-action/what-is-a-coding-assistant"
+    platform: claudecertifications
+    current_lesson: ""
+    progress_pct: 0
+    target_pace_days_per_lesson: 2
+    last_progress_date: null
+
+  - id: skool_early_ai_adopters
+    name: "Early AI Adopters (SKOOL)"
+    url: "https://www.skool.com/earlyaidopters/"
+    platform: skool
+    check_mode: "manual"        # You manually note unread count/important posts
+    last_checked_date: null     # YYYY-MM-DD when you last checked the group
+    notes: ""                   # Free-form notes about what to catch up on
+
+# Nudge logic config
+nudge_settings:
+  # How many days behind pace before nudge turns urgent
+  urgent_threshold_days: 5
+  # Max learning sources to surface per briefing (avoid overwhelm)
+  max_nudges_per_day: 2
+  # Order: most behind first, then highest priority
+  sort_by: "days_behind_pace"

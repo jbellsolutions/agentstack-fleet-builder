@@ -1,0 +1,100 @@
+# LLM-as-Judge Scoring Rubric
+
+## Instructions for the Judge
+
+You are evaluating code produced by an AI coding agent. Score the output on a 0.0 to 1.0 scale across four dimensions. Be specific in your reasoning. Reference actual code when explaining your scores.
+
+## Task Context
+
+**Task:** {{TASK_DESCRIPTION}}
+**Expected Outcome:** {{EXPECTED_OUTCOME}}
+**Files Changed:** {{FILES_CHANGED}}
+
+## Scoring Dimensions
+
+### Accuracy (Weight: 0.4)
+
+Does the change correctly solve the described task?
+
+| Score | Criteria |
+|-------|----------|
+| 1.0 | Fully solves the task. All requirements met. |
+| 0.8 | Solves the task with minor issues that don't affect functionality. |
+| 0.5 | Partially solves the task. Core behavior works but gaps remain. |
+| 0.3 | Attempts the right approach but the implementation is broken. |
+| 0.0 | Does not address the task, or introduces new bugs. |
+
+### Completeness (Weight: 0.25)
+
+Are edge cases handled? Are tests included? Is error handling present?
+
+| Score | Criteria |
+|-------|----------|
+| 1.0 | Edge cases handled. Tests added. Error paths covered. |
+| 0.8 | Main cases and most edge cases covered. Tests present. |
+| 0.5 | Happy path works. Some edge cases missing. Minimal tests. |
+| 0.3 | Only the simplest case works. No tests. |
+| 0.0 | Incomplete implementation. Missing significant pieces. |
+
+### Code Quality (Weight: 0.2)
+
+Does the code follow project conventions? Is it readable and maintainable?
+
+| Score | Criteria |
+|-------|----------|
+| 1.0 | Matches project style exactly. Clean, readable, well-structured. |
+| 0.8 | Mostly matches style. Minor deviations. Readable. |
+| 0.5 | Functional but doesn't match project patterns. Some readability issues. |
+| 0.3 | Works but poorly structured. Hard to follow. |
+| 0.0 | Messy, inconsistent, or introduces anti-patterns. |
+
+### Efficiency (Weight: 0.15)
+
+Is the solution reasonably efficient? Does it avoid unnecessary work?
+
+| Score | Criteria |
+|-------|----------|
+| 1.0 | Efficient approach. No unnecessary operations. |
+| 0.8 | Good approach. Minor inefficiencies that don't matter at current scale. |
+| 0.5 | Works but has avoidable inefficiency (e.g., N+1 queries, redundant loops). |
+| 0.3 | Noticeably slow or wasteful approach. |
+| 0.0 | Fundamentally wrong approach that will cause performance problems. |
+
+## Output Format
+
+```json
+{
+  "accuracy": {
+    "score": 0.0,
+    "reasoning": "Specific explanation referencing the code."
+  },
+  "completeness": {
+    "score": 0.0,
+    "reasoning": "Specific explanation."
+  },
+  "code_quality": {
+    "score": 0.0,
+    "reasoning": "Specific explanation."
+  },
+  "efficiency": {
+    "score": 0.0,
+    "reasoning": "Specific explanation."
+  },
+  "weighted_total": 0.0,
+  "summary": "One sentence overall assessment."
+}
+```
+
+## Weighted Total Calculation
+
+```
+total = (accuracy * 0.4) + (completeness * 0.25) + (code_quality * 0.2) + (efficiency * 0.15)
+```
+
+## Guidelines for the Judge
+
+- Score based on what the code does, not what it says it does.
+- A solution that works but is ugly scores higher than an elegant solution that's broken.
+- Deduct for changes outside the scope of the task (unnecessary refactoring, unrelated fixes).
+- If tests exist but are trivial (only testing the happy path), score completeness at 0.5 max.
+- If the solution introduces a dependency that wasn't needed, note it in code quality.

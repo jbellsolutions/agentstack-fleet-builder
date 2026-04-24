@@ -1,0 +1,107 @@
+# Social SDR System — Global Settings
+
+system:
+  name: "Social SDR"
+  version: "1.0.0"
+  owner: "Justin Bellware"
+  business: "AI Integrators"
+
+# API Keys (loaded from environment variables)
+api_keys:
+  anthropic: "${ANTHROPIC_API_KEY}"
+  browser_use_cloud: "${BROWSER_USE_CLOUD_API_KEY}"
+  airtop: "${AIRTOP_API_KEY}"
+
+# LLM Settings
+llm:
+  model: "claude-sonnet-4-20250514"        # For comment/DM generation
+  model_cheap: "claude-haiku-4-5-20251001"  # For classification/routing
+  max_tokens: 300                           # Keep responses concise
+
+# Browser Settings
+browser:
+  headless: false          # Set true for production / background
+  timeout: 120             # seconds per browser action
+  stealth_mode: true       # Anti-detection features
+
+# Daily Schedule (local time, varies ±30 min for human pattern)
+schedule:
+  timezone: "America/New_York"
+  content_creation: "07:00"    # Create posts + images
+  posting: "08:00"             # Publish to FB/IG
+  engagement: "09:30"          # Comment, like, engage in groups
+  outreach: "12:00"            # Friend requests, DMs
+  conversation_work: "15:00"   # Follow up on open threads
+  lead_export: "17:00"         # Push leads to email system + sheets
+  reporting: "18:00"           # Daily summary
+
+# Daily Limits (HARD STOPS — exceeding = account ban)
+limits:
+  facebook:
+    friend_requests: 20
+    dms: 30
+    comments_per_group: 5
+    posts_per_group: 1
+    groups_per_session: 5
+    profile_posts: 1
+  instagram:
+    follows: 50
+    unfollows_per_day: 30
+    dms: 30
+    comments: 40
+    likes: 80
+    stories_watched: 50
+    posts: 1
+  linkedin:
+    connection_requests: 10     # Platform hard limit
+    dms_per_day: 20
+    post_engagement: 30         # Likes + comments
+
+# Human-Like Delay Ranges (seconds)
+delays:
+  between_actions: [30, 120]     # General pause between major actions
+  between_comments: [20, 60]     # Between commenting on posts
+  between_dms: [45, 150]         # Between sending DMs
+  between_follows: [15, 45]      # Between follows
+  page_load: [3, 8]              # Wait for page load
+  typing_per_char: [0.05, 0.15]  # Per-character typing delay
+  session_break: [300, 600]      # 5-10 min break every 30 min
+  typo_frequency: 0.05           # 1 in 20 messages gets a minor typo
+
+# Circuit Breakers
+circuit_breakers:
+  consecutive_errors_to_pause: 3     # Pause channel after 3 errors
+  pause_duration_minutes: 60         # How long to pause
+  platform_warning_pause_hours: 2    # "Going too fast" pause
+  recovery_speed_percent: 50         # Resume at 50% speed
+  recovery_duration_minutes: 30      # How long to stay at reduced speed
+  account_restrict_recovery_hours: 24
+  account_restrict_speed_percent: 25
+
+# Self-Improvement
+improvement:
+  review_day: "sunday"
+  min_sends_for_ab_test: 50       # Need 50+ sends before declaring winner
+  variants_per_template: 3        # Keep 3 active variants per template type
+  retire_threshold: 0.5           # Retire if performance < 50% of best
+  log_file: "state/improvement_log.md"
+
+# Integration Points
+integrations:
+  cold_email_vps:
+    host: "134.122.17.43"
+    dashboard_url: "http://134.122.17.43"
+    api_key: "cold-email-dev-key"
+    endpoint: "/api/leads/upload"
+  google_sheets:
+    spreadsheet_id: ""            # Fill when connected
+    sheet_name: "Social SDR Leads"
+  telegram:
+    bot_token: "${TELEGRAM_BOT_TOKEN}"
+    admin_id: "${TELEGRAM_ADMIN_ID}"
+
+# Database
+database:
+  path: "state/social_sdr.db"
+  backup_daily: true
+  backup_dir: "state/backups/"

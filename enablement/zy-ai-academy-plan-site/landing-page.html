@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zy AI Academy — AI Tutoring + Minecraft Coding for Kids</title>
+<style>
+  :root {
+    --teal: #0D7C66;
+    --teal-light: #E8F4F1;
+    --teal-mid: #12A085;
+    --orange: #E8651A;
+    --orange-light: #FEF0E7;
+    --dark: #1A1A2E;
+    --mid: #444;
+    --lt: #777;
+    --bg: #F7F9FB;
+    --white: #fff;
+    --rule: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--mid); line-height: 1.6; }
+
+  /* ── NAV ─────────────────────────────── */
+  nav {
+    background: var(--dark);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 99;
+  }
+  nav .logo { color: var(--white); font-size: 18px; font-weight: 800; letter-spacing: -0.5px; }
+  nav .logo span { color: var(--orange); }
+  nav .nav-cta {
+    background: var(--orange); color: var(--white);
+    border: none; padding: 9px 22px; border-radius: 6px;
+    font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none;
+  }
+
+  /* ── HERO ────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--dark) 0%, #0D2E26 100%);
+    padding: 80px 40px 70px;
+    text-align: center;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: var(--orange); color: var(--white);
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    padding: 5px 14px; border-radius: 100px; margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 900; color: var(--white); line-height: 1.1;
+    max-width: 820px; margin: 0 auto 20px;
+    letter-spacing: -1px;
+  }
+  .hero h1 em { color: var(--orange); font-style: normal; }
+  .hero .sub {
+    font-size: 19px; color: rgba(255,255,255,0.75);
+    max-width: 620px; margin: 0 auto 36px;
+  }
+  .hero-proof {
+    display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .hero-proof .stat { text-align: center; }
+  .hero-proof .stat .num { font-size: 36px; font-weight: 900; color: var(--orange); }
+  .hero-proof .stat .label { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+  .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange); color: var(--white);
+    padding: 16px 36px; border-radius: 8px; font-size: 17px;
+    font-weight: 800; border: none; cursor: pointer; text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 20px rgba(232,101,26,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(232,101,26,0.5); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 16px 30px; border-radius: 8px; font-size: 16px;
+    font-weight: 700; border: 2px solid rgba(255,255,255,0.3);
+    cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .hero .fine { font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 16px; }
+
+  /* ── SECTIONS ────────────────────────── */
+  section { padding: 72px 40px; }
+  section.alt { background: var(--white); }
+  .container { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 12px;
+  }
+  h2 { font-size: clamp(26px, 3.5vw, 38px); font-weight: 900; color: var(--dark); line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.5px; }
+  h2 em { color: var(--orange); font-style: normal; }
+  .lead { font-size: 18px; color: var(--lt); max-width: 680px; margin-bottom: 40px; }
+
+  /* ── PROBLEM ────────────────────────── */
+  .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .problem-card {
+    background: var(--bg); border: 1px solid var(--rule);
+    border-radius: 12px; padding: 24px;
+  }
+  .problem-card .icon { font-size: 28px; margin-bottom: 12px; }
+  .problem-card h3 { font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+  .problem-card p { font-size: 14px; color: var(--lt); line-height: 1.5; }
+
+  /* ── PROOF STRIP ─────────────────────── */
+  .proof-strip {
+    background: var(--teal); padding: 48px 40px; text-align: center;
+  }
+  .proof-strip h2 { color: var(--white); margin-bottom: 10px; }
+  .proof-strip .sub { color: rgba(255,255,255,0.75); font-size: 18px; max-width: 620px; margin: 0 auto 32px; }
+  .proof-numbers { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; }
+  .proof-numbers .item .num { font-size: 48px; font-weight: 900; color: var(--orange); }
+  .proof-numbers .item .label { font-size: 14px; color: rgba(255,255,255,0.7); }
+
+  /* ── WHAT YOU GET ────────────────────── */
+  .what-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 640px) { .what-grid { grid-template-columns: 1fr; } }
+  .what-card {
+    background: var(--white); border: 1px solid var(--rule);
+    border-radius: 14px; padding: 28px;
+    border-top: 4px solid var(--teal);
+  }
+  .what-card.orange { border-top-color: var(--orange); }
+  .what-card .card-icon { font-size: 32px; margin-bottom: 14px; }
+  .what-card h3 { font-size: 18px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+  .what-card .value { font-size: 12px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .what-card p { font-size: 14px; color: var(--lt); line-height: 1.55; }
+  .check-list { list-style: none; margin-top: 12px; }
+  .check-list li { font-size: 14px; color: var(--mid); padding: 4px 0; }
+  .check-list li::before { content: "✓  "; color: var(--teal); font-weight: 700; }
+
+  /* ── HOW IT WORKS ───────────────────── */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; gap: 28px; align-items: flex-start; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    min-width: 48px; height: 48px; border-radius: 50%;
+    background: var(--teal); color: var(--white);
+    font-size: 20px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step h3 { font-size: 17px; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+  .step p { font-size: 14px; color: var(--lt); line-height: 1.55; }
+
+  /* ── PRICING ─────────────────────────── */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: start; }
+  .price-card {
+    background: var(--white); border: 2px solid var(--rule);
+    border-radius: 16px; padding: 30px 24px;
+    position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--teal);
+    box-shadow: 0 8px 32px rgba(13,124,102,0.12);
+  }
+  .price-card .badge-pill {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--teal); color: var(--white);
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    padding: 4px 16px; border-radius: 100px; text-transform: uppercase; white-space: nowrap;
+  }
+  .price-card .tier { font-size: 13px; font-weight: 700; color: var(--lt); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .price-card .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+  .price-card .amount { font-size: 42px; font-weight: 900; color: var(--dark); }
+  .price-card .period { font-size: 14px; color: var(--lt); }
+  .price-card .orig { font-size: 13px; color: var(--lt); text-decoration: line-through; margin-bottom: 16px; }
+  .price-card ul { list-style: none; margin: 16px 0 24px; }
+  .price-card ul li { font-size: 14px; color: var(--mid); padding: 5px 0; border-bottom: 1px solid var(--rule); }
+  .price-card ul li::before { content: "✓  "; color: var(--teal); font-weight: 700; }
+  .price-card ul li:last-child { border-bottom: none; }
+  .btn-card {
+    display: block; width: 100%; text-align: center;
+    background: var(--teal); color: var(--white);
+    padding: 13px; border-radius: 8px; font-weight: 800; font-size: 15px;
+    border: none; cursor: pointer; text-decoration: none;
+  }
+  .price-card.featured .btn-card { background: var(--orange); }
+
+  /* ── GUARANTEE ───────────────────────── */
+  .guarantee-box {
+    background: var(--teal-light); border: 2px solid var(--teal);
+    border-radius: 16px; padding: 36px 40px;
+    display: flex; gap: 28px; align-items: flex-start;
+  }
+  .guarantee-box .shield { font-size: 52px; flex-shrink: 0; }
+  .guarantee-box h3 { font-size: 22px; font-weight: 900; color: var(--teal); margin-bottom: 10px; }
+  .guarantee-box p { font-size: 15px; color: var(--mid); line-height: 1.6; }
+
+  /* ── UPSELL LADDER ───────────────────── */
+  .ladder { display: flex; flex-direction: column; gap: 0; }
+  .rung {
+    display: flex; gap: 24px; align-items: flex-start;
+    padding: 24px; border-radius: 12px; margin-bottom: 12px;
+    background: var(--white); border: 1px solid var(--rule);
+  }
+  .rung.highlight { background: var(--orange-light); border-color: var(--orange); }
+  .rung .rung-price {
+    min-width: 80px; text-align: center;
+    font-size: 22px; font-weight: 900; color: var(--dark);
+  }
+  .rung .rung-price .rung-label { font-size: 11px; color: var(--lt); font-weight: 400; display: block; }
+  .rung h3 { font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+  .rung p { font-size: 14px; color: var(--lt); }
+  .rung .arrow { font-size: 28px; color: var(--rule); align-self: center; flex-shrink: 0; }
+
+  /* ── FAQ ─────────────────────────────── */
+  .faq-list { display: flex; flex-direction: column; gap: 0; }
+  .faq-item { padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-item h3 { font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+  .faq-item p { font-size: 14px; color: var(--lt); line-height: 1.6; }
+
+  /* ── CTA FOOTER ──────────────────────── */
+  .cta-footer {
+    background: linear-gradient(135deg, var(--dark), #0D2E26);
+    padding: 80px 40px; text-align: center;
+  }
+  .cta-footer h2 { color: var(--white); max-width: 680px; margin: 0 auto 16px; }
+  .cta-footer .sub { color: rgba(255,255,255,0.65); font-size: 17px; max-width: 520px; margin: 0 auto 36px; }
+  .cta-footer .fine { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 20px; }
+
+  /* ── FOOTER ──────────────────────────── */
+  footer {
+    background: var(--dark); border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 24px 40px; text-align: center;
+    font-size: 13px; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── CONTENT STRATEGY CARD ───────────── */
+  .strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .strategy-card {
+    background: var(--white); border: 1px solid var(--rule);
+    border-radius: 12px; padding: 22px 20px;
+    text-align: center;
+  }
+  .strategy-card .s-icon { font-size: 30px; margin-bottom: 10px; }
+  .strategy-card h3 { font-size: 14px; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+  .strategy-card .platform { font-size: 12px; color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .strategy-card p { font-size: 13px; color: var(--lt); line-height: 1.45; }
+
+  /* ── PRIVACY BADGE ───────────────────── */
+  .privacy-banner {
+    background: #1A1A2E; padding: 20px 32px;
+    border-radius: 12px; display: flex; gap: 16px; align-items: center;
+    margin-bottom: 32px;
+  }
+  .privacy-banner .icon { font-size: 32px; }
+  .privacy-banner h3 { font-size: 15px; font-weight: 800; color: var(--white); margin-bottom: 4px; }
+  .privacy-banner p { font-size: 13px; color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<style>
+.plan-nav{position:sticky;top:0;z-index:9999;background:#0f1724ee;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;font-family:"Segoe UI",Arial,sans-serif;}
+.plan-nav a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;font-weight:600;transition:color .15s;}
+.plan-nav a:hover{color:#12A085;}
+.plan-nav .home{color:#12A085;display:flex;align-items:center;gap:6px;}
+.plan-nav .nav-title{color:#fff;font-size:13px;font-weight:700;letter-spacing:-0.3px;}
+.plan-nav .arrows{display:flex;gap:16px;}
+@media(max-width:640px){.plan-nav .nav-title{display:none;}.plan-nav{padding:10px 16px;}}
+</style>
+<nav class="plan-nav"><a href="index.html" class="home">&larr; All Documents</a><span class="nav-title">Landing Page</span><div class="arrows"><a href="funnel-visual.html">&larr; Prev</a><a href="game-plan.html">Next &rarr;</a></div></nav>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Zy <span>AI</span> Academy</div>
+  <a href="#pricing" class="nav-cta">Get Early Access →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🚀 Early Access — Founding Family Pricing</div>
+  <h1>Your Child Learns More in<br><em>20 Minutes with AI</em><br>Than an Hour of Homework</h1>
+  <p class="sub">A done-for-you AI tutor system + Minecraft coding curriculum that makes your kid want to learn every single day.</p>
+  <div class="hero-proof">
+    <div class="stat"><div class="num">40</div><div class="label">Math problems / day<br>(real 5-year-old)</div></div>
+    <div class="stat"><div class="num">3rd</div><div class="label">Grade math level<br>at age 5</div></div>
+    <div class="stat"><div class="num">20 min</div><div class="label">Per day.<br>That's it.</div></div>
+  </div>
+  <div class="cta-group">
+    <a href="#pricing" class="btn-primary">Get Founding Family Access — $47</a>
+    <a href="#how" class="btn-secondary">See How It Works</a>
+  </div>
+  <p class="fine">30-day money-back guarantee. No subscriptions. Lifetime access.</p>
+</div>
+
+<!-- PROBLEM -->
+<section class="alt">
+  <div class="container">
+    <div class="section-label">The Problem</div>
+    <h2>Kids Are Smart. The System Is <em>Broken.</em></h2>
+    <p class="lead">Traditional tutoring is expensive, scheduling is a nightmare, and most kids zone out anyway. Here's what parents are actually dealing with:</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="icon">💸</div>
+        <h3>Tutoring costs $60–120/hr</h3>
+        <p>And you're not even sure it's working. Most sessions are 30% review and 70% trying to keep the kid engaged.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">😤</div>
+        <h3>Homework battles every night</h3>
+        <p>You fight to get them to sit down. They resist. You give up. Nothing gets done and everyone's frustrated.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">📱</div>
+        <h3>Screens are the competition</h3>
+        <p>Minecraft, YouTube, and Roblox win every time against a worksheet. Until now.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🤖</div>
+        <h3>AI is everywhere — except education</h3>
+        <p>Your kid is going to grow up using AI tools. They should learn how to work with them, not fear them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF STRIP -->
+<div class="proof-strip">
+  <div class="container">
+    <h2>The Proof Is a Five-Year-Old Named Zy</h2>
+    <p class="sub">This system wasn't built in a lab. It was built for one kid, tested every single day, and it works. Here's where Zy is after using it daily.</p>
+    <div class="proof-numbers">
+      <div class="item"><div class="num">40</div><div class="label">Math questions completed daily</div></div>
+      <div class="item"><div class="num">3rd+</div><div class="label">Grade math at age 5</div></div>
+      <div class="item"><div class="num">9–10yr</div><div class="label">Communication level</div></div>
+      <div class="item"><div class="num">Daily</div><div class="label">Habit — no fights, no forcing</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT YOU GET -->
+<section id="what">
+  <div class="container">
+    <div class="section-label">What You Get</div>
+    <h2>Everything Your Child Needs to <em>Love Learning</em></h2>
+    <p class="lead">One system. Two products. Zero tutoring sessions to schedule.</p>
+    <div class="what-grid">
+      <div class="what-card">
+        <div class="card-icon">🎓</div>
+        <div class="value">Product 1 — AI Tutor System</div>
+        <h3>Done-For-You AI Tutors</h3>
+        <p>Pre-built ChatGPT custom tutors for math and language arts. Configured for your child's exact level. Parent sets it up once in under 10 minutes.</p>
+        <ul class="check-list">
+          <li>Math tutor (grades K–5 adaptive)</li>
+          <li>Language arts tutor</li>
+          <li>Daily habit template + session tracker</li>
+          <li>Weekly parent progress summary</li>
+          <li>Homework help prompt pack</li>
+        </ul>
+      </div>
+      <div class="what-card orange">
+        <div class="card-icon">⛏️</div>
+        <div class="value">Product 2 — Minecraft Mod Curriculum</div>
+        <h3>Safe Vibe Coding for Kids</h3>
+        <p>Kids build their own Minecraft Java mods using AI coding assistants. They learn to think like engineers — and they have a blast doing it.</p>
+        <ul class="check-list">
+          <li>5 guided mod projects (Founding Family gets all 5)</li>
+          <li>Step-by-step AI prompt starters</li>
+          <li>Screen-recorded walkthrough videos</li>
+          <li>No coding experience required</li>
+          <li>Works with Claude + ChatGPT</li>
+        </ul>
+      </div>
+      <div class="what-card">
+        <div class="card-icon">📊</div>
+        <div class="value">Parent Dashboard</div>
+        <h3>See Progress Without Hovering</h3>
+        <p>A simple web dashboard where your child tracks their streak, you see their progress, and the system tells you what to do next.</p>
+        <ul class="check-list">
+          <li>Child's daily mission screen</li>
+          <li>Streak counter (kids love this)</li>
+          <li>Parent progress log</li>
+          <li>Level-up milestones</li>
+        </ul>
+      </div>
+      <div class="what-card orange">
+        <div class="card-icon">🏆</div>
+        <div class="value">Founding Family Bonus</div>
+        <h3>Lifetime Access + Future Updates</h3>
+        <p>Founding families get every new mod, every new tutor configuration, every curriculum update — forever. No subscription. One price. Done.</p>
+        <ul class="check-list">
+          <li>All future Minecraft mod drops</li>
+          <li>New subject tutors as they launch</li>
+          <li>Private founding-family community</li>
+          <li>Early access to AI Tutor Certification</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="alt" id="how">
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2>From Purchase to First Session in <em>Under an Hour</em></h2>
+    <p class="lead">Five steps. Done once. Then your child uses it every day independently.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Build Your Child's Profile</h3>
+          <p>Enter your child's name, age, grade, and a few quick questions. The system uses this to calibrate the tutor to their exact level — not too easy, not frustrating.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Install the AI Tutors (5 minutes)</h3>
+          <p>The dashboard generates custom tutor prompts based on your child's profile. You copy them into ChatGPT in one click. No technical knowledge needed.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Set the Daily Habit</h3>
+          <p>Pick a 20-minute window. Set it as a daily routine — after school, before dinner, whenever. The habit template handles the structure so you don't have to.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h3>Your Child Starts Their First Session</h3>
+          <p>They open the dashboard, see their missions for the day, click "Start Math Tutor," and the AI takes over. First session happens today.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <h3>Watch Them Level Up Over 30 Days</h3>
+          <p>You get a weekly email summary. Your child gets a streak counter they'll actually care about. Most kids are hooked within the first week.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section>
+  <div class="container">
+    <div class="guarantee-box">
+      <div class="shield">🛡️</div>
+      <div>
+        <h3>The 30-Day "They'll Use It" Guarantee</h3>
+        <p>If your child doesn't complete 10 AI tutoring sessions in their first 30 days, we'll refund you in full — no questions asked. We take the risk because we know this system works. You have nothing to lose except the homework battles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="alt" id="pricing">
+  <div class="container">
+    <div class="section-label">Pricing</div>
+    <h2>Simple Pricing. <em>No Subscriptions.</em></h2>
+    <p class="lead">Founding family pricing is only available during this early access launch. Once we hit capacity, the price goes up.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="tier">Starter</div>
+        <div class="price-row"><span class="amount">$97</span><span class="period">one-time</span></div>
+        <p class="orig">&nbsp;</p>
+        <ul>
+          <li>AI Tutor System (math + language arts)</li>
+          <li>Minecraft Mod Curriculum (Mod 1)</li>
+          <li>Parent Dashboard access</li>
+          <li>Daily habit template</li>
+          <li>Standard support</li>
+        </ul>
+        <a href="#" class="btn-card">Get Started</a>
+      </div>
+      <div class="price-card featured">
+        <div class="badge-pill">⭐ Most Popular</div>
+        <div class="tier">Founding Family</div>
+        <div class="price-row"><span class="amount">$47</span><span class="period">one-time</span></div>
+        <p class="orig">Normally $97 — save 50%</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>All 5 Minecraft Mods (lifetime)</li>
+          <li>Lifetime updates — free forever</li>
+          <li>Private founding community</li>
+          <li>Early access to new subjects</li>
+        </ul>
+        <a href="#" class="btn-card">Join as a Founding Family →</a>
+      </div>
+      <div class="price-card">
+        <div class="tier">Custom Plan</div>
+        <div class="price-row"><span class="amount">$297</span><span class="period">one-time</span></div>
+        <p class="orig">&nbsp;</p>
+        <ul>
+          <li>Everything in Founding Family</li>
+          <li>Done-for-you tutor setup (we configure it for your child)</li>
+          <li>1 live 30-min onboarding call</li>
+          <li>Custom mod project for your kid's interests</li>
+          <li>90-day priority support</li>
+        </ul>
+        <a href="#" class="btn-card">Get My Custom Plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE LADDER -->
+<section>
+  <div class="container">
+    <div class="section-label">The Full Value Ladder</div>
+    <h2>Start Small. <em>Scale When Ready.</em></h2>
+    <p class="lead">The system grows with your family — and with the platform.</p>
+    <div class="ladder">
+      <div class="rung">
+        <div class="rung-price">$47<span class="rung-label">one-time</span></div>
+        <div>
+          <h3>🚀 Founding Family — The System</h3>
+          <p>Full AI tutor setup + Minecraft mod curriculum. Your child starts learning today. Parents spend 10 minutes on setup, kids run independently from there.</p>
+        </div>
+      </div>
+      <div class="rung highlight">
+        <div class="rung-price">$297<span class="rung-label">one-time</span></div>
+        <div>
+          <h3>⭐ Custom Plan — Done For You</h3>
+          <p>We configure everything specifically for your child. Includes a live onboarding call and 90 days of priority support. Best for parents who want zero setup hassle.</p>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="rung-price">$97<span class="rung-label">per quarter</span></div>
+        <div>
+          <h3>🔄 Academy Club — New Curriculum Every Quarter</h3>
+          <p>New Minecraft mod drops, new tutor prompt packs, and a quarterly group session. Keep the learning fresh and the streak alive.</p>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="rung-price">$497<span class="rung-label">one-time</span></div>
+        <div>
+          <h3>🏆 AI Tutor Certification — Coming Soon</h3>
+          <p>Get certified to set up and run Zy AI Academy systems for other families. Access to the tutor marketplace, done-for-you templates, and automated client matching. You set your rates.</p>
+        </div>
+      </div>
+      <div class="rung">
+        <div class="rung-price">$2K+<span class="rung-label">per school</span></div>
+        <div>
+          <h3>🏫 School / Co-op Licensing — Enterprise</h3>
+          <p>License the full Zy AI Academy system for a school, homeschool co-op, or after-school program. Includes setup support and a teacher dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT STRATEGY / NO FACE NEEDED -->
+<section class="alt">
+  <div class="container">
+    <div class="section-label">Content Strategy — No Face Required</div>
+    <h2>How We Build Audience <em>Without Exposing Zy</em></h2>
+    <p class="lead">The proof doesn't need a face. Screen recordings, a dad on camera, and Zy's laughter in the background are more compelling than a polished YouTube channel anyway.</p>
+    <div class="privacy-banner">
+      <div class="icon">🔒</div>
+      <div>
+        <h3>Zy's Privacy Is Non-Negotiable</h3>
+        <p>No full face in paid ads. No personal details. Zy is the invisible co-star — his progress is the proof, his voice is the charm, but his privacy stays protected. Dad's on camera. The screen is the demo.</p>
+      </div>
+    </div>
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="s-icon">🎬</div>
+        <div class="platform">YouTube / TikTok</div>
+        <h3>Screen + Voice Only</h3>
+        <p>Record Zy's ChatGPT sessions. Dad narrates. Zy's voice laughing in the background. No face needed — the numbers on screen do the convincing.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="s-icon">🧵</div>
+        <div class="platform">Reddit / Twitter</div>
+        <h3>Fastest Path to Customers</h3>
+        <p>"Here's how my 5-year-old does 40 math problems a day with AI" — one thread, 3 subreddits, no video needed. This is the fastest cold traffic channel.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="s-icon">🚀</div>
+        <div class="platform">ProductHunt</div>
+        <h3>Launch Day Spike</h3>
+        <p>Submit on a Tuesday. "AI Tutor System for Kids" hits the front page. Community upvotes, comments = social proof. 200–500 visitors in one day.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="s-icon">📧</div>
+        <div class="platform">Email / Beehiiv</div>
+        <h3>"What Zy Learned Today"</h3>
+        <p>A daily or weekly email: one thing Zy did with AI that day. Short, real, useful. Subscribers become buyers. Buyers become evangelists.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="s-icon">⛏️</div>
+        <div class="platform">Minecraft / Gaming Forums</div>
+        <h3>Niche Gold</h3>
+        <p>Parents in Minecraft communities are already sold on the game. Showing that it teaches coding and AI skills closes the deal instantly.</p>
+      </div>
+      <div class="strategy-card">
+        <div class="s-icon">🏫</div>
+        <div class="platform">Homeschool Groups</div>
+        <h3>Highest Intent Buyers</h3>
+        <p>Facebook Groups for homeschool parents are the highest-intent audience on the internet. One post from a real parent there can drive 50+ sales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2>Questions <em>Parents Always Ask</em></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>What age is this for?</h3>
+        <p>The AI tutor system works well for kids ages 4–12. The Minecraft mod curriculum is best for ages 6+. Zy started at age 5 and the system adapts to his level — it'll adapt to your child's too.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do I need to know anything about AI or coding?</h3>
+        <p>No. If you can copy and paste, you can set this up. The dashboard walks you through every step. No technical background required — the system is designed for busy parents, not engineers.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does my child need Minecraft Java Edition already?</h3>
+        <p>For the mod curriculum, yes — Minecraft Java Edition on a PC or Mac is required (sold separately, ~$30). The AI tutor system works on any device with a browser and a free ChatGPT account.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is ChatGPT free to use for this?</h3>
+        <p>Yes. The AI tutors are built on ChatGPT, which has a generous free tier. No paid ChatGPT subscription is required to get started. If you have ChatGPT Plus, the experience is even better.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is this a subscription?</h3>
+        <p>No. One payment. Lifetime access. No monthly fees, no renewal reminders. Founding Family members also get all future curriculum updates at no additional cost.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if my child doesn't use it?</h3>
+        <p>That's what the guarantee is for. If your child doesn't complete 10 sessions in 30 days, you get a full refund. No questions. We'd rather refund you than have a product that doesn't get used.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FOOTER -->
+<div class="cta-footer">
+  <h2>Your Child Could Start Their First AI Session <em>Today</em></h2>
+  <p class="sub">Setup takes under an hour. The learning habit lasts a lifetime. Founding family pricing won't be available after this launch.</p>
+  <div class="cta-group">
+    <a href="#pricing" class="btn-primary">Get Founding Family Access — $47 →</a>
+  </div>
+  <p class="fine">30-day money-back guarantee · No subscriptions · Lifetime access · Instant delivery</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Zy AI Academy · Built by a dad, tested by his son · <a href="mailto:justin@usingaitoscale.com" style="color:rgba(255,255,255,0.4);">justin@usingaitoscale.com</a></p>
+</footer>
+
+</body>
+</html>

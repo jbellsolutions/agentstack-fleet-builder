@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Data outputs (large JSON files)
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+dist/
+build/
+
+# Temporary files
+tmp/
+temp/
+.cache/
+# Submodule repos (linked separately)
+eddie-vibe-marketer
+
+# Internal state
+.claude/
+state/
+*.pyc
+__pycache__/

@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# {{PROJECT_NAME}} -- Project Setup
+# Run this after cloning to get the project ready for development.
+
+echo "Setting up {{PROJECT_NAME}}..."
+
+# Detect package manager
+detect_pm() {
+  if [ -f "bun.lockb" ] || [ -f "bun.lock" ]; then
+    echo "bun"
+  elif [ -f "pnpm-lock.yaml" ]; then
+    echo "pnpm"
+  elif [ -f "yarn.lock" ]; then
+    echo "yarn"
+  elif [ -f "package-lock.json" ]; then
+    echo "npm"
+  elif [ -f "requirements.txt" ] || [ -f "pyproject.toml" ]; then
+    echo "pip"
+  elif [ -f "go.mod" ]; then
+    echo "go"
+  elif [ -f "Cargo.toml" ]; then
+    echo "cargo"
+  else
+    echo "unknown"
+  fi
+}
+
+PM="${1:-$(detect_pm)}"
+echo "Package manager: $PM"
+
+# Check prerequisites
+check_prereqs() {
+  local missing=()
+
+  if ! command -v git &>/dev/null; then
+    missing+=("git")
+  fi
+
+  case "$PM" in
+    npm|npx) command -v node &>/dev/null || missing+=("node") ;;
+    pnpm)    command -v pnpm &>/dev/null || missing+=("pnpm") ;;
+    yarn)    command -v yarn &>/dev/null || missing+=("yarn") ;;
+    bun)     command -v bun &>/dev/null  || missing+=("bun") ;;
+    pip)     command -v python3 &>/dev/null || missing+=("python3") ;;
+    go)      command -v go &>/dev/null   || missing+=("go") ;;
+    cargo)   command -v cargo &>/dev/null || missing+=("cargo") ;;
+  esac
+
+  if [ ${#missing[@]} -gt 0 ]; then
+    echo "Missing prerequisites: ${missing[*]}"
+    echo "Install them and re-run this script."
+    exit 1
+  fi
+}
+
+check_prereqs
+
+# Install dependencies
+install_deps() {
+  case "$PM" in
+    npm)   npm install ;;
+    pnpm)  pnpm install ;;
+    yarn)  yarn install ;;
+    bun)   bun install ;;
+    pip)
+      python3 -m venv .venv 2>/dev/null || true
+      source .venv/bin/activate 2>/dev/null || true
+      pip install -r requirements.txt 2>/dev/null || pip install -e ".[dev]" 2>/dev/null || true
+      ;;
+    go)    go mod download ;;
+    cargo) cargo build ;;
+    *)     echo "Unknown package manager. Install dependencies manually." ;;
+  esac
+}
+
+echo "Installing dependencies..."
+install_deps
+
+# Copy environment file if needed
+if [ -f ".env.example" ] && [ ! -f ".env" ]; then
+  cp .env.example .env
+  echo "Created .env from .env.example -- fill in your values."
+fi
+
+# Create directories that should exist
+mkdir -p docs evals/tasks evals/graders
+
+# Run initial checks
+echo ""
+echo "Running initial checks..."
+
+# Lint
+echo "  Lint: {{LINT_CMD}}"
+{{LINT_CMD}} || echo "  Lint had issues (non-blocking)"
+
+# Tests
+echo "  Tests: {{TEST_CMD}}"
+{{TEST_CMD}} || echo "  Some tests failed (check output above)"
+
+echo ""
+echo "Setup complete. Start the dev server with: {{DEV_CMD}}"

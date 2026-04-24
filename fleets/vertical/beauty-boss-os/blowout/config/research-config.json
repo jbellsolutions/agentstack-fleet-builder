@@ -1,0 +1,20 @@
+{
+  "competitors": [],
+  "_instructions": "This gets populated during Boss Blowout setup. The AI will ask you about competing beauty businesses and fill this in.",
+  "_example": {
+    "name": "Glow Skin Studio",
+    "advertiser_id": "",
+    "keywords": ["facial studio", "hydrafacial", "skincare clinic"]
+  },
+  "scraper_settings": {
+    "max_ads_per_competitor": 30,
+    "default_country": "US",
+    "ad_type": "VIDEO",
+    "active_only": true
+  },
+  "whisper_settings": {
+    "model": "whisper-1",
+    "language": "en",
+    "response_format": "verbose_json"
+  }
+}

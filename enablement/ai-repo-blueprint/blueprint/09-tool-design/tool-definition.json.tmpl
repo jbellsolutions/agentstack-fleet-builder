@@ -1,0 +1,67 @@
+{
+  "name": "{{TOOL_NAME}}",
+  "description": "{{ONE_SENTENCE_DESCRIPTION}}. Use when {{USE_CASE_1}} or {{USE_CASE_2}}. Do NOT use when {{ANTI_USE_CASE_1}} -- use {{ALTERNATIVE_TOOL}} instead.",
+  "input_schema": {
+    "type": "object",
+    "required": ["{{REQUIRED_PARAM_1}}"],
+    "properties": {
+      "{{REQUIRED_PARAM_1}}": {
+        "type": "string",
+        "description": "{{PARAM_DESCRIPTION}}. Must be {{CONSTRAINT}}. Example: {{EXAMPLE_VALUE}}"
+      },
+      "{{OPTIONAL_PARAM_1}}": {
+        "type": "string",
+        "enum": ["{{OPTION_1}}", "{{OPTION_2}}", "{{OPTION_3}}"],
+        "default": "{{DEFAULT_VALUE}}",
+        "description": "{{PARAM_DESCRIPTION}}. Defaults to {{DEFAULT_VALUE}}."
+      },
+      "response_format": {
+        "type": "string",
+        "enum": ["concise", "detailed"],
+        "default": "concise",
+        "description": "Output detail level. Use 'concise' for quick checks (fewer tokens). Use 'detailed' for full analysis."
+      }
+    }
+  },
+  "examples": [
+    {
+      "description": "{{EXAMPLE_1_DESCRIPTION}}",
+      "input": {
+        "{{REQUIRED_PARAM_1}}": "{{EXAMPLE_1_VALUE}}"
+      },
+      "expected_output_summary": "{{WHAT_THE_OUTPUT_LOOKS_LIKE}}"
+    },
+    {
+      "description": "{{EXAMPLE_2_DESCRIPTION}}",
+      "input": {
+        "{{REQUIRED_PARAM_1}}": "{{EXAMPLE_2_VALUE}}",
+        "{{OPTIONAL_PARAM_1}}": "{{EXAMPLE_2_OPTION}}"
+      },
+      "expected_output_summary": "{{WHAT_THE_OUTPUT_LOOKS_LIKE}}"
+    },
+    {
+      "description": "{{EXAMPLE_3_DESCRIPTION}} (edge case)",
+      "input": {
+        "{{REQUIRED_PARAM_1}}": "{{EDGE_CASE_VALUE}}"
+      },
+      "expected_output_summary": "{{WHAT_THE_OUTPUT_LOOKS_LIKE}}"
+    }
+  ],
+  "error_messages": {
+    "{{ERROR_CODE_1}}": {
+      "message": "{{WHAT_WENT_WRONG}}",
+      "cause": "{{WHY_IT_HAPPENED}}",
+      "fix": "{{HOW_TO_FIX_IT}}. Example: {{FIX_EXAMPLE}}"
+    },
+    "{{ERROR_CODE_2}}": {
+      "message": "{{WHAT_WENT_WRONG}}",
+      "cause": "{{WHY_IT_HAPPENED}}",
+      "fix": "{{HOW_TO_FIX_IT}}. Example: {{FIX_EXAMPLE}}"
+    },
+    "invalid_parameter": {
+      "message": "Parameter '{{PARAM}}' received invalid value.",
+      "cause": "Value did not match expected type or constraints.",
+      "fix": "Check the parameter description for valid values and format."
+    }
+  }
+}

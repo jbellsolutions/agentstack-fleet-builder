@@ -1,0 +1,23 @@
+# GitHub repositories to watch for new activity.
+# The github_watch ingester checks for new commits, releases, and README changes
+# in the last 24 hours and feeds them into the daily briefing.
+
+repositories:
+  - owner: "earlyaidopters"
+    repo: "second-brain"
+    default_bucket: applied_builder
+    watch:
+      - commits
+      - releases
+      - readme_changes
+    priority: high
+
+  # Add more repos to watch:
+  # - owner: "anthropics"
+  #   repo: "claude-code"
+  #   default_bucket: claude
+  #   watch: [releases]
+  #   priority: high
+
+# How far back to look for new activity (hours)
+lookback_hours: 26  # slightly > 24h to avoid gaps from timing drift

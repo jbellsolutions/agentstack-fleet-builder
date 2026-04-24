@@ -1,0 +1,317 @@
+[
+  {
+    "id": "w1-1",
+    "phase": "phase-1",
+    "title": "GTM agreement signed by Tony",
+    "status": "in-progress",
+    "dueDate": "2026-03-28"
+  },
+  {
+    "id": "w1-2",
+    "phase": "phase-1",
+    "title": "Email system configured (domain, sending infra, sequences ready)",
+    "status": "in-progress",
+    "dueDate": "2026-04-02"
+  },
+  {
+    "id": "w1-3",
+    "phase": "phase-1",
+    "title": "Alpha invite emails sent — Tony's first 20 personal contacts",
+    "status": "in-progress",
+    "dueDate": "2026-03-31"
+  },
+  {
+    "id": "w1-4",
+    "phase": "phase-1",
+    "title": "Alpha page deployed live to Railway",
+    "status": "in-progress",
+    "dueDate": "2026-03-28"
+  },
+  {
+    "id": "w1-5",
+    "phase": "phase-1",
+    "title": "Origin story post published — 'Every Chapter Built the Next'",
+    "status": "done",
+    "dueDate": "2026-03-27"
+  },
+  {
+    "id": "w1-6",
+    "phase": "phase-1",
+    "title": "All systems confirmed live: waitlist, ops dashboard, Jira sync",
+    "status": "done",
+    "dueDate": "2026-03-27"
+  },
+  {
+    "id": "w1-7",
+    "phase": "phase-1",
+    "title": "Tony's voice system locked in: Powell + Marquet + Sinek profiles active",
+    "status": "done",
+    "dueDate": "2026-03-27"
+  },
+  {
+    "id": "w1-8",
+    "phase": "phase-1",
+    "title": "30-day content calendar finalized with Tony",
+    "status": "in-progress",
+    "dueDate": "2026-04-02"
+  },
+  {
+    "id": "c-1",
+    "phase": "phase-2",
+    "title": "Week 2 posts: Gameday data story + Marketing ROI reveal",
+    "status": "todo",
+    "dueDate": "2026-04-09"
+  },
+  {
+    "id": "c-2",
+    "phase": "phase-2",
+    "title": "Week 2: Start daily commenting routine — 5-10 influencer posts/day",
+    "status": "todo",
+    "dueDate": "2026-04-05"
+  },
+  {
+    "id": "c-3",
+    "phase": "phase-2",
+    "title": "Week 3 posts: Navy rescue + AI builder identity + Operator Advantage",
+    "status": "todo",
+    "dueDate": "2026-04-16"
+  },
+  {
+    "id": "c-4",
+    "phase": "phase-2",
+    "title": "Week 3: Launch connection campaign — medical + clinical speaker communities",
+    "status": "todo",
+    "dueDate": "2026-04-14"
+  },
+  {
+    "id": "c-5",
+    "phase": "phase-2",
+    "title": "Week 4 posts: Wall Street lessons + SIPC story + speaking industry pain seed",
+    "status": "todo",
+    "dueDate": "2026-04-23"
+  },
+  {
+    "id": "c-6",
+    "phase": "phase-2",
+    "title": "Week 4: Launch connection campaign — consultants, coaches, authors",
+    "status": "todo",
+    "dueDate": "2026-04-21"
+  },
+  {
+    "id": "c-7",
+    "phase": "phase-2",
+    "title": "Weeks 5–8: Reveal sequence — Build Story, $151K proof, full waitlist reveal",
+    "status": "todo",
+    "dueDate": "2026-05-07"
+  },
+  {
+    "id": "c-8",
+    "phase": "phase-2",
+    "title": "Ongoing: Respond to all comments within 2 hours (business hours)",
+    "status": "in-progress",
+    "dueDate": "2026-06-18"
+  },
+  {
+    "id": "c-9",
+    "phase": "phase-2",
+    "title": "Ongoing: DM every person who engages with speaking or waitlist content",
+    "status": "todo",
+    "dueDate": "2026-06-18"
+  },
+  {
+    "id": "c-10",
+    "phase": "phase-2",
+    "title": "Launch The Operator's Edge newsletter — first edition (Week 4)",
+    "status": "todo",
+    "dueDate": "2026-04-24"
+  },
+  {
+    "id": "s-1",
+    "phase": "phase-3",
+    "title": "Week 2: Soft launch begins — email sequence goes live to waitlist",
+    "status": "todo",
+    "dueDate": "2026-04-07"
+  },
+  {
+    "id": "s-2",
+    "phase": "phase-3",
+    "title": "Week 2: First 5 alpha members onboarded (call + agent setup, 20–30 min each)",
+    "status": "todo",
+    "dueDate": "2026-04-09"
+  },
+  {
+    "id": "s-3",
+    "phase": "phase-3",
+    "title": "Week 3: Cold email engine activated — speaker communities",
+    "status": "todo",
+    "dueDate": "2026-04-16"
+  },
+  {
+    "id": "s-4",
+    "phase": "phase-3",
+    "title": "Weeks 3–5: Beta selection — 20–40 users from waitlist, ongoing intake",
+    "status": "todo",
+    "dueDate": "2026-05-01"
+  },
+  {
+    "id": "s-5",
+    "phase": "phase-3",
+    "title": "Weeks 3–5: White-glove beta onboarding — first meaningful match within 24 hrs",
+    "status": "todo",
+    "dueDate": "2026-05-01"
+  },
+  {
+    "id": "s-6",
+    "phase": "phase-3",
+    "title": "Week 4: Hit 20 alpha founding members (50 cap)",
+    "status": "todo",
+    "dueDate": "2026-04-23"
+  },
+  {
+    "id": "s-7",
+    "phase": "phase-3",
+    "title": "Weeks 4–6: First beta results — collect early wins and feedback",
+    "status": "todo",
+    "dueDate": "2026-05-07"
+  },
+  {
+    "id": "s-8",
+    "phase": "phase-3",
+    "title": "Monthly alpha check-in — April (async or 15 min call per member)",
+    "status": "todo",
+    "dueDate": "2026-04-27"
+  },
+  {
+    "id": "s-9",
+    "phase": "phase-3",
+    "title": "Ongoing: Waitlist email nurture sequence (2x/week minimum)",
+    "status": "todo",
+    "dueDate": "2026-06-18"
+  },
+  {
+    "id": "g-1",
+    "phase": "phase-4",
+    "title": "Month 2: All engines firing — content + cold email + DMs simultaneously",
+    "status": "todo",
+    "dueDate": "2026-05-07"
+  },
+  {
+    "id": "g-2",
+    "phase": "phase-4",
+    "title": "Month 2: Collect 3+ written case studies from beta/alpha users",
+    "status": "todo",
+    "dueDate": "2026-05-25"
+  },
+  {
+    "id": "g-3",
+    "phase": "phase-4",
+    "title": "Month 2: Activate podcast outreach — Tony as guest (AI + speaking + leadership)",
+    "status": "todo",
+    "dueDate": "2026-05-15"
+  },
+  {
+    "id": "g-4",
+    "phase": "phase-4",
+    "title": "Month 2: Paid Pro tier opens — beta users convert, alpha stays free forever",
+    "status": "todo",
+    "dueDate": "2026-05-31"
+  },
+  {
+    "id": "g-5",
+    "phase": "phase-4",
+    "title": "Month 3: Scale cold email budget — increase volume based on reply rates",
+    "status": "todo",
+    "dueDate": "2026-06-07"
+  },
+  {
+    "id": "g-6",
+    "phase": "phase-4",
+    "title": "Month 3: Tony recognized as the operator-builder in AI + speaking industry",
+    "status": "todo",
+    "dueDate": "2026-06-25"
+  },
+  {
+    "id": "kpi-1",
+    "phase": "kpis",
+    "title": "Day 30 (Apr 26): 20 alpha members onboarded",
+    "status": "todo",
+    "dueDate": "2026-04-26"
+  },
+  {
+    "id": "kpi-2",
+    "phase": "kpis",
+    "title": "Day 30 (Apr 26): 50+ total waitlist signups",
+    "status": "todo",
+    "dueDate": "2026-04-26"
+  },
+  {
+    "id": "kpi-3",
+    "phase": "kpis",
+    "title": "Day 30 (Apr 26): 12+ LinkedIn authority posts published",
+    "status": "todo",
+    "dueDate": "2026-04-26"
+  },
+  {
+    "id": "kpi-4",
+    "phase": "kpis",
+    "title": "Day 30 (Apr 26): Cold email engine live and sending",
+    "status": "todo",
+    "dueDate": "2026-04-26"
+  },
+  {
+    "id": "kpi-5",
+    "phase": "kpis",
+    "title": "Day 60 (May 26): 40+ beta users active with agent setup",
+    "status": "todo",
+    "dueDate": "2026-05-26"
+  },
+  {
+    "id": "kpi-6",
+    "phase": "kpis",
+    "title": "Day 60 (May 26): 100+ total waitlist signups",
+    "status": "todo",
+    "dueDate": "2026-05-26"
+  },
+  {
+    "id": "kpi-7",
+    "phase": "kpis",
+    "title": "Day 60 (May 26): 3+ case studies collected and written",
+    "status": "todo",
+    "dueDate": "2026-05-26"
+  },
+  {
+    "id": "kpi-8",
+    "phase": "kpis",
+    "title": "Day 60 (May 26): Cold email generating consistent inbound leads",
+    "status": "todo",
+    "dueDate": "2026-05-26"
+  },
+  {
+    "id": "kpi-9",
+    "phase": "kpis",
+    "title": "Day 90 (Jun 25): 3+ confirmed podcast interview bookings for Tony",
+    "status": "todo",
+    "dueDate": "2026-06-25"
+  },
+  {
+    "id": "kpi-10",
+    "phase": "kpis",
+    "title": "Day 90 (Jun 25): First MRR signal — Pro tier paying subscribers",
+    "status": "todo",
+    "dueDate": "2026-06-25"
+  },
+  {
+    "id": "kpi-11",
+    "phase": "kpis",
+    "title": "Day 90 (Jun 25): Tony's LinkedIn at 5K+ followers or 500K+ impressions",
+    "status": "todo",
+    "dueDate": "2026-06-25"
+  },
+  {
+    "id": "kpi-12",
+    "phase": "kpis",
+    "title": "Day 90 (Jun 25): Full GTM system running autonomously — minimal manual work",
+    "status": "todo",
+    "dueDate": "2026-06-25"
+  }
+]

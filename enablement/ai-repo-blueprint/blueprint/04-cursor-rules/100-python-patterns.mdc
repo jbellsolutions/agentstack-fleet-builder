@@ -1,0 +1,76 @@
+---
+description: Python coding patterns and conventions
+globs:
+  - "**/*.py"
+  - "**/pyproject.toml"
+  - "**/requirements*.txt"
+---
+
+# Python Patterns
+
+## Type Hints
+
+- Add type hints to all function signatures (parameters and return types).
+- Use `from __future__ import annotations` for modern syntax in older Python.
+- Use `Optional[X]` or `X | None` for nullable types.
+- Use `TypeVar` and generics where appropriate.
+- For complex types, create type aliases: `UserList = list[User]`.
+
+```python
+def get_user(user_id: int) -> User | None:
+    ...
+```
+
+## Docstrings
+
+- Every public function, class, and module gets a docstring.
+- Use Google style or NumPy style -- match whatever the project already uses.
+- Include parameters, return values, and exceptions raised.
+
+```python
+def fetch_orders(user_id: int, limit: int = 10) -> list[Order]:
+    """Fetch recent orders for a user.
+
+    Args:
+        user_id: The user's database ID.
+        limit: Maximum number of orders to return.
+
+    Returns:
+        List of Order objects, newest first.
+
+    Raises:
+        UserNotFoundError: If the user_id doesn't exist.
+    """
+```
+
+## Testing with pytest
+
+- Test files: `test_<module>.py` or `<module>_test.py` (match project convention).
+- Use `pytest` fixtures for shared setup. Avoid `setUp`/`tearDown` classes.
+- Use `parametrize` for testing multiple inputs against the same logic.
+- Use `tmp_path` fixture for tests that need temporary files.
+- Mock external services, not internal logic.
+
+```python
+@pytest.mark.parametrize("input,expected", [
+    ("hello", "HELLO"),
+    ("", ""),
+    ("123", "123"),
+])
+def test_uppercase(input: str, expected: str) -> None:
+    assert uppercase(input) == expected
+```
+
+## Virtual Environments
+
+- Use `venv`, `uv`, or whatever the project's `pyproject.toml` specifies.
+- Never install packages globally for project work.
+- Pin dependency versions in `requirements.txt` or `pyproject.toml`.
+
+## Common Patterns
+
+- Use `pathlib.Path` over `os.path`.
+- Use `dataclasses` or `pydantic` for data containers, not plain dicts.
+- Use context managers (`with` statements) for resource management.
+- Use `logging` module, not `print()` for operational output.
+- Use list comprehensions for simple transforms. Use `for` loops when logic is complex.

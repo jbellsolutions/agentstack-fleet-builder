@@ -1,0 +1,36 @@
+{
+  "title": "How To Use Claude In 15 Minutes",
+  "headline": "Watch a live workflow move from Claude Chat to Claude Cowork to Claude Code in one fast walkthrough.",
+  "subheadline": "See how to turn a real call transcript into a cleaner prompt, an organized working document, and a build-ready spec without getting buried in theory.",
+  "lead": "This lead magnet condenses a longer raw recording into a tighter highlight edit so prospects can quickly understand how Claude Chat, Claude Cowork, and Claude Code work together in practice.",
+  "videoTitle": "How To Use Claude In 15 Minutes",
+  "pdfTitle": "Claude In 15 Minutes Companion Guide",
+  "pdfFile": "deliverables/claude-in-15-minutes-companion-guide.pdf",
+  "videoFile": "edited_video/how-to-use-claude-in-15-minutes.mp4",
+  "posterFile": "site/assets/poster.jpg",
+  "captionsFile": "transcripts/how-to-use-claude-in-15-minutes.vtt",
+  "transcriptFile": "transcripts/how-to-use-claude-in-15-minutes.txt",
+  "ctaUrl": "https://jbellsolutions.github.io/claude-code-ecosystem-certification/",
+  "ctaLabel": "Take the full level one certification here for free",
+  "checklist": [
+    "How to start with Claude Chat when a raw transcript or rough prompt needs cleanup first",
+    "Why Claude Cowork is better suited for planning, documentation, task lists, and working context",
+    "How Claude Code fits in once you have a clean spec and need something actually built",
+    "Why giving Claude full context produces better work than treating it like a simple question-answer bot",
+    "How delimiters and structured prompt formatting improve output quality",
+    "How to turn a real call transcript into a growth plan, SOP, and build-ready deliverables",
+    "What Cowork gives you that Chat does not, including documents, folders, context, and task flows",
+    "How to pass work from Chat or Cowork into Claude Code without starting from scratch",
+    "When to use plan mode and when to let Claude actually execute",
+    "How to close the loop from thinking, to organizing, to building"
+  ],
+  "segments": [
+    ["00:00:22.000", "00:01:31.380"],
+    ["00:11:23.260", "00:12:14.610"],
+    ["00:12:37.370", "00:13:59.780"],
+    ["00:14:25.140", "00:18:00.439"],
+    ["00:18:17.659", "00:20:43.749"],
+    ["00:21:03.199", "00:24:00.000"],
+    ["00:25:10.409", "00:27:37.989"]
+  ]
+}

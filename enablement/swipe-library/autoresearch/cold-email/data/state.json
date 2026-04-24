@@ -1,0 +1,10 @@
+{
+  "target": "cold-email-sequences",
+  "completed_runs": 10,
+  "total_runs": 10,
+  "status": "complete",
+  "best_score": 8.76,
+  "best_sequence_name": "Radical Transparency v4",
+  "total_variants_evaluated": 50,
+  "timestamp": "2026-03-26T11:51:34.349838"
+}

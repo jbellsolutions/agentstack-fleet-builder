@@ -1,0 +1,125 @@
+# Context Strategy
+
+> This document defines how AI agents discover, manage, and preserve context in this project.
+> Copy to `docs/context-strategy.md` and fill in the sections.
+
+## Context Discovery Order
+
+When an agent starts a session, it reads context in this order:
+
+1. **CLAUDE.md** (or equivalent project instructions file)
+2. **`git log --oneline -20`** -- recent changes and current trajectory
+3. **Progress file** (`{{PROGRESS_FILE_PATH}}`) -- current state, blockers, next steps
+4. **Task-specific files** -- only the files relevant to the current task
+
+Do not read the entire codebase. Start narrow, expand only as needed.
+
+### Project-Specific Entry Points
+
+| Task Type | Read First |
+|---|---|
+| {{TASK_TYPE_1}} | {{FILES_TO_READ_1}} |
+| {{TASK_TYPE_2}} | {{FILES_TO_READ_2}} |
+| {{TASK_TYPE_3}} | {{FILES_TO_READ_3}} |
+
+## Compaction Rules
+
+When context grows large, compact using these rules.
+
+### Always Preserve
+
+- Current task description and acceptance criteria
+- File paths being modified
+- Error messages under active investigation
+- Decisions made and their rationale
+- {{PROJECT_SPECIFIC_PRESERVE_1}}
+- {{PROJECT_SPECIFIC_PRESERVE_2}}
+
+### Safe to Drop
+
+- Exploration paths that were abandoned
+- Full file contents that have been summarized
+- Verbose command output (keep the conclusion only)
+- Conversational back-and-forth about approach (keep the final decision)
+- {{PROJECT_SPECIFIC_DROP_1}}
+
+### Compaction Trigger
+
+Compact when any of these are true:
+
+- Conversation exceeds {{MAX_TURNS}} turns
+- Model starts forgetting earlier instructions
+- Task switches to a different subsystem
+- Token usage exceeds {{TOKEN_THRESHOLD}} (if measurable)
+
+## Subagent Guidelines
+
+### When to Spawn a Subagent
+
+- Searching across more than {{MAX_FILES_BEFORE_SUBAGENT}} files
+- Reading files over {{MAX_LINES}} lines to extract specific information
+- Running a test suite and summarizing results
+- Investigating a dependency or external API
+- Any exploration where the outcome is a short answer
+
+### Subagent Scoping Rules
+
+Every subagent gets:
+
+1. **A specific question** -- not "look at this code" but "find where `UserService.create` is called and list the callers"
+2. **A file scope** -- which directories or files to search
+3. **An output format** -- "return a list of file paths" or "return a summary under 200 words"
+4. **A timeout expectation** -- don't let subagents run indefinitely
+
+### What Subagents Should NOT Do
+
+- Make changes to files (read-only investigations)
+- Make decisions about architecture or approach
+- Start additional subagents (one level deep only)
+
+## Search Strategy
+
+### Broad First, Then Narrow
+
+1. **Semantic search** (`@codebase` or equivalent) for pattern discovery
+2. **Grep/ripgrep** for exact string matches (function names, error messages, constants)
+3. **File tree** (`ls`, `find`) for structural understanding
+4. **Direct file read** (`@file`) for files you've identified as relevant
+
+### File Size Thresholds
+
+| File Size | Strategy |
+|---|---|
+| Under 200 lines | Read the whole file |
+| 200-600 lines | Read the whole file, but summarize in context |
+| Over 600 lines | Read specific sections only (use line ranges or search) |
+
+### Search Anti-Patterns
+
+- Don't search the same thing twice in one session
+- Don't read `node_modules`, `vendor`, or generated files
+- Don't load test fixtures unless debugging a test
+- Don't read config files unless the task involves configuration
+
+## MCP Tool Loading
+
+### Always-Loaded Tools
+
+These tools are used frequently enough to justify permanent context cost:
+
+- {{TOOL_1}}
+- {{TOOL_2}}
+- {{TOOL_3}}
+
+### On-Demand Tools
+
+Load descriptions for these only when needed:
+
+- {{ON_DEMAND_TOOL_1}} -- loaded when {{TRIGGER_1}}
+- {{ON_DEMAND_TOOL_2}} -- loaded when {{TRIGGER_2}}
+
+### Excluded Tools
+
+These tools are available but should not be loaded (use `allowed_tools` filtering):
+
+- {{EXCLUDED_TOOL_1}} -- reason: {{REASON_1}}

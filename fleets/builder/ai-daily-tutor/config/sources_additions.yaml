@@ -1,0 +1,9 @@
+# Sources added 2026-04-09 — merge into sources.yaml when iCloud sync restores
+# (Original sources.yaml was inaccessible due to iCloud download timeout)
+
+- name: "TestingCatalog"
+  url: "https://www.testingcatalog.com/"
+  type: news
+  category: ai_tools
+  description: "AI news catalog covering ChatGPT, Gemini, Claude, Perplexity, Grok, and emerging tools. High signal for model updates and feature leaks."
+  added: "2026-04-09"

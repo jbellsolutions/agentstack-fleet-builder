@@ -1,0 +1,258 @@
+{
+  "name": "Automation 1: Certification Factory",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "certify",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Slack /certify Command",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "notes": "Receives POST from Slack slash command. Slack sends form-encoded data."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the Slack slash command payload\n// Slack sends: text=/certify Maria Santos | operations | She completed...\nconst body = $input.first().json.body;\nconst rawText = body.text || '';\n\n// Split on '|' separator\nconst parts = rawText.split('|').map(p => p.trim());\n\nif (parts.length < 3) {\n  throw new Error('Invalid format. Use: /certify Name | skill-type | blurb');\n}\n\nconst today = new Date();\nconst certDate = today.toLocaleDateString('en-US', { \n  year: 'numeric', \n  month: 'long', \n  day: 'numeric' \n});\n\nreturn [{\n  member_name: parts[0],\n  skill_type: parts[1].toLowerCase().replace(/[^a-z-]/g, '-'),\n  member_blurb: parts.slice(2).join('|').trim(),\n  cert_date: certDate,\n  response_url: body.response_url,\n  user_id: body.user_id,\n  channel_id: body.channel_id\n}];"
+      },
+      "id": "parse-command",
+      "name": "Parse /certify Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.slack.com/api/chat.postMessage",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "slackApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "channel",
+              "value": "={{ $json.user_id }}"
+            },
+            {
+              "name": "text",
+              "value": "⏳ Generating certification package for *{{ $json.member_name }}*... This takes about 30 seconds."
+            }
+          ]
+        }
+      },
+      "id": "slack-ack",
+      "name": "Send Acknowledgment to Xander",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [680, 200]
+    },
+    {
+      "parameters": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "=",
+              "value": "={{ JSON.stringify({\n  model: 'claude-sonnet-4-6',\n  max_tokens: 1024,\n  system: 'You are the official certification writer for AI Integraterz. Write warm, professional, personalized certification content. Always return valid JSON with exactly the keys requested.',\n  messages: [{\n    role: 'user',\n    content: `Generate certification content for:\\n\\nName: ${$json.member_name}\\nSkill Type: ${$json.skill_type}\\nAbout: ${$json.member_blurb}\\nDate: ${$json.cert_date}\\n\\nReturn JSON with keys: cert_text, skool_announcement, skill_display_name`\n  }]\n}) }}"
+            }
+          ]
+        }
+      },
+      "id": "claude-cert-content",
+      "name": "Claude: Generate Cert Content",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [680, 400],
+      "notes": "Step 1 of 3 Claude calls. See prompts/cert-content.md for full prompt."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract Claude's JSON response\nconst claudeResponse = $input.first().json;\nconst content = claudeResponse.content[0].text;\n\n// Parse the JSON from Claude's response\nlet parsed;\ntry {\n  // Claude sometimes wraps in markdown code blocks\n  const jsonMatch = content.match(/```json\\n?([\\s\\S]*?)\\n?```/) || content.match(/({[\\s\\S]*})/);\n  parsed = JSON.parse(jsonMatch ? jsonMatch[1] : content);\n} catch(e) {\n  throw new Error('Claude returned invalid JSON: ' + content.substring(0, 200));\n}\n\nreturn [{\n  ...$('Parse /certify Command').first().json,\n  cert_text: parsed.cert_text,\n  skool_announcement: parsed.skool_announcement,\n  skill_display_name: parsed.skill_display_name\n}];"
+      },
+      "id": "parse-cert-content",
+      "name": "Parse Cert Content",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 400]
+    },
+    {
+      "parameters": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {"name": "anthropic-version", "value": "2023-06-01"},
+            {"name": "content-type", "value": "application/json"}
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "=",
+              "value": "={{ JSON.stringify({\n  model: 'claude-sonnet-4-6',\n  max_tokens: 2048,\n  system: 'You write personalized resource guides for newly certified AI Integrators from the Philippines. Be practical, specific, and encouraging. Return valid JSON.',\n  messages: [{\n    role: 'user',\n    content: `Write a resource document for:\\nName: ${$json.member_name}\\nSkill: ${$json.skill_type}\\nBackground: ${$json.member_blurb}\\nDate: ${$json.cert_date}\\n\\nReturn JSON with keys: personalized_intro, tools_section, job_search_section, email_templates, next_steps`\n  }]\n}) }}"
+            }
+          ]
+        }
+      },
+      "id": "claude-resource-doc",
+      "name": "Claude: Generate Resource Doc",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1120, 300],
+      "notes": "See prompts/resource-doc.md for full prompt details"
+    },
+    {
+      "parameters": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {"name": "anthropic-version", "value": "2023-06-01"},
+            {"name": "content-type", "value": "application/json"}
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "=",
+              "value": "={{ JSON.stringify({\n  model: 'claude-sonnet-4-6',\n  max_tokens: 2048,\n  system: 'You write warm, practical interview scripts for Xander at AI Integraterz. These are post-certification second interviews — celebratory and action-oriented.',\n  messages: [{\n    role: 'user',\n    content: `Write a second interview script for:\\nName: ${$json.member_name}\\nSkill: ${$json.skill_display_name}\\nBackground: ${$json.member_blurb}\\nDate: ${$json.cert_date}\\n\\nFormat: Opener → Celebration → Feedback Questions → Handoff → Job Situation Assessment → Close → Post-Call Notes Checklist`\n  }]\n}) }}"
+            }
+          ]
+        }
+      },
+      "id": "claude-interview-script",
+      "name": "Claude: Generate Interview Script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1120, 500],
+      "notes": "See prompts/interview-script.md for full prompt details"
+    },
+    {
+      "parameters": {
+        "url": "=YOUR_APPS_SCRIPT_WEBHOOK_URL",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "=",
+              "value": "={{ JSON.stringify({\n  member_name: $('parse-cert-content').first().json.member_name,\n  skill_type: $('parse-cert-content').first().json.skill_type,\n  skill_display_name: $('parse-cert-content').first().json.skill_display_name,\n  cert_date: $('parse-cert-content').first().json.cert_date,\n  cert_text: $('parse-cert-content').first().json.cert_text,\n  personalized_intro: JSON.parse($('claude-resource-doc').first().json.content[0].text).personalized_intro,\n  tools_section: JSON.parse($('claude-resource-doc').first().json.content[0].text).tools_section,\n  job_search_section: JSON.parse($('claude-resource-doc').first().json.content[0].text).job_search_section,\n  email_templates: JSON.parse($('claude-resource-doc').first().json.content[0].text).email_templates,\n  next_steps: JSON.parse($('claude-resource-doc').first().json.content[0].text).next_steps\n}) }}"
+            }
+          ]
+        }
+      },
+      "id": "apps-script-generate",
+      "name": "Apps Script: Generate PDFs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1340, 300],
+      "notes": "Calls cert-generator.gs deployed as Web App. Returns PDF Drive links."
+    },
+    {
+      "parameters": {
+        "resource": "spreadsheet",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "value": "=YOUR_GOOGLE_PIPELINE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "value": "Certified Members",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Member Name": "={{ $('parse-cert-content').first().json.member_name }}",
+            "Skill Type": "={{ $('parse-cert-content').first().json.skill_display_name }}",
+            "Certified Date": "={{ $('parse-cert-content').first().json.cert_date }}",
+            "Certificate Link": "={{ $('apps-script-generate').first().json.certificate_pdf_url }}",
+            "Resource Pack Link": "={{ $('apps-script-generate').first().json.resource_pdf_url }}",
+            "Skool Announcement": "={{ $('parse-cert-content').first().json.skool_announcement }}",
+            "Status": "Certified — Pending 2nd Interview"
+          }
+        }
+      },
+      "id": "sheets-log",
+      "name": "Log to Pipeline CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [1340, 500]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "channel": {
+          "value": "#certifications",
+          "mode": "name"
+        },
+        "text": "=🎉 *Certification Package Ready — {{ $('parse-cert-content').first().json.member_name }}*\n\n*Skill:* {{ $('parse-cert-content').first().json.skill_display_name }}\n*Date:* {{ $('parse-cert-content').first().json.cert_date }}\n\n📄 *Certificate PDF:* {{ $('apps-script-generate').first().json.certificate_pdf_url }}\n📦 *Resource Pack:* {{ $('apps-script-generate').first().json.resource_pdf_url }}\n\n---\n📋 *INTERVIEW SCRIPT*\n{{ $('claude-interview-script').first().json.content[0].text }}\n\n---\n📢 *SKOOL ANNOUNCEMENT (copy-paste ready)*\n{{ $('parse-cert-content').first().json.skool_announcement }}\n\n---\n✅ Logged to Pipeline CRM"
+      },
+      "id": "slack-output",
+      "name": "Post Package to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2,
+      "position": [1560, 400],
+      "notes": "Posts everything to #certifications channel in one message"
+    }
+  ],
+  "connections": {
+    "Slack /certify Command": {"main": [[{"node": "Parse /certify Command", "type": "main", "index": 0}]]},
+    "Parse /certify Command": {
+      "main": [[
+        {"node": "Send Acknowledgment to Xander", "type": "main", "index": 0},
+        {"node": "Claude: Generate Cert Content", "type": "main", "index": 0}
+      ]]
+    },
+    "Claude: Generate Cert Content": {"main": [[{"node": "Parse Cert Content", "type": "main", "index": 0}]]},
+    "Parse Cert Content": {
+      "main": [[
+        {"node": "Claude: Generate Resource Doc", "type": "main", "index": 0},
+        {"node": "Claude: Generate Interview Script", "type": "main", "index": 0}
+      ]]
+    },
+    "Claude: Generate Resource Doc": {"main": [[{"node": "Apps Script: Generate PDFs", "type": "main", "index": 0}]]},
+    "Claude: Generate Interview Script": {"main": [[{"node": "Apps Script: Generate PDFs", "type": "main", "index": 0}]]},
+    "Apps Script: Generate PDFs": {
+      "main": [[
+        {"node": "Log to Pipeline CRM", "type": "main", "index": 0},
+        {"node": "Post Package to Slack", "type": "main", "index": 0}
+      ]]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "_meta": {
+    "description": "Automation 1 — Certification Factory. Import into n8n and update: Apps Script URL, Slack credentials, Google Sheets ID. See automation-1-certification-factory/README.md for full setup.",
+    "templateCredsSetupCompleted": false
+  }
+}

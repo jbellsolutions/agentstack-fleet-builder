@@ -1,0 +1,385 @@
+:root {
+  --bg: #0e2430;
+  --bg-deep: #081721;
+  --surface: rgba(248, 239, 225, 0.84);
+  --surface-strong: #fff8ef;
+  --ink: #153540;
+  --muted: #54676c;
+  --line: rgba(21, 53, 64, 0.12);
+  --accent: #ea7f3a;
+  --shadow: 0 30px 80px rgba(4, 20, 29, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(234, 127, 58, 0.34), transparent 24%),
+    radial-gradient(circle at top right, rgba(117, 152, 159, 0.24), transparent 24%),
+    linear-gradient(180deg, #d0b38f 0%, #173441 42%, #081721 100%);
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.07) 0,
+    rgba(255, 255, 255, 0.07) 2px,
+    transparent 2px,
+    transparent 38px
+  );
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-shell {
+  width: min(1180px, calc(100vw - 28px));
+  margin: 0 auto;
+  padding: 22px 0 42px;
+}
+
+.topbar,
+.hero,
+.video-section,
+.inside-grid,
+.checklist-section,
+.pdf-section,
+.cta-section {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  border-radius: 999px;
+  background: rgba(8, 23, 33, 0.52);
+  color: #f8efe1;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f7c38a, var(--accent));
+  box-shadow: 0 0 0 6px rgba(234, 127, 58, 0.18);
+}
+
+.eyebrow,
+.section-kicker,
+.card-label {
+  margin: 0 0 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.brand-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  color: rgba(248, 239, 225, 0.84);
+}
+
+.hero,
+.video-section,
+.checklist-section,
+.pdf-card,
+.cta-section {
+  margin-top: 24px;
+  border-radius: 34px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+  padding: 30px;
+}
+
+.hero-copy h1,
+.section-header h2,
+.inside-card h3,
+.pdf-card h2,
+.cta-section h2 {
+  font-family: "New York", "Iowan Old Style", Georgia, serif;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(3rem, 6vw, 5.2rem);
+  line-height: 0.94;
+  max-width: 10ch;
+}
+
+.hero-headline {
+  margin: 18px 0 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.06;
+  font-family: "Iowan Old Style", Georgia, serif;
+}
+
+.hero-subheadline,
+.hero-lead,
+.section-header p,
+.inside-card p,
+.pdf-card p,
+.cta-section p,
+.checklist-list {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.hero-subheadline,
+.hero-lead {
+  max-width: 40rem;
+}
+
+.hero-actions,
+.download-row,
+.stat-ribbon {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-actions {
+  margin-top: 24px;
+}
+
+.stat-ribbon {
+  margin-top: 22px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 800;
+  border: 0;
+}
+
+.button-primary {
+  background: var(--ink);
+  color: #fff8ef;
+}
+
+.button-secondary,
+.stat-chip {
+  background: rgba(255, 255, 255, 0.56);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.hero-art img {
+  width: 100%;
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(10, 26, 34, 0.28);
+}
+
+.video-section,
+.checklist-section,
+.cta-section {
+  padding: 30px;
+}
+
+.section-header {
+  max-width: 50rem;
+}
+
+.section-header h2 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 0.98;
+}
+
+.section-header p {
+  margin: 0;
+}
+
+.video-card {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 28px;
+  background: rgba(255, 248, 239, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+}
+
+.video-card video {
+  width: 100%;
+  border-radius: 22px;
+  background: #0b1d27;
+}
+
+.download-row {
+  margin-top: 18px;
+}
+
+.inside-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.inside-card {
+  padding: 24px;
+  border-radius: 28px;
+  background: rgba(248, 239, 225, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.inside-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.8rem;
+  line-height: 1.04;
+}
+
+.checklist-card {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 28px;
+  background: rgba(255, 248, 239, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+}
+
+.checklist-list {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 1.03rem;
+}
+
+.checklist-list li + li {
+  margin-top: 10px;
+}
+
+.pdf-section {
+  margin-top: 24px;
+}
+
+.pdf-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 30px;
+}
+
+.pdf-card h2,
+.cta-section h2 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.98;
+}
+
+.cta-section {
+  text-align: center;
+}
+
+.cta-section p {
+  max-width: 44rem;
+  margin: 0 auto 22px;
+}
+
+@media (max-width: 980px) {
+  .topbar,
+  .hero,
+  .inside-grid,
+  .pdf-card {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    padding: 24px;
+  }
+
+  .hero-copy h1 {
+    max-width: 12ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    width: min(100vw - 18px, 1180px);
+    padding-top: 12px;
+  }
+
+  .topbar,
+  .video-section,
+  .checklist-section,
+  .cta-section,
+  .pdf-card {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hero-copy h1 {
+    font-size: 2.9rem;
+  }
+
+  .inside-card h3 {
+    font-size: 1.5rem;
+  }
+}

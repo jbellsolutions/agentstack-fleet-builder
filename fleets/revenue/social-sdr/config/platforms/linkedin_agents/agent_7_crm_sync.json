@@ -1,0 +1,296 @@
+{
+  "agent_name": "CRM Sync + Pipeline Updater",
+  "agent_id": "ai-integrators-crm-sync",
+  "version": "1.0",
+  "description": "Aggregates data from all 6 LinkedIn agents' Google Sheets into a master pipeline. Tracks prospect status through stages (Captured, Scored, Connected, Warmed, Emailed, Replied). Pushes qualified and warmed leads to the cold email pipeline on VPS via webhook. Generates daily pipeline summary reports.",
+
+  "trigger_type": "scheduled",
+  "schedule": {
+    "cron": "0 6,18 * * 1-5",
+    "timezone": "America/New_York",
+    "description": "Runs at 6 AM and 6 PM EST, Monday through Friday"
+  },
+
+  "inputs": {
+    "agent_sheets": {
+      "description": "Google Sheets from each agent to aggregate",
+      "sources": [
+        {
+          "agent": "Agent 1 - Engagement Capture",
+          "sheet_url": "TO_BE_CONFIGURED",
+          "data_pulled": ["first_name", "last_name", "linkedin_url", "job_title", "company", "industry", "capture_date"]
+        },
+        {
+          "agent": "Agent 2 - ICP Scoring",
+          "sheet_url": "TO_BE_CONFIGURED",
+          "data_pulled": ["total_icp_score", "priority_tier", "company_size_range", "inferred_business_model", "detected_signals"]
+        },
+        {
+          "agent": "Agent 3 - Connection Builder",
+          "sheet_url": "TO_BE_CONFIGURED",
+          "data_pulled": ["connection_sent", "connection_sent_date", "connection_status", "accepted_date"]
+        },
+        {
+          "agent": "Agent 4 - Competitor Monitor",
+          "sheet_url": "TO_BE_CONFIGURED",
+          "data_pulled": ["source_competitor", "engagement_type"]
+        },
+        {
+          "agent": "Agent 5 - Hiring Signals",
+          "sheet_url": "TO_BE_CONFIGURED",
+          "data_pulled": ["signal_type", "job_title_posted", "suggested_action"]
+        },
+        {
+          "agent": "Agent 6 - Post Engager",
+          "sheet_url": "TO_BE_CONFIGURED",
+          "data_pulled": ["engagement_touchpoints", "last_engaged_date", "ready_for_email"]
+        }
+      ]
+    },
+    "master_pipeline_sheet_url": {
+      "description": "Google Sheet that serves as the master pipeline CRM",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED"
+    },
+    "cold_email_webhook_url": {
+      "description": "Webhook endpoint on VPS (134.122.17.43) to push qualified leads to SmartLead",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED"
+    }
+  },
+
+  "outputs": {
+    "format": "google_sheets_multi_tab",
+    "tabs": {
+      "master_pipeline": {
+        "columns": [
+          "prospect_id",
+          "first_name",
+          "last_name",
+          "linkedin_url",
+          "job_title",
+          "company",
+          "industry",
+          "company_size",
+          "email",
+          "icp_score",
+          "priority_tier",
+          "pipeline_stage",
+          "source_agent",
+          "capture_date",
+          "scored_date",
+          "connection_sent_date",
+          "connection_accepted_date",
+          "engagement_touchpoints",
+          "last_engaged_date",
+          "pushed_to_email_date",
+          "email_status",
+          "signals_detected",
+          "notes"
+        ]
+      },
+      "daily_summary": {
+        "columns": [
+          "report_date",
+          "new_leads_captured",
+          "leads_scored",
+          "hot_leads",
+          "warm_leads",
+          "connections_sent",
+          "connections_accepted",
+          "acceptance_rate",
+          "prospects_engaged",
+          "leads_pushed_to_email",
+          "total_pipeline_size",
+          "pipeline_by_stage"
+        ]
+      },
+      "email_queue": {
+        "columns": [
+          "queue_date",
+          "first_name",
+          "last_name",
+          "email",
+          "company",
+          "job_title",
+          "linkedin_url",
+          "icp_score",
+          "engagement_history",
+          "signal_type",
+          "personalization_context",
+          "smartlead_campaign_id",
+          "push_status"
+        ]
+      }
+    }
+  },
+
+  "pipeline_stages": {
+    "stages": [
+      {
+        "stage": "captured",
+        "description": "Lead extracted from LinkedIn by Agent 1, 4, or 5",
+        "next_stage": "scored"
+      },
+      {
+        "stage": "scored",
+        "description": "Lead scored by Agent 2. Has ICP score and priority tier.",
+        "next_stage": "connection_sent",
+        "auto_skip_to_email": "If ICP score >= 80 AND email is available AND no LinkedIn connection possible"
+      },
+      {
+        "stage": "connection_sent",
+        "description": "Connection request sent by Agent 3. Awaiting acceptance.",
+        "next_stage": "connected"
+      },
+      {
+        "stage": "connected",
+        "description": "Connection request accepted. Ready for engagement warming.",
+        "next_stage": "warming"
+      },
+      {
+        "stage": "warming",
+        "description": "Agent 6 is engaging with their posts. Building familiarity.",
+        "next_stage": "warmed"
+      },
+      {
+        "stage": "warmed",
+        "description": "3+ engagement touchpoints over 5+ days. Ready for email outreach.",
+        "next_stage": "emailed"
+      },
+      {
+        "stage": "emailed",
+        "description": "Pushed to cold email pipeline. SmartLead sending sequences.",
+        "next_stage": "replied"
+      },
+      {
+        "stage": "replied",
+        "description": "Prospect replied to email. Requires human follow-up.",
+        "next_stage": "meeting_booked"
+      },
+      {
+        "stage": "meeting_booked",
+        "description": "Call or demo scheduled. End of automation pipeline.",
+        "next_stage": null
+      }
+    ]
+  },
+
+  "email_push_criteria": {
+    "description": "Criteria for pushing a lead to the cold email pipeline",
+    "requirements": {
+      "all_of": [
+        "icp_score >= 80 OR (icp_score >= 60 AND engagement_touchpoints >= 3)",
+        "email address is available (from enrichment or manual entry)",
+        "not already pushed to email",
+        "not on do-not-email list"
+      ]
+    },
+    "prioritization": [
+      "HOT leads with hiring signals (push immediately after scoring)",
+      "HOT leads with 3+ LinkedIn touchpoints",
+      "WARM leads with 5+ LinkedIn touchpoints",
+      "WARM leads with strong hiring signal"
+    ]
+  },
+
+  "webhook_payload_to_cold_email": {
+    "description": "Payload sent to VPS cold email pipeline for SmartLead",
+    "format": {
+      "source": "linkedin_pipeline",
+      "lead": {
+        "first_name": "{{first_name}}",
+        "last_name": "{{last_name}}",
+        "email": "{{email}}",
+        "company": "{{company}}",
+        "job_title": "{{job_title}}",
+        "linkedin_url": "{{linkedin_url}}",
+        "industry": "{{industry}}",
+        "company_size": "{{company_size}}"
+      },
+      "context": {
+        "icp_score": "{{icp_score}}",
+        "priority_tier": "{{priority_tier}}",
+        "linkedin_touchpoints": "{{engagement_touchpoints}}",
+        "signals_detected": "{{signals_detected}}",
+        "connection_status": "{{connection_status}}",
+        "personalization_context": "{{personalization_context}}"
+      },
+      "campaign_assignment": {
+        "hot_with_signal": "campaign_linkedin_hot_signal",
+        "hot_warmed": "campaign_linkedin_hot_warmed",
+        "warm_warmed": "campaign_linkedin_warm_warmed",
+        "default": "campaign_linkedin_general"
+      }
+    }
+  },
+
+  "target_industries": [
+    "Digital Marketing Agency",
+    "Social Media Agency",
+    "Creative Agency",
+    "Staffing/Recruiting",
+    "Insurance",
+    "Real Estate",
+    "E-commerce",
+    "SaaS",
+    "Professional Services",
+    "Home Services"
+  ],
+
+  "icp_criteria": {
+    "description": "CRM sync respects ICP scoring from Agent 2. Only HOT and WARM leads progress through the pipeline."
+  },
+
+  "integration_webhook": {
+    "description": "Webhook for pipeline status updates",
+    "url": "TO_BE_CONFIGURED",
+    "method": "POST",
+    "payload_format": {
+      "event": "pipeline_update",
+      "summary": {
+        "total_leads": "{{total_pipeline_size}}",
+        "leads_pushed_today": "{{leads_pushed_to_email}}",
+        "hot_leads_count": "{{hot_leads}}",
+        "pipeline_health": "{{pipeline_health_score}}"
+      }
+    }
+  },
+
+  "safety_limits": {
+    "max_leads_pushed_to_email_per_day": 20,
+    "max_daily_runs": 2,
+    "deduplication_check": true,
+    "do_not_email_list_check": true
+  },
+
+  "estimated_credits_per_run": {
+    "min": 30,
+    "max": 60,
+    "notes": "Low credit usage — primarily reading Google Sheets and making webhook calls, minimal browser automation"
+  },
+
+  "build_notes": {
+    "priority": "MEDIUM - Build Week 3",
+    "estimated_build_time": "3-4 hours",
+    "template_customizations": [
+      "Custom build — no direct Airtop template",
+      "Read from 6 Google Sheets (one per agent)",
+      "Merge data into master pipeline by linkedin_url as unique key",
+      "Calculate pipeline stage based on which agents have processed the lead",
+      "Push qualified leads to cold email webhook",
+      "Generate daily summary statistics",
+      "Handle email address lookup/enrichment (may need Airtop to scrape from profile or use external enrichment API)"
+    ],
+    "testing_checklist": [
+      "Verify data aggregation from all 6 agent sheets",
+      "Test pipeline stage calculation logic",
+      "Confirm webhook delivery to VPS (134.122.17.43)",
+      "Validate email push criteria (correct leads are pushed)",
+      "Test daily summary generation accuracy",
+      "Verify deduplication across agents",
+      "Test with mock data: 50 leads at various pipeline stages",
+      "Confirm campaign assignment logic in webhook payload"
+    ]
+  }
+}

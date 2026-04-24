@@ -1,0 +1,61 @@
+# {{PROJECT_NAME}}
+
+## Overview
+
+{{PROJECT_NAME}} -- {{PROJECT_DESCRIPTION}}
+
+Stack: {{TECH_STACK}}
+
+## Commands
+
+- Build: `{{BUILD_CMD}}`
+- Test: `{{TEST_CMD}}`
+- Lint: `{{LINT_CMD}}`
+- Dev: `{{DEV_CMD}}`
+
+## Coding Conventions
+
+{{STYLE_RULES}}
+
+- Match the patterns already in the codebase
+- Keep functions short and focused
+- Use descriptive names for variables and functions
+- Handle errors explicitly -- no silent failures
+- Add comments only when the "why" isn't obvious from the code
+
+## Architecture
+
+{{ARCHITECTURE_NOTES}}
+
+## Workflow
+
+When starting work:
+1. Check recent changes: `git log --oneline -10`
+2. Run the test suite to confirm baseline: `{{TEST_CMD}}`
+3. Understand the task before writing code
+
+When finishing work:
+1. Run tests and lint before committing
+2. Write a commit message that explains the change
+3. Note any unfinished work or known issues
+
+## Sandbox Constraints
+
+This agent runs in a sandboxed environment. Keep in mind:
+- Network access may be restricted
+- File system access is scoped to the repo
+- Long-running processes will be terminated
+- Prefer small, atomic changes over large rewrites
+
+## File Structure
+
+{{FILE_STRUCTURE_NOTES}}
+
+## Testing Patterns
+
+{{TESTING_PATTERNS}}
+
+- Follow existing test file naming conventions
+- Test behavior, not implementation details
+- Each test should be independent -- no shared mutable state
+- Use descriptive test names that explain what is being verified

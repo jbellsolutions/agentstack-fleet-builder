@@ -1,0 +1,36 @@
+{
+  "meta_ad_library": {
+    "apify_actor_id": "curious_coder/facebook-ads-library-scraper",
+    "default_country": "US",
+    "max_ads_per_competitor": 20
+  },
+  "competitors": [
+    {
+      "name": "Staffing-AI-Solutions",
+      "urls": [
+        { "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=staffing%20agency%20AI" },
+        { "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=recruiting%20automation%20software" }
+      ]
+    },
+    {
+      "name": "AI-Business-Automation",
+      "urls": [
+        { "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=AI%20business%20automation" },
+        { "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=automate%20business%20with%20AI" }
+      ]
+    },
+    {
+      "name": "Recruiting-Software",
+      "urls": [
+        { "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=recruiting%20software" },
+        { "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=applicant%20tracking%20system" }
+      ]
+    }
+  ],
+  "whisper": {
+    "model": "whisper-1",
+    "language": "en",
+    "response_format": "verbose_json"
+  },
+  "output_dir": "./data/competitor-research"
+}

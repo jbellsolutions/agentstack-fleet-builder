@@ -1,0 +1,82 @@
+# Learner profile and lesson format for the daily personalized video tutor.
+# Clone this file to create a new learner (e.g., lesson_style_son.yaml)
+# and update the learner_profile + video sections.
+
+learner_profile:
+  name: "Justin"
+  level: "advanced practitioner, behind on structured learning"
+  tone: "direct, no fluff, give me the action"
+  existing_knowledge:
+    - "Claude Code"
+    - "MCP (Model Context Protocol)"
+    - "agent workflows"
+    - "n8n automations"
+    - "multi-model orchestration"
+  currently_learning:
+    - "Anthropic Skilljar courses"
+    - "Claude Certifications"
+    - "SKOOL Early AI Adopters"
+  learning_goals:
+    - "Master Claude Code commands and workflows"
+    - "Learn Codex/Cyber workflows and automations"
+    - "Stay on top of new AI model capabilities"
+    - "Implement new features same-day as release"
+
+lesson_format:
+  target_length_minutes: 4
+  structure:
+    hook_seconds: 15            # "Today you're learning..."
+    context_seconds: 30         # Tie-in to today's news
+    core_concept_minutes: 2     # The actual teaching
+    worked_example_minutes: 1.5 # Code/config with overlay
+    action_seconds: 30          # "Do this in the next 10 min"
+    tomorrow_preview_seconds: 15  # Continuity hook
+  include_code_overlay: true
+  end_with_action: true
+  preview_tomorrow: true
+
+# Video generation backend config
+video:
+  # Weekday backend (Mon-Thu): "elevenlabs" audio lesson — ~$0.10/day
+  weekday_backend: "elevenlabs"
+  # Friday backend: "heygen" avatar video — weekly highlight ~$2.00
+  friday_backend: "heygen"
+  # Fallback if primary fails or budget is hit
+  fallback_backend: "text_only"
+
+  heygen:
+    # avatar_id: ""   # Fill with your HeyGen avatar ID (auto-selected if blank)
+    # voice_id: ""    # Fill with your HeyGen voice ID (auto-selected if blank)
+    api_base: "https://api.heygen.com"
+    # API key goes in .env.tutor as HEYGEN_API_KEY
+
+  elevenlabs:
+    # voice_id: ""   # ElevenLabs voice ID (uses default if blank)
+    model_id: "eleven_turbo_v2_5"
+    # API key goes in .env.tutor as ELEVENLABS_API_KEY
+
+  musetalk:
+    tts_provider: "elevenlabs"
+    gpu_provider: "runpod"
+    # runpod_api_key goes in .env as RUNPOD_API_KEY
+
+  did:
+    api_base: "https://api.d-id.com"
+    # API key goes in .env as DID_API_KEY
+
+  text_only:
+    format: "structured_markdown"
+
+# Budget tracking
+budget:
+  monthly_cap_usd: 50.0
+  # Auto-switch to text_only if monthly spend exceeds cap
+  auto_fallback_on_cap: true
+  # Track cumulative spend in this file (updated by pipeline)
+  spend_tracking_file: "reports/video_spend.json"
+
+# Slack output config
+slack:
+  channel_id: "C0ATDB33C3F"    # #ai-daily
+  post_as_thread_reply: true    # Video appears as reply to morning briefing
+  include_text_transcript: true # Always post text version alongside video

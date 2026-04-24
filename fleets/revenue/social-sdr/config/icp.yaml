@@ -1,0 +1,117 @@
+# ICP (Ideal Customer Profile) — Scoring Criteria
+
+# Target: Business owners and team managers who need AI-powered VAs
+
+scoring:
+  # Each dimension scored independently, then summed
+  max_total: 100
+
+  company_size:       # 20 points max
+    weight: 20
+    ranges:
+      1-10: 15        # Small but scrappy — good fit
+      11-50: 20       # Sweet spot
+      51-200: 18      # Growing, needs help
+      201-1000: 10    # Might need enterprise solution
+      1000+: 5        # Too big, slow sales cycle
+
+  industry:           # 25 points max
+    weight: 25
+    tier_1:           # Best fit — 25 points
+      - "digital marketing agency"
+      - "e-commerce"
+      - "coaching/consulting"
+      - "real estate"
+      - "insurance"
+    tier_2:           # Good fit — 18 points
+      - "SaaS"
+      - "professional services"
+      - "staffing agency"
+      - "home services"
+    tier_3:           # Okay fit — 10 points
+      - "healthcare"
+      - "financial services"
+      - "legal"
+      - "manufacturing"
+
+  title_role:         # 25 points max
+    weight: 25
+    tier_1:           # Decision maker — 25 points
+      - "founder"
+      - "owner"
+      - "CEO"
+      - "president"
+    tier_2:           # Influencer — 18 points
+      - "COO"
+      - "VP Operations"
+      - "Director of Operations"
+      - "General Manager"
+      - "Managing Director"
+    tier_3:           # User — 12 points
+      - "Operations Manager"
+      - "Team Lead"
+      - "Office Manager"
+      - "Executive Assistant"
+
+  engagement_level:   # 15 points max
+    weight: 15
+    active_poster: 15       # Posts regularly, gets engagement
+    active_commenter: 12    # Comments on others' posts frequently
+    occasional_engager: 8   # Likes/comments sometimes
+    lurker: 3               # Rarely engages publicly
+
+  buying_signals:     # 15 points max
+    weight: 15
+    signals:
+      hiring_for_va_or_assistant: 15
+      posted_about_being_overwhelmed: 12
+      asked_about_ai_tools: 12
+      mentioned_scaling_challenges: 10
+      recently_raised_funding: 8
+      growing_headcount: 8
+      active_in_relevant_groups: 5
+
+# Lead classification thresholds
+thresholds:
+  hot: 75       # Prioritize — full DM sequence + email
+  warm: 50      # Engage — comment + friend/follow, DM if they engage back
+  cool: 30      # Monitor — like their content, wait for signals
+  skip: 0       # Below 30 — don't pursue
+
+# Target industries and keywords for finding prospects
+search_keywords:
+  facebook_groups:
+    - "AI for business"
+    - "virtual assistant business"
+    - "business automation"
+    - "agency owners"
+    - "digital marketing"
+    - "small business growth"
+    - "e-commerce entrepreneurs"
+    - "SaaS founders"
+    - "home services business"
+    - "insurance agents"
+    - "staffing agency owners"
+    - "business efficiency"
+    - "outsourcing"
+    - "remote work"
+    - "solopreneurs"
+
+  instagram_hashtags:
+    - "#businessowner"
+    - "#entrepreneur"
+    - "#agencylife"
+    - "#smallbusiness"
+    - "#aitools"
+    - "#virtualassistant"
+    - "#businessgrowth"
+    - "#scaleyourbusiness"
+    - "#solopreneur"
+    - "#agencyowner"
+
+  linkedin_keywords:
+    - "AI implementation"
+    - "virtual assistant"
+    - "business operations"
+    - "scaling"
+    - "automation"

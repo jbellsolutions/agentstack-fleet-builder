@@ -1,0 +1,159 @@
+{
+  "agent_name": "ICP Scoring + Profile Enrichment",
+  "agent_id": "ai-integrators-icp-scoring",
+  "version": "1.0",
+  "description": "Takes raw leads from Agent 1 and other sources, visits their LinkedIn profile and company page, extracts professional data, AI-infers business model and funding stage, scores against ICP criteria, and assigns a priority tier (Hot/Warm/Cool/Skip). Writes enriched data back to Google Sheet.",
+  "based_on_template": "Automated ICP Scoring from LinkedIn Company Profiles",
+  "template_url": "https://www.airtop.ai/templates/automated-icp-scoring-from-linkedin-company-profiles",
+
+  "trigger_type": "scheduled",
+  "schedule": {
+    "cron": "0 11 * * 1-5",
+    "timezone": "America/New_York",
+    "description": "Runs at 11 AM EST, Monday through Friday. Processes unscored leads from morning capture."
+  },
+
+  "inputs": {
+    "leads_google_sheet_url": {
+      "description": "Google Sheet with raw leads (output of Agent 1, Agent 4, Agent 5, or manual adds)",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED",
+      "filter": "Only process rows where icp_scored = false or blank"
+    },
+    "icp_criteria": {
+      "description": "ICP criteria in plain English for AI scoring",
+      "type": "string",
+      "value": "Score this lead for AI Integrators, a company that places AI-trained virtual assistants into businesses. Best fit: business owner or operations leader at a 5-200 person company in agency, e-commerce, SaaS, professional services, or home services industries. They need AI-powered team members to scale operations. Score across 5 dimensions: company size fit (20 pts), industry match (25 pts), title/decision authority (25 pts), LinkedIn engagement level (15 pts), and buying/hiring signals (15 pts). Total out of 100."
+    },
+    "scoring_config_file": {
+      "description": "Reference to detailed scoring criteria",
+      "type": "string",
+      "value": "icp_scoring.yaml"
+    }
+  },
+
+  "outputs": {
+    "format": "google_sheets_update",
+    "enrichment_columns": [
+      "company_size_range",
+      "company_industry",
+      "company_description",
+      "company_linkedin_url",
+      "company_website",
+      "inferred_business_model",
+      "inferred_funding_stage",
+      "recent_posts_summary",
+      "engagement_level",
+      "detected_signals",
+      "score_company_size",
+      "score_industry",
+      "score_title",
+      "score_engagement",
+      "score_signals",
+      "total_icp_score",
+      "priority_tier",
+      "recommended_action",
+      "icp_scored",
+      "scored_date"
+    ],
+    "tier_assignment": {
+      "hot": { "min": 80, "max": 100, "label": "HOT", "color": "#FF0000" },
+      "warm": { "min": 60, "max": 79, "label": "WARM", "color": "#FF8C00" },
+      "cool": { "min": 40, "max": 59, "label": "COOL", "color": "#FFD700" },
+      "skip": { "min": 0, "max": 39, "label": "SKIP", "color": "#808080" }
+    }
+  },
+
+  "target_industries": [
+    "Digital Marketing Agency",
+    "Social Media Agency",
+    "Creative Agency",
+    "Staffing/Recruiting",
+    "Insurance",
+    "Real Estate",
+    "E-commerce",
+    "SaaS",
+    "Professional Services",
+    "Home Services",
+    "Healthcare Practice",
+    "Financial Services"
+  ],
+
+  "icp_criteria_detailed": {
+    "company_size": {
+      "max_points": 20,
+      "sweet_spot": "5-50 employees",
+      "scoring_notes": "See icp_scoring.yaml for full breakdown"
+    },
+    "industry": {
+      "max_points": 25,
+      "tier_1_industries": ["Agency (any type)", "Insurance", "Staffing"],
+      "scoring_notes": "See icp_scoring.yaml for full breakdown"
+    },
+    "title_role": {
+      "max_points": 25,
+      "best_titles": ["Founder", "CEO", "Owner", "COO"],
+      "scoring_notes": "See icp_scoring.yaml for full breakdown"
+    },
+    "engagement": {
+      "max_points": 15,
+      "best": "Regular or Power poster",
+      "scoring_notes": "See icp_scoring.yaml for full breakdown"
+    },
+    "signals": {
+      "max_points": 15,
+      "best": "Posted VA/admin job or posted about hiring challenges",
+      "scoring_notes": "See icp_scoring.yaml for full breakdown"
+    }
+  },
+
+  "integration_webhook": {
+    "description": "Webhook to notify when leads are scored",
+    "url": "TO_BE_CONFIGURED",
+    "method": "POST",
+    "payload_format": {
+      "event": "lead_scored",
+      "lead": {
+        "first_name": "{{first_name}}",
+        "last_name": "{{last_name}}",
+        "linkedin_url": "{{linkedin_url}}",
+        "total_score": "{{total_icp_score}}",
+        "tier": "{{priority_tier}}",
+        "recommended_action": "{{recommended_action}}"
+      }
+    },
+    "trigger_condition": "Only fire webhook for HOT and WARM leads"
+  },
+
+  "safety_limits": {
+    "max_profiles_per_run": 30,
+    "min_delay_between_profile_visits_seconds": 5,
+    "max_daily_runs": 1,
+    "skip_if_already_scored": true
+  },
+
+  "estimated_credits_per_run": {
+    "min": 100,
+    "max": 200,
+    "notes": "Higher than Agent 1 because it visits both personal profile AND company page for each lead"
+  },
+
+  "build_notes": {
+    "priority": "CRITICAL - Build Week 1",
+    "estimated_build_time": "2-3 hours",
+    "template_customizations": [
+      "Replace default ICP criteria with AI Integrators criteria",
+      "Add all 5 scoring dimensions from icp_scoring.yaml",
+      "Configure tier thresholds (80/60/40)",
+      "Add recommended_action field based on tier",
+      "Connect input to Agent 1 output Google Sheet"
+    ],
+    "testing_checklist": [
+      "Test with 5 known good leads (should score 70+)",
+      "Test with 5 known bad leads (should score <40)",
+      "Verify all enrichment columns populate correctly",
+      "Check tier assignment matches score",
+      "Validate webhook fires only for HOT and WARM"
+    ]
+  }
+}

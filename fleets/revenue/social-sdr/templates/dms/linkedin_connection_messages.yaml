@@ -1,0 +1,160 @@
+# LinkedIn Connection Request Message Templates
+# All templates MUST be under 300 characters (LinkedIn limit)
+# Personalization variables: {{firstName}}, {{company}}, {{postTopic}}, {{industry}}, {{mutualConnection}}, {{jobTitle}}
+# Voice: The Expert Connector — professional, direct, peer-to-peer, never salesy
+
+templates:
+
+  # SCENARIO 1: Saw their post about a pain point you solve
+  saw_post_pain_point:
+    template: >
+      {{firstName}}, your post about {{postTopic}} really resonated.
+      We help businesses solve that exact problem by placing AI-trained
+      integrators into their teams. Would love to connect and share
+      what's working.
+    max_chars: 198
+    use_when: "Lead posted about hiring struggles, productivity, scaling, or feeling overwhelmed"
+    personalization_required: "Reference the specific post topic"
+
+  # SCENARIO 2: Same industry connection
+  same_industry:
+    template: >
+      Hey {{firstName}} — I work with a lot of {{industry}} businesses
+      on AI-powered team building. Always great to connect with others
+      in the space. Looking forward to following your content.
+    max_chars: 195
+    use_when: "Lead is in a target industry but no specific engagement trigger"
+    personalization_required: "Name their specific industry"
+
+  # SCENARIO 3: Mutual connection
+  mutual_connection:
+    template: >
+      {{firstName}}, saw we're both connected with {{mutualConnection}}.
+      I help businesses scale with AI-trained virtual assistants.
+      Figured it'd be good to connect — always looking to learn from
+      sharp operators.
+    max_chars: 210
+    use_when: "Shared mutual connection exists, especially if mutual is a client or partner"
+    personalization_required: "Name the mutual connection"
+
+  # SCENARIO 4: Hiring signal (they posted a job or mentioned hiring)
+  hiring_signal:
+    template: >
+      {{firstName}}, noticed {{company}} is growing the team.
+      We place AI-trained integrators who double productivity in
+      30 days — might be worth a quick conversation. Happy to connect.
+    max_chars: 192
+    use_when: "Lead posted a job listing, mentioned hiring, or company is actively recruiting"
+    personalization_required: "Reference their company by name"
+
+  # SCENARIO 5: Commented on same post (shared engagement)
+  shared_engagement:
+    template: >
+      {{firstName}}, saw your comment on that thread about {{postTopic}} —
+      really sharp take. I work in the AI + workforce space and
+      thought it'd be great to connect. Looking forward to more of
+      your insights.
+    max_chars: 215
+    use_when: "Both you and the lead commented on or engaged with the same post"
+    personalization_required: "Reference the specific post topic and acknowledge their take"
+
+  # SCENARIO 6: They're an active poster / thought leader
+  active_poster:
+    template: >
+      {{firstName}}, been seeing your posts on {{postTopic}} — really
+      good stuff. I run an AI integrator placement company and your
+      perspective on this space is spot on. Would love to connect.
+    max_chars: 200
+    use_when: "Lead posts regularly about topics adjacent to AI, operations, hiring, or productivity"
+    personalization_required: "Reference their content theme, not a generic compliment"
+
+  # SCENARIO 7: They engaged with YOUR content
+  engaged_with_you:
+    template: >
+      {{firstName}}, thanks for engaging with my recent post.
+      Always good to connect with people who care about AI and
+      team productivity. Looking forward to sharing more ideas.
+    max_chars: 178
+    use_when: "Lead liked, commented on, or shared your LinkedIn post"
+    personalization_required: "None — the engagement itself is the trigger"
+
+  # SCENARIO 8: Local / geographic proximity
+  local_connection:
+    template: >
+      Hey {{firstName}} — looks like we're both in the {{industry}}
+      space. I help local businesses build AI-powered teams. Always
+      great to connect with nearby professionals. Cheers.
+    max_chars: 186
+    use_when: "Lead is in the same metro area or region"
+    personalization_required: "Reference geographic proximity or local industry"
+
+  # SCENARIO 9: Event / webinar / conference context
+  event_context:
+    template: >
+      {{firstName}}, came across your profile after the {{postTopic}}
+      event. I run an AI integrator placement firm and thought it'd
+      be great to connect. Would love to hear your takeaways.
+    max_chars: 193
+    use_when: "Lead attended, spoke at, or posted about an industry event"
+    personalization_required: "Name the specific event"
+
+  # SCENARIO 10: Competitor engagement (they engaged with a competitor's content)
+  competitor_engaged:
+    template: >
+      {{firstName}}, saw you're exploring solutions in the AI/VA
+      space. We take a different approach — placing AI-trained
+      integrators who actually embed with your team. Worth a connect?
+    max_chars: 195
+    use_when: "Lead commented on or engaged with competitor content"
+    personalization_required: "Do NOT name the competitor — keep it general"
+
+# -------------------------------------------------------------------
+# WHAT NOT TO SAY — Anti-patterns to avoid
+# -------------------------------------------------------------------
+
+anti_patterns:
+  - pattern: "I'd like to add you to my professional network"
+    why: "LinkedIn's default text. Screams 'I clicked connect without thinking.'"
+
+  - pattern: "I see we have a lot in common"
+    why: "Vague and generic. Says nothing specific about why you're reaching out."
+
+  - pattern: "I'd love to pick your brain"
+    why: "Asks for their time without offering value. One-sided."
+
+  - pattern: "Let me know if you need help with..."
+    why: "Presumptuous. You don't know them yet."
+
+  - pattern: "We can save you 50% / 10x your revenue / guaranteed results"
+    why: "Claims without context. Instant spam flag."
+
+  - pattern: "I noticed your impressive background"
+    why: "Flattery without specifics. Feels like a template (because it is)."
+
+  - pattern: "Quick question..."
+    why: "In a connection note, this feels like a trap. Save questions for DMs after they accept."
+
+  - pattern: "I have an opportunity for you"
+    why: "MLM energy. Avoid."
+
+  - pattern: Any message over 300 characters
+    why: "LinkedIn truncates it. They won't see the full message."
+
+  - pattern: Emojis in connection notes
+    why: "On LinkedIn, emojis in connection notes feel unprofessional. Save them for posts and comments."
+
+# -------------------------------------------------------------------
+# TEMPLATE SELECTION LOGIC
+# -------------------------------------------------------------------
+
+selection_priority:
+  1: "hiring_signal — Highest intent. They have budget and urgency."
+  2: "saw_post_pain_point — They self-identified a problem you solve."
+  3: "engaged_with_you — They already know who you are."
+  4: "competitor_engaged — They're actively shopping for solutions."
+  5: "shared_engagement — Shared context creates natural connection."
+  6: "mutual_connection — Social proof from shared network."
+  7: "active_poster — They value the space, likely to accept."
+  8: "same_industry — Relevant but lower intent."
+  9: "event_context — Time-sensitive, use within 1 week of event."
+  10: "local_connection — Geographic proximity, good for local service businesses."

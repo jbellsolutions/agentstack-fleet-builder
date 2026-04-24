@@ -1,0 +1,6 @@
+interface:
+  display_name: "Parallel Worktree Dispatch"
+  short_description: "Split work safely across isolated branches"
+  default_prompt: "Use $parallel-worktree-dispatch to split this work into safe parallel tracks and worktrees."
+policy:
+  allow_implicit_invocation: true

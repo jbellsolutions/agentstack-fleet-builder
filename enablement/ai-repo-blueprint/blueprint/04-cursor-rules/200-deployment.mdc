@@ -1,0 +1,92 @@
+---
+description: Deployment checklist, environment variables, and rollback procedures for production releases
+---
+
+# Deployment Rules
+
+## Pre-Deploy Checklist
+
+Before deploying to any environment:
+
+1. All tests pass: `{{TEST_CMD}}`
+2. Linter clean: `{{LINT_CMD}}`
+3. Type check passes: `{{TYPECHECK_CMD}}`
+4. Branch is up to date with main
+5. No `TODO` or `FIXME` comments in the diff that indicate unfinished work
+6. Environment variables are set (check `.env.example` against target environment)
+7. Database migrations are ready (if applicable)
+
+## Environment Variables
+
+Required for production:
+
+| Variable | Purpose | Where to Set |
+|----------|---------|-------------|
+| `{{ENV_VAR_1}}` | {{ENV_VAR_1_PURPOSE}} | Platform secrets |
+| `{{ENV_VAR_2}}` | {{ENV_VAR_2_PURPOSE}} | Platform secrets |
+
+Never commit values for these. Use the deployment platform's secrets management.
+
+## Deploy Steps
+
+### Staging
+
+```bash
+# Build
+{{BUILD_CMD}}
+
+# Deploy to staging
+{{STAGING_DEPLOY_CMD}}
+
+# Verify
+curl -s {{STAGING_HEALTH_URL}} | jq .status
+```
+
+### Production
+
+```bash
+# Build
+{{BUILD_CMD}}
+
+# Deploy to production
+{{PROD_DEPLOY_CMD}}
+
+# Verify
+curl -s {{PROD_HEALTH_URL}} | jq .status
+```
+
+## Post-Deploy Verification
+
+1. Hit the health check endpoint
+2. Check error monitoring for new exceptions
+3. Verify the deployed version (check `/api/version` or equivalent)
+4. Test one user-facing flow end to end
+5. Watch logs for 5 minutes for anomalies
+
+## Rollback Procedures
+
+### If something breaks immediately
+
+```bash
+{{ROLLBACK_CMD}}
+```
+
+### If data is corrupted
+
+1. Stop the application
+2. Restore the database from the most recent backup
+3. Deploy the previous known-good version
+4. Investigate the root cause before re-deploying
+
+### When to rollback vs forward-fix
+
+- **Rollback** if: users are affected, data integrity is at risk, or the fix isn't obvious
+- **Forward-fix** if: the issue is minor, the fix is clear, and you can deploy within 15 minutes
+
+## Deployment Log
+
+After every deployment, note:
+- Date and time
+- Version or commit SHA deployed
+- Who deployed it
+- Any issues observed

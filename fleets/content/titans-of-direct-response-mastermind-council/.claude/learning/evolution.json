@@ -1,0 +1,5 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Tracks how the system evolves over time -- agent prompt changes, pipeline modifications, quality improvements",
+  "changes": []
+}

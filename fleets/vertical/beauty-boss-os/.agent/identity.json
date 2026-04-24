@@ -1,0 +1,33 @@
+{
+  "project_name": "beauty-boss-os",
+  "description": "Premium AI business OS for beauty professionals with automated Boss Blowout content engine. Includes Eddie Vibe Marketer pipeline for competitor research, content generation, and multi-platform auto-publishing.",
+  "language": "markdown/javascript/python",
+  "framework": "claude-code",
+  "key_components": [
+    "CLAUDE.md — Master instructions (base + Boss Blowout setup)",
+    "CLIENT_CONFIG.md — Business profile + Blowout config",
+    "agents/ — COO, Content, GHL, Image agents",
+    "blowout/scripts/ — 8 Node.js automation scripts",
+    "blowout/publisher/ — Python auto-publisher (Browser Use)",
+    "blowout/titans/ — 18 copywriter AI agents",
+    "blowout/brand-voice/ — Auto-generated from Beauty OS config",
+    "config/niche-presets/ — 11 beauty niches",
+    "config/voice-presets/ — 5 brand personalities",
+    "dashboard/index.html — Dashboard with Boss Blowout tab"
+  ],
+  "entry_points": [
+    "CLAUDE.md — Read by Claude Code on session start",
+    "blowout/scripts/full-cycle.js — npm run full-cycle",
+    "dashboard/index.html — Open in browser"
+  ],
+  "fragile_areas": [
+    "CLIENT_CONFIG.md — Empty config breaks all agents",
+    "blowout/config/.env — Missing API keys break Blowout cycle",
+    "blowout/brand-voice/ — Placeholder files produce generic content",
+    "blowout/config/research-config.json — Empty competitors = no research",
+    "blowout/config/publish-config.json — Wrong Chrome profile = publishing fails"
+  ],
+  "repo_path": "/Users/home/Desktop/beauty-boss-os",
+  "agi1_version": "1.0.0",
+  "created": "2026-04-03"
+}

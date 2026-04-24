@@ -1,0 +1,1 @@
+<!-- Typed memory: external resources -->

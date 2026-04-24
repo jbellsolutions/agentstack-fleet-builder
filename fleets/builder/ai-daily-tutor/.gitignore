@@ -1,0 +1,11 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+*.pyo
+reports/
+knowledge_base.json
+.DS_Store
+.venv/
+venv/
+*.egg-info/

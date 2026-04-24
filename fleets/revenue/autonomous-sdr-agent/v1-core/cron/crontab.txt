@@ -1,0 +1,26 @@
+# Autonomous SDR Agent Team v1 (Core) — Cron Schedules
+# 4 agents: Prospector, Email SDR, Phone SDR, Sequence Manager
+# Tools: Smartlead + Airtop AI + Retell AI (no SMS)
+# All times in America/New_York (ET)
+
+# Prospector — 6 AM ET daily (pull + score + verify leads via Airtop AI + Apollo)
+TZ=America/New_York
+0 6 * * 1-5 cd ~/sdr-workspace && claude -p --system-prompt agents/prospector/SOUL.md "Pull today's leads via Airtop AI (LinkedIn, Facebook, Instagram) + Apollo. Score A/B/C, verify emails, output to leads/today.json"
+
+# Email SDR — 8 AM ET daily (first-touch emails via Smartlead)
+0 8 * * 1-5 cd ~/sdr-workspace && claude -p --system-prompt agents/email-sdr/SOUL.md "Read leads/today.json, research prospects, generate personalized first-touch emails with A/B subject lines, push to Smartlead"
+
+# Email SDR — 10 AM ET daily (follow-up batch via Smartlead)
+0 10 * * 1-5 cd ~/sdr-workspace && claude -p --system-prompt agents/email-sdr/SOUL.md "Send follow-up emails for Day 2, Day 4, Day 7 sequences via Smartlead"
+
+# Phone SDR — 10 AM to 12 PM ET daily (outbound calls to A-leads via Retell AI)
+0 10 * * 1-5 cd ~/sdr-workspace && claude -p --system-prompt agents/phone-sdr/SOUL.md "Call A-leads from yesterday via Retell AI. Prioritize warm leads who opened emails. Log all outcomes."
+
+# Sequence Manager — Every 2 hours during business hours (orchestration)
+0 8,10,12,14,16 * * 1-5 cd ~/sdr-workspace && claude -p --system-prompt agents/sequence-manager/SOUL.md "Deduplicate, update CRM, check for hot leads, monitor Smartlead webhooks for speed-to-lead triggers"
+
+# Sequence Manager — 5 PM ET daily (daily report)
+0 17 * * 1-5 cd ~/sdr-workspace && claude -p --system-prompt agents/sequence-manager/SOUL.md "Generate daily SDR report. Post to Slack #sdr. Check for hot leads to hand off."
+
+# Sequence Manager — Friday 6 PM ET (weekly self-improvement)
+0 18 * * 5 cd ~/sdr-workspace && claude -p --system-prompt agents/sequence-manager/SOUL.md "Weekly self-improvement: analyze A/B results, update SOUL.md files, log improvements, report to Co-Founder"

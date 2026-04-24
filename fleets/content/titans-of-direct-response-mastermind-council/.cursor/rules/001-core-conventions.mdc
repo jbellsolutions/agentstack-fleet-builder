@@ -1,0 +1,43 @@
+---
+description: Core conventions for the Titans of Direct Response Mastermind Council
+globs: ["**/*.md", "**/*.json"]
+alwaysApply: true
+---
+
+# Core Conventions
+
+## Project Type
+This is an AI copywriter council -- not a traditional software project. The "code" is agent prompt definitions, pipeline instructions, and content templates.
+
+## File Naming
+- Agent files: `agents/{first_last}.md` (snake_case)
+- Project folders: `projects/{client-name}/{project-name}/` (kebab-case)
+- Council rounds: `council/round-{n}-{version}.md`
+- Quality Gate: `council/quality-gate/{role}-{type}.md`
+
+## Agent Prompt Structure
+Every copywriter agent definition must include:
+1. Identity and background
+2. Core philosophy / strategic framework
+3. How they analyze an offer
+4. Output format (positioning, mechanism, headlines, hooks, messaging, sample copy, notes)
+5. Voice characteristics and distinctive vocabulary
+
+## Pipeline Rules
+1. Never skip the individual takes phase
+2. Never skip the Quality Gate
+3. Always credit originating copywriters in council rounds
+4. Each project is isolated -- no cross-project memory
+5. Three council rounds exactly: V1, V2, Final
+
+## Content Quality Standards
+- No generic AI output -- every piece must reflect a specific copywriter's voice
+- All claims must be substantiated or clearly marked as angles to test
+- Headlines and hooks must be specific and benefit-driven
+- Sample copy must demonstrate the copywriter's actual writing style
+
+## Sensitive Data
+- Never include real PII in generated content
+- Client financial data only with explicit approval
+- Always confirm repo is private before publishing
+- Run Security Reviewer agent before external sharing

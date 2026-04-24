@@ -1,0 +1,166 @@
+# YouTube channels for AI Daily Tutor
+# Bucket assignment happens per-video by the synthesizer reading the transcript.
+# default_bucket is a fallback when transcript classification is ambiguous.
+
+youtube_channels:
+  # === Your applied-builder channels (builder bucket) ===
+  - handle: "@Mark_Kashef"
+    display_name: "Mark Kashef"
+    default_bucket: builder
+    priority: high
+
+  - handle: "@simonscrapes"
+    display_name: "Simon Scrapes"
+    default_bucket: builder
+    priority: high
+
+  - handle: "@nicksaraev"
+    display_name: "Nick Saraev"
+    default_bucket: builder
+    priority: high
+
+  # === Official provider channels ===
+  - handle: "@claude"
+    display_name: "Claude (Anthropic)"
+    default_bucket: claude
+    priority: high
+
+  - handle: "@OpenAI"
+    display_name: "OpenAI"
+    default_bucket: codex
+    priority: high
+
+  - handle: "@GoogleDeepMind"
+    display_name: "Google DeepMind"
+    default_bucket: gemini
+    priority: medium
+
+  # === Add more channels here ===
+  # - handle: "@channelHandle"
+  #   display_name: "Display Name"
+  #   default_bucket: claude|codex|perplexity|gemini|open_source|builder
+  #   priority: high|medium|low
+
+# Per-video bucket classification keywords (matched against transcript + title)
+bucket_keywords:
+  claude:
+    - "claude"
+    - "anthropic"
+    - "claude code"
+    - "routines"
+    - "skills"
+    - "mcp"
+    - "model context protocol"
+    - "tool use"
+    - "claude desktop"
+    - "artifacts"
+    - "computer use"
+    - "extended thinking"
+  codex:
+    - "codex"
+    - "openai"
+    - "gpt-"
+    - "chatgpt"
+    - "o1"
+    - "o3"
+    - "o4"
+    - "operator"
+    - "responses api"
+    - "function calling"
+  perplexity:
+    - "perplexity"
+    - "perplexity ai"
+    - "perplexity pro"
+    - "sonar"
+    - "perplexity search"
+  gemini:
+    - "gemini"
+    - "google deepmind"
+    - "vertex"
+    - "gemma"
+    - "google ai studio"
+    - "notebooklm"
+    - "google ai"
+  open_source:
+    - "llama"
+    - "mistral"
+    - "qwen"
+    - "deepseek"
+    - "open source"
+    - "ollama"
+    - "openrouter"
+    - "hugging face"
+    - "local llm"
+    - "self hosted"
+  builder:
+    - "workflow"
+    - "automation"
+    - "n8n"
+    - "make.com"
+    - "zapier"
+    - "agentic"
+    - "multi agent"
+    - "system design"
+    - "prompt engineering"
+    - "productivity"
+    - "build"
+    - "pipeline"
+    - "architecture"
+    - "business"
+
+# Official platform blogs to monitor (RSS-based)
+platform_blogs:
+  - name: "Anthropic"
+    bucket: claude
+    rss_urls:
+      - "https://www.anthropic.com/news/rss.xml"
+      - "https://www.anthropic.com/feed.xml"
+  - name: "OpenAI"
+    bucket: codex
+    rss_urls:
+      - "https://openai.com/news/rss.xml"
+  - name: "Perplexity"
+    bucket: perplexity
+    rss_urls:
+      - "https://blog.perplexity.ai/rss"
+      - "https://blog.perplexity.ai/feed"
+  - name: "Google DeepMind"
+    bucket: gemini
+    rss_urls:
+      - "https://deepmind.google/blog/rss.xml"
+      - "https://blog.google/technology/ai/rss/"
+  - name: "HuggingFace"
+    bucket: open_source
+    rss_urls:
+      - "https://huggingface.co/blog/feed.xml"
+
+# Web search queries per bucket (DuckDuckGo, runs daily)
+web_search_queries:
+  claude:
+    - "Claude AI new feature announcement"
+    - "Anthropic Claude update release"
+    - "Claude Code new feature"
+  codex:
+    - "OpenAI Codex update new feature"
+    - "ChatGPT new feature announcement"
+    - "OpenAI GPT release"
+  perplexity:
+    - "Perplexity AI new feature update"
+    - "Perplexity AI announcement"
+  gemini:
+    - "Google Gemini AI update new feature"
+    - "Gemini AI release announcement"
+  open_source:
+    - "open source LLM release productivity business"
+    - "Llama Mistral Qwen new model release"
+  builder:
+    - "AI workflow automation new tool 2025"
+    - "AI productivity business tool launch"
+    - "agentic AI workflow update"
+
+# Ranking weights
+primary_buckets: [claude, codex]
+secondary_buckets: [perplexity, gemini, open_source, builder]
+
+# Minimum keyword match score to override default_bucket (0.0-1.0)
+bucket_override_threshold: 0.3

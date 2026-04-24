@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""
+Eval harness for {{PROJECT_NAME}}.
+
+Runs tasks in isolated environments, collects results, computes metrics.
+Each task gets a fresh copy of the repo at a known commit.
+
+Usage:
+    python harness.py                    # Run all tasks
+    python harness.py --task fix-login   # Run a single task
+    python harness.py --k 5             # Run each task 5 times (for pass@k)
+    python harness.py --output results/  # Write results to a directory
+"""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+
+@dataclass
+class TaskDefinition:
+    """A single eval task."""
+    id: str
+    name: str
+    description: str
+    prompt: str
+    grader: str  # Path to grader script or "llm-judge"
+    setup_commands: list[str] = field(default_factory=list)
+    timeout_seconds: int = 300
+    tags: list[str] = field(default_factory=list)
+
+
+@dataclass
+class TaskResult:
+    """Result of running a single task attempt."""
+    task_id: str
+    attempt: int
+    score: float  # 0.0 to 1.0
+    passed: bool
+    duration_seconds: float
+    error: str | None = None
+    grader_output: str | None = None
+
+
+@dataclass
+class EvalReport:
+    """Aggregated eval results."""
+    timestamp: str
+    total_tasks: int
+    k: int
+    results: list[TaskResult]
+    pass_at_k: float = 0.0
+    pass_pow_k: float = 0.0
+    average_score: float = 0.0
+
+
+def load_tasks(tasks_dir: Path) -> list[TaskDefinition]:
+    """Load task definitions from JSON files in the tasks directory."""
+    tasks = []
+    for task_file in sorted(tasks_dir.glob("*.json")):
+        with open(task_file) as f:
+            data = json.load(f)
+            tasks.append(TaskDefinition(**data))
+    return tasks
+
+
+def create_workspace(repo_root: Path, commit: str | None = None) -> Path:
+    """Create an isolated workspace for a task run."""
+    workspace = Path(tempfile.mkdtemp(prefix="eval-"))
+
+    # Clone the repo to the workspace
+    subprocess.run(
+        ["git", "clone", "--quiet", str(repo_root), str(workspace / "repo")],
+        check=True,
+        capture_output=True,
+    )
+
+    repo_dir = workspace / "repo"
+
+    # Checkout a specific commit if provided
+    if commit:
+        subprocess.run(
+            ["git", "checkout", "--quiet", commit],
+            cwd=repo_dir,
+            check=True,
+            capture_output=True,
+        )
+
+    return repo_dir
+
+
+def run_setup(workspace: Path, commands: list[str]) -> None:
+    """Run setup commands in the workspace."""
+    for cmd in commands:
+        subprocess.run(
+            cmd,
+            shell=True,
+            cwd=workspace,
+            check=True,
+            capture_output=True,
+            timeout=120,
+        )
+
+
+def run_agent(workspace: Path, prompt: str, timeout: int) -> str:
+    """
+    Run the AI agent on the task.
+
+    Replace this with your actual agent invocation.
+    This template uses Claude Code CLI as an example.
+    """
+    result = subprocess.run(
+        [
+            "claude",
+            "--print",
+            "--dangerously-skip-permissions",
+            prompt,
+        ],
+        cwd=workspace,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+    )
+    return result.stdout
+
+
+def run_grader(workspace: Path, grader_path: str) -> tuple[float, str]:
+    """
+    Run a code-based grader against the workspace.
+
+    Returns (score, output) where score is 0.0-1.0.
+    """
+    result = subprocess.run(
+        [sys.executable, grader_path, str(workspace)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+
+    output = result.stdout.strip()
+
+    # Grader should print a float score as the last line
+    try:
+        score = float(output.split("\n")[-1])
+        score = max(0.0, min(1.0, score))  # Clamp to [0, 1]
+    except (ValueError, IndexError):
+        score = 0.0
+
+    return score, output
+
+
+def run_task(
+    task: TaskDefinition,
+    repo_root: Path,
+    attempt: int,
+    commit: str | None = None,
+) -> TaskResult:
+    """Run a single task attempt."""
+    start = time.time()
+    workspace = None
+
+    try:
+        # Set up isolated workspace
+        workspace = create_workspace(repo_root, commit)
+        run_setup(workspace, task.setup_commands)
+
+        # Run the agent
+        run_agent(workspace, task.prompt, task.timeout_seconds)
+
+        # Grade the result
+        score, grader_output = run_grader(workspace, task.grader)
+
+        return TaskResult(
+            task_id=task.id,
+            attempt=attempt,
+            score=score,
+            passed=score >= {{PASS_THRESHOLD}},
+            duration_seconds=round(time.time() - start, 2),
+            grader_output=grader_output,
+        )
+
+    except subprocess.TimeoutExpired:
+        return TaskResult(
+            task_id=task.id,
+            attempt=attempt,
+            score=0.0,
+            passed=False,
+            duration_seconds=round(time.time() - start, 2),
+            error="Timeout",
+        )
+    except Exception as e:
+        return TaskResult(
+            task_id=task.id,
+            attempt=attempt,
+            score=0.0,
+            passed=False,
+            duration_seconds=round(time.time() - start, 2),
+            error=str(e),
+        )
+    finally:
+        if workspace and workspace.parent.exists():
+            shutil.rmtree(workspace.parent, ignore_errors=True)
+
+
+def compute_metrics(results: list[TaskResult], k: int) -> tuple[float, float, float]:
+    """Compute pass@k, pass^k, and average score."""
+    # Group results by task
+    by_task: dict[str, list[TaskResult]] = {}
+    for r in results:
+        by_task.setdefault(r.task_id, []).append(r)
+
+    if not by_task:
+        return 0.0, 0.0, 0.0
+
+    # pass@k: at least one attempt passes
+    pass_at_k_count = sum(
+        1 for attempts in by_task.values()
+        if any(a.passed for a in attempts)
+    )
+    pass_at_k = pass_at_k_count / len(by_task)
+
+    # pass^k: all attempts pass
+    pass_pow_k_count = sum(
+        1 for attempts in by_task.values()
+        if all(a.passed for a in attempts)
+    )
+    pass_pow_k = pass_pow_k_count / len(by_task)
+
+    # Average score across all attempts
+    all_scores = [r.score for r in results]
+    avg_score = sum(all_scores) / len(all_scores) if all_scores else 0.0
+
+    return round(pass_at_k, 4), round(pass_pow_k, 4), round(avg_score, 4)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Run eval tasks")
+    parser.add_argument("--task", help="Run a specific task by ID")
+    parser.add_argument("--k", type=int, default=1, help="Number of attempts per task")
+    parser.add_argument("--commit", help="Git commit to evaluate against")
+    parser.add_argument("--output", default="evals/results", help="Output directory")
+    parser.add_argument("--tasks-dir", default="evals/tasks", help="Tasks directory")
+    args = parser.parse_args()
+
+    repo_root = Path.cwd()
+    tasks_dir = repo_root / args.tasks_dir
+    output_dir = repo_root / args.output
+
+    # Load tasks
+    tasks = load_tasks(tasks_dir)
+    if args.task:
+        tasks = [t for t in tasks if t.id == args.task]
+        if not tasks:
+            print(f"Task not found: {args.task}")
+            sys.exit(1)
+
+    print(f"Running {len(tasks)} tasks, k={args.k}")
+
+    # Run all tasks
+    all_results = []
+    for task in tasks:
+        print(f"\n  Task: {task.name} ({task.id})")
+        for attempt in range(args.k):
+            result = run_task(task, repo_root, attempt + 1, args.commit)
+            all_results.append(result)
+            status = "PASS" if result.passed else "FAIL"
+            print(f"    Attempt {attempt + 1}: {status} (score={result.score}, {result.duration_seconds}s)")
+            if result.error:
+                print(f"    Error: {result.error}")
+
+    # Compute metrics
+    pass_at_k, pass_pow_k, avg_score = compute_metrics(all_results, args.k)
+
+    # Build report
+    report = EvalReport(
+        timestamp=time.strftime("%Y-%m-%dT%H:%M:%S"),
+        total_tasks=len(tasks),
+        k=args.k,
+        results=all_results,
+        pass_at_k=pass_at_k,
+        pass_pow_k=pass_pow_k,
+        average_score=avg_score,
+    )
+
+    # Print summary
+    print(f"\n{'='*50}")
+    print(f"Tasks: {report.total_tasks}, k={report.k}")
+    print(f"pass@{args.k}: {report.pass_at_k}")
+    print(f"pass^{args.k}: {report.pass_pow_k}")
+    print(f"Average score: {report.average_score}")
+
+    # Save results
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_file = output_dir / f"eval-{report.timestamp.replace(':', '-')}.json"
+    with open(output_file, "w") as f:
+        json.dump(asdict(report), f, indent=2)
+    print(f"\nResults saved to {output_file}")
+
+
+if __name__ == "__main__":
+    main()

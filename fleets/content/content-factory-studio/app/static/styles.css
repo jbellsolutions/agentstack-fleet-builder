@@ -1,0 +1,227 @@
+:root {
+  --bg: #f3f7fb;
+  --card: #ffffff;
+  --ink: #10243f;
+  --muted: #506079;
+  --line: #d4deea;
+  --brand: #005fcc;
+  --brand-soft: #edf4ff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 0%, #d7e7ff 0%, var(--bg) 35%, #eef4ff 100%);
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(11, 43, 79, 0.08);
+}
+
+h1, h2, h3 { margin: 0 0 10px; }
+p { margin: 8px 0; color: var(--muted); }
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+input, select, textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.three-up {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+}
+
+.btn,
+.btn-secondary {
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn {
+  background: linear-gradient(135deg, var(--brand), #2e87ff);
+}
+
+.btn-secondary {
+  background: #2d3f60;
+}
+
+.jobs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.jobs li {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  background: #fbfdff;
+}
+
+.status {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+}
+
+.status.completed { background: #e3fff4; border-color: #a2e7c8; color: #055d3f; }
+.status.failed { background: #ffeceb; border-color: #ffc8c5; color: #8d0e05; }
+.status.running, .status.preparing { background: #ebf3ff; border-color: #bdd7ff; color: #184c92; }
+
+.job-title { color: var(--muted); margin-top: 4px; }
+.job-meta { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+
+.meta {
+  white-space: pre-wrap;
+  background: #f7faff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  max-height: 420px;
+  overflow: auto;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.88rem;
+}
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.download-link {
+  display: inline-block;
+  text-decoration: none;
+  border: 1px solid #b6d1ff;
+  background: var(--brand-soft);
+  color: #114186;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tab-btn {
+  border: 1px solid var(--line);
+  background: #f5f9ff;
+  color: #163760;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #dfeeff;
+  border-color: #99bdf3;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.video-block {
+  margin-bottom: 16px;
+}
+
+.video-player {
+  width: 100%;
+  max-width: 980px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.editor-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.editor-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.editor-text {
+  width: 100%;
+  min-height: 280px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.92rem;
+  background: #fbfdff;
+}
+
+.hint {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 860px) {
+  .three-up { grid-template-columns: 1fr; }
+  .job-grid { grid-template-columns: 1fr 1fr; }
+  .editor-head { flex-direction: column; align-items: stretch; }
+}
+
+@media (max-width: 560px) {
+  .job-grid { grid-template-columns: 1fr; }
+}

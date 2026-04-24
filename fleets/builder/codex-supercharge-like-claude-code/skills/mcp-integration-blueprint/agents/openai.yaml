@@ -1,0 +1,6 @@
+interface:
+  display_name: "MCP Integration Blueprint"
+  short_description: "Plan external tool and MCP integration"
+  default_prompt: "Use $mcp-integration-blueprint to add or review MCP-backed integrations for this project."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job {{ job_id }} - Content Factory Studio</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>Job {{ job_id }}</h1>
+        <p><a href="/">Back to Dashboard</a></p>
+        <div class="job-grid">
+          <div>Status: <strong id="status">{{ meta.status }}</strong></div>
+          <div>Phase: <strong id="phase">{{ meta.phase or 'n/a' }}</strong></div>
+          <div>Mode: <strong id="mode">{{ meta.content_path or 'authority_post' }}</strong></div>
+          <div>Review: <strong id="review-status">{{ meta.review_status or 'none' }}</strong></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="video">Video Review</button>
+          <button class="tab-btn" data-tab="description">Description</button>
+          <button class="tab-btn" data-tab="chapters">Chapters</button>
+          <button class="tab-btn" data-tab="posts">Posts</button>
+          <button class="tab-btn" data-tab="log">Pipeline Log</button>
+        </div>
+
+        <div class="tab-content active" id="tab-video">
+          <div id="video-panel"></div>
+        </div>
+
+        <div class="tab-content" id="tab-description">
+          <div id="description-editor"></div>
+        </div>
+
+        <div class="tab-content" id="tab-chapters">
+          <div id="chapters-editor"></div>
+        </div>
+
+        <div class="tab-content" id="tab-posts">
+          <label>
+            Post Asset
+            <select id="post-key"></select>
+          </label>
+          <div id="posts-editor"></div>
+        </div>
+
+        <div class="tab-content" id="tab-log">
+          <pre id="pipeline-log" class="meta"></pre>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Downloads</h2>
+        <div id="downloads" class="downloads"></div>
+      </section>
+
+      <section class="card">
+        <h2>Job Metadata</h2>
+        <pre id="meta" class="meta"></pre>
+      </section>
+    </main>
+
+    <script>
+      const jobId = {{ job_id|tojson }};
+      const metaEl = document.getElementById('meta');
+      const statusEl = document.getElementById('status');
+      const phaseEl = document.getElementById('phase');
+      const modeEl = document.getElementById('mode');
+      const reviewStatusEl = document.getElementById('review-status');
+      const downloadsEl = document.getElementById('downloads');
+      const videoPanelEl = document.getElementById('video-panel');
+      const logEl = document.getElementById('pipeline-log');
+      const postKeyEl = document.getElementById('post-key');
+
+      const editorsMounted = new Set();
+      let metaState = null;
+      let activePostKey = '';
+      const editableArtifacts = new Set([
+        'description',
+        'chapters',
+        'authority_brief',
+        'community_brief',
+        'facebook_post',
+        'linkedin_post',
+        'linkedin_article',
+        'medium_article',
+        'substack_post',
+        'newsletter',
+        'youtube_package'
+      ]);
+
+      const labels = {
+        final_video: 'Final Video',
+        rough_video: 'Rough Cut',
+        chapters: 'Chapters',
+        description: 'YouTube Description',
+        cut_log: 'Cut Decision Log',
+        pipeline_log: 'Pipeline Log',
+        content_pack_readme: 'Content Pack README',
+        authority_brief: 'Authority Brief',
+        community_brief: 'Community Brief',
+        facebook_post: 'Facebook Post',
+        linkedin_post: 'LinkedIn Post',
+        linkedin_article: 'LinkedIn Article',
+        medium_article: 'Medium Article',
+        substack_post: 'Substack Post',
+        newsletter: 'Newsletter',
+        youtube_package: 'YouTube Package'
+      };
+
+      const postKeysPriority = [
+        'authority_brief',
+        'community_brief',
+        'facebook_post',
+        'linkedin_post',
+        'linkedin_article',
+        'medium_article',
+        'substack_post',
+        'newsletter',
+        'youtube_package',
+        'content_pack_readme'
+      ];
+
+      function setupTabs() {
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach((p) => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+          });
+        });
+      }
+
+      function renderDownloads(meta) {
+        downloadsEl.innerHTML = '';
+        const artifacts = meta.artifacts || {};
+        Object.keys(labels).forEach((key) => {
+          if (!artifacts[key] && !(meta.reviewed_artifacts || {})[key]) return;
+          const a = document.createElement('a');
+          a.href = `/download/${jobId}/${key}`;
+          a.textContent = labels[key] || key;
+          a.className = 'download-link';
+          downloadsEl.appendChild(a);
+        });
+        if (!downloadsEl.innerHTML) {
+          downloadsEl.innerHTML = '<p>No artifacts yet.</p>';
+        }
+      }
+
+      function renderVideoPanel(meta) {
+        const artifacts = meta.artifacts || {};
+        const blocks = [];
+        if (artifacts.final_video || (meta.reviewed_artifacts || {}).final_video) {
+          blocks.push(`
+            <div class="video-block">
+              <h3>Final Video</h3>
+              <video controls src="/media/${jobId}/final_video" class="video-player"></video>
+            </div>
+          `);
+        }
+        if (artifacts.rough_video || (meta.reviewed_artifacts || {}).rough_video) {
+          blocks.push(`
+            <div class="video-block">
+              <h3>Rough Cut</h3>
+              <video controls src="/media/${jobId}/rough_video" class="video-player"></video>
+            </div>
+          `);
+        }
+        if (!blocks.length) {
+          blocks.push('<p>Video artifacts are not ready yet.</p>');
+        }
+        videoPanelEl.innerHTML = blocks.join('');
+      }
+
+      async function fetchArtifactText(artifactKey, source = 'auto') {
+        const res = await fetch(`/api/jobs/${jobId}/artifact/${artifactKey}?source=${encodeURIComponent(source)}`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        return await res.json();
+      }
+
+      async function saveReviewed(artifactKey, content) {
+        const res = await fetch(`/api/jobs/${jobId}/review/${artifactKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content })
+        });
+        if (!res.ok) {
+          const txt = await res.text();
+          throw new Error(txt || 'Failed to save review');
+        }
+        return res.json();
+      }
+
+      function mountEditor(containerId, artifactKey, title, editable = true) {
+        const host = document.getElementById(containerId);
+        const editorId = `${containerId}-${artifactKey}`;
+        if (!host) return;
+
+        host.innerHTML = `
+          <div class="editor-head">
+            <h3>${title}</h3>
+            <div class="editor-controls">
+              <label>
+                Source
+                <select id="${editorId}-source">
+                  <option value="auto">Auto</option>
+                  <option value="generated">Generated</option>
+                  <option value="reviewed">Reviewed</option>
+                </select>
+              </label>
+              <button id="${editorId}-load" class="btn-secondary" type="button">Load</button>
+              ${editable ? `<button id="${editorId}-save" class="btn" type="button">Save Reviewed</button>` : ''}
+            </div>
+          </div>
+          <textarea id="${editorId}-content" class="editor-text" ${editable ? '' : 'readonly'}></textarea>
+          <div id="${editorId}-status" class="hint"></div>
+        `;
+
+        const sourceEl = document.getElementById(`${editorId}-source`);
+        const loadEl = document.getElementById(`${editorId}-load`);
+        const saveEl = document.getElementById(`${editorId}-save`);
+        const contentEl = document.getElementById(`${editorId}-content`);
+        const statusEl = document.getElementById(`${editorId}-status`);
+
+        const load = async () => {
+          statusEl.textContent = 'Loading...';
+          const data = await fetchArtifactText(artifactKey, sourceEl.value);
+          if (!data || data.is_video) {
+            statusEl.textContent = 'Artifact not ready for this source.';
+            if (contentEl) contentEl.value = '';
+            return;
+          }
+          contentEl.value = data.content || '';
+          statusEl.textContent = `Loaded ${data.source} (${data.path})`;
+        };
+
+        loadEl.addEventListener('click', load);
+
+        if (saveEl) {
+          saveEl.addEventListener('click', async () => {
+            statusEl.textContent = 'Saving reviewed version...';
+            try {
+              await saveReviewed(artifactKey, contentEl.value);
+              sourceEl.value = 'reviewed';
+              await load();
+              statusEl.textContent = 'Saved reviewed version.';
+            } catch (err) {
+              statusEl.textContent = `Save failed: ${err.message}`;
+            }
+          });
+        }
+
+        load();
+      }
+
+      function refreshPostOptions(meta) {
+        const available = new Set([
+          ...Object.keys(meta.artifacts || {}),
+          ...Object.keys(meta.reviewed_artifacts || {})
+        ]);
+
+        const keys = postKeysPriority.filter((k) => available.has(k));
+        if (!keys.length) {
+          if (postKeyEl.dataset.signature !== 'none') {
+            postKeyEl.innerHTML = '';
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = 'No post artifacts yet';
+            postKeyEl.appendChild(opt);
+            postKeyEl.dataset.signature = 'none';
+          }
+          activePostKey = '';
+          document.getElementById('posts-editor').innerHTML = '<p>Post artifacts appear after content-pack generation.</p>';
+          return;
+        }
+
+        const signature = keys.join('|');
+        if (postKeyEl.dataset.signature !== signature) {
+          postKeyEl.innerHTML = '';
+          keys.forEach((k) => {
+            const opt = document.createElement('option');
+            opt.value = k;
+            opt.textContent = labels[k] || k;
+            postKeyEl.appendChild(opt);
+          });
+          postKeyEl.dataset.signature = signature;
+        }
+
+        const selected = keys.includes(postKeyEl.value) ? postKeyEl.value : keys[0];
+        postKeyEl.value = selected;
+        if (activePostKey !== selected) {
+          activePostKey = selected;
+          mountEditor('posts-editor', selected, labels[selected] || selected, editableArtifacts.has(selected));
+        }
+      }
+
+      postKeyEl.addEventListener('change', () => {
+        const key = postKeyEl.value;
+        if (!key) return;
+        activePostKey = key;
+        mountEditor('posts-editor', key, labels[key] || key, editableArtifacts.has(key));
+      });
+
+      async function refreshLog() {
+        const data = await fetchArtifactText('pipeline_log', 'generated');
+        if (data && !data.is_video) {
+          const lines = (data.content || '').split('\n');
+          logEl.textContent = lines.slice(-220).join('\n');
+        }
+      }
+
+      async function tick() {
+        const res = await fetch(`/api/jobs/${jobId}`, { cache: 'no-store' });
+        const meta = await res.json();
+        metaState = meta;
+
+        statusEl.textContent = meta.status || 'unknown';
+        phaseEl.textContent = meta.phase || 'n/a';
+        modeEl.textContent = meta.content_path || 'authority_post';
+        reviewStatusEl.textContent = meta.review_status || 'none';
+        metaEl.textContent = JSON.stringify(meta, null, 2);
+
+        renderDownloads(meta);
+        renderVideoPanel(meta);
+        refreshPostOptions(meta);
+        refreshLog();
+
+        if (!editorsMounted.has('description') && ((meta.artifacts || {}).description || (meta.reviewed_artifacts || {}).description)) {
+          mountEditor('description-editor', 'description', 'YouTube Description', true);
+          editorsMounted.add('description');
+        }
+        if (!editorsMounted.has('chapters') && ((meta.artifacts || {}).chapters || (meta.reviewed_artifacts || {}).chapters)) {
+          mountEditor('chapters-editor', 'chapters', 'Chapters', true);
+          editorsMounted.add('chapters');
+        }
+
+        const done = ['completed', 'failed'].includes(meta.status);
+        setTimeout(tick, done ? 6000 : 2500);
+      }
+
+      setupTabs();
+      tick();
+    </script>
+  </body>
+</html>

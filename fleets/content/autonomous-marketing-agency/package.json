@@ -1,0 +1,32 @@
+{
+  "name": "autonomous-marketing-agency",
+  "version": "2.0.0",
+  "description": "Autonomous Marketing Agency — 3-layer AI pipeline: intelligence scraping, 18 Titan copywriter agents, and three creation teams (ads, content, funnels)",
+  "main": "scripts/setup.js",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "monitor": "node scripts/browser-automation/ads-manager-monitor.js",
+    "create-campaign": "node scripts/browser-automation/create-campaign.js",
+    "scrape-organic": "node scripts/scrapers/organic-facebook.js",
+    "scrape-ads": "node scripts/scrapers/ad-library-enhanced.js",
+    "daily-report": "node scripts/reporting/daily-snapshot.js",
+    "weekly-report": "node scripts/reporting/weekly-strategy.js",
+    "analyze-hooks": "node scripts/analysis/hook-analyzer.js",
+    "check-fatigue": "node scripts/analysis/creative-fatigue.js",
+    "eddie-cycle": "cd eddie-vibe-marketer && npm run full-cycle"
+  },
+  "dependencies": {
+    "apify-client": "^2.9.0",
+    "openai": "^4.52.0",
+    "@anthropic-ai/sdk": "^0.30.0",
+    "dotenv": "^16.4.0",
+    "axios": "^1.7.0",
+    "csv-writer": "^1.6.0",
+    "csv-parser": "^3.0.0",
+    "dayjs": "^1.11.0"
+  },
+  "devDependencies": {},
+  "keywords": ["marketing-agency", "ai-agents", "autonomous", "facebook-ads", "content-marketing", "copywriting", "funnels"],
+  "license": "UNLICENSED",
+  "private": true
+}

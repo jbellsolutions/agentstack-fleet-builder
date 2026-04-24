@@ -1,0 +1,59 @@
+---
+description: "Core conventions for the Expert Series v3 strategy documentation repo"
+alwaysApply: true
+---
+
+# Core Conventions — Expert Series v3
+
+## Document Type
+
+This is a Markdown-only go-to-market strategy repo. There is no application code. All content was produced by an 18-agent copywriter council and passed a 3-agent Quality Gate.
+
+## Canonical Source of Truth
+
+The authoritative deliverable is `council/quality-gate/round-3-final-approved.md`. All other documents derive from this. When in doubt, defer to the canonical output.
+
+## Commits
+
+- Descriptive messages explaining WHY a strategy or content change was made
+- One logical change per commit
+- Never commit client PII, financial credentials, or API keys
+- Credit the originating copywriter agent when adding ideas from the council
+
+## Content Quality
+
+- Every piece must pass the Colleague Test (would a human expert send this to a peer?)
+- No AI slop: no generic filler, no buzzword salad, no substanceless claims
+- Credit which copywriter agent originated each idea (Hormozi stack, Kennedy qualifier, etc.)
+- The expert is always the hero — every decision serves the expert, not the system
+
+## Consistency Rules
+
+- Product names are exact: "The Expert Series", "The Genius Tap", "Expert Mode"
+- Pricing is locked: $500 entry (Genius Tap), $10,000 + $3,500/mo (Expert Series Command)
+- Tagline is locked: "You talk. Everything happens."
+- Anti-category is locked: "Stop creating content. Start extracting it."
+- Qualifier is locked: "$200/hour minimum"
+- Scarcity is locked: 4 new clients per month
+
+## Thinking Before Modifying
+
+Before changing any strategy document:
+1. Verify the change aligns with the Four-Engine Method
+2. Check it does not contradict council consensus from rounds 1-3
+3. Confirm it does not revert any of the 11 Approver revisions
+4. Test the claim against the Tony D'Agostino case study
+
+## Security
+
+- No client PII in public-facing documents without verified consent
+- No hardcoded API keys or credentials
+- No internal URLs (staging, dashboards, private tools)
+- Check .gitignore covers .env and credential files
+
+## Session Hygiene
+
+- Read `claude-progress.txt` at session start
+- Update `claude-progress.txt` at session end
+- Log observations to `.claude/learning/observations.json`
+- Log errors to `.claude/healing/history.json`

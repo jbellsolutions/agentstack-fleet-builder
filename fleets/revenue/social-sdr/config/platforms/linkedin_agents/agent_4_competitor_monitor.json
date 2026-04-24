@@ -1,0 +1,211 @@
+{
+  "agent_name": "Competitor + Industry Monitor",
+  "agent_id": "ai-integrators-competitor-monitor",
+  "version": "1.0",
+  "description": "Monitors LinkedIn company pages of VA/AI competitors and industry hashtags. Tracks competitor posts, engagement patterns, and captures people engaging with competitor content as potential leads. Generates weekly competitive intelligence reports.",
+
+  "trigger_type": "scheduled",
+  "schedule": {
+    "cron": "0 8 * * 1,4",
+    "timezone": "America/New_York",
+    "description": "Runs Monday and Thursday at 8 AM EST"
+  },
+
+  "inputs": {
+    "competitor_pages": {
+      "description": "LinkedIn company page URLs to monitor",
+      "type": "array",
+      "values": [
+        {
+          "name": "Belay",
+          "url": "https://www.linkedin.com/company/belay-solutions/",
+          "category": "VA provider"
+        },
+        {
+          "name": "Time Etc",
+          "url": "https://www.linkedin.com/company/time-etc/",
+          "category": "VA provider"
+        },
+        {
+          "name": "Prialto",
+          "url": "https://www.linkedin.com/company/prialto/",
+          "category": "VA provider"
+        },
+        {
+          "name": "MyOutDesk",
+          "url": "https://www.linkedin.com/company/myoutdesk/",
+          "category": "VA provider"
+        },
+        {
+          "name": "WoodBows",
+          "url": "https://www.linkedin.com/company/woodbows/",
+          "category": "VA provider"
+        },
+        {
+          "name": "20four7VA",
+          "url": "https://www.linkedin.com/company/20four7va/",
+          "category": "VA provider"
+        },
+        {
+          "name": "Boldly",
+          "url": "https://www.linkedin.com/company/boldly-premium-staffing/",
+          "category": "VA provider"
+        },
+        {
+          "name": "Athena",
+          "url": "https://www.linkedin.com/company/athenago/",
+          "category": "AI assistant"
+        }
+      ]
+    },
+    "industry_hashtags": {
+      "description": "LinkedIn hashtags to monitor for industry trends",
+      "type": "array",
+      "values": [
+        "#VirtualAssistant",
+        "#AIAssistant",
+        "#BusinessAutomation",
+        "#RemoteTeam",
+        "#AIIntegration",
+        "#HireVA",
+        "#OperationsAutomation",
+        "#AIProductivity",
+        "#BusinessScaling",
+        "#DelegateToGrow"
+      ]
+    },
+    "google_sheet_url": {
+      "description": "Google Sheet for competitor intelligence output",
+      "type": "string",
+      "value": "TO_BE_CONFIGURED"
+    }
+  },
+
+  "outputs": {
+    "format": "google_sheets_multi_tab",
+    "tabs": {
+      "competitor_posts": {
+        "columns": [
+          "capture_date",
+          "competitor_name",
+          "post_url",
+          "post_text_summary",
+          "reactions_count",
+          "comments_count",
+          "reposts_count",
+          "post_topic",
+          "content_type"
+        ]
+      },
+      "competitor_engagers": {
+        "columns": [
+          "capture_date",
+          "first_name",
+          "last_name",
+          "linkedin_url",
+          "job_title",
+          "company",
+          "engagement_type",
+          "competitor_name",
+          "post_url",
+          "icp_scored",
+          "status"
+        ],
+        "notes": "These leads get fed to Agent 2 for ICP scoring"
+      },
+      "weekly_summary": {
+        "columns": [
+          "week_ending",
+          "competitor_name",
+          "posts_published",
+          "total_engagement",
+          "avg_engagement_per_post",
+          "top_performing_post_url",
+          "trending_topics",
+          "notable_changes"
+        ]
+      },
+      "hashtag_trends": {
+        "columns": [
+          "capture_date",
+          "hashtag",
+          "sample_post_url",
+          "post_topic",
+          "engagement_level",
+          "poster_linkedin_url",
+          "poster_title",
+          "poster_company"
+        ]
+      }
+    }
+  },
+
+  "target_industries": [
+    "Digital Marketing Agency",
+    "Social Media Agency",
+    "Creative Agency",
+    "Staffing/Recruiting",
+    "Insurance",
+    "Real Estate",
+    "E-commerce",
+    "SaaS",
+    "Professional Services",
+    "Home Services"
+  ],
+
+  "icp_criteria": {
+    "description": "Filter competitor engagers through ICP lens before adding to lead pipeline",
+    "minimum_relevance": "Must be a business owner, operator, or manager — not VA providers, job seekers, or other competitors"
+  },
+
+  "integration_webhook": {
+    "description": "Webhook for competitor intelligence alerts",
+    "url": "TO_BE_CONFIGURED",
+    "method": "POST",
+    "payload_format": {
+      "event": "competitor_intelligence",
+      "type": "{{alert_type}}",
+      "data": {
+        "competitor_name": "{{competitor_name}}",
+        "insight": "{{insight_summary}}",
+        "leads_captured": "{{leads_count}}",
+        "trending_topics": "{{topics}}"
+      }
+    }
+  },
+
+  "safety_limits": {
+    "max_competitor_pages_per_run": 10,
+    "max_posts_to_scan_per_competitor": 5,
+    "max_commenters_to_capture_per_post": 20,
+    "min_delay_between_page_loads_seconds": 5,
+    "max_runs_per_week": 2
+  },
+
+  "estimated_credits_per_run": {
+    "min": 150,
+    "max": 300,
+    "notes": "Higher usage due to visiting multiple competitor pages and extracting engager profiles"
+  },
+
+  "build_notes": {
+    "priority": "HIGH - Build Week 2",
+    "estimated_build_time": "3-4 hours",
+    "template_customizations": [
+      "Custom build — no direct Airtop template. Build from scratch using browser automation.",
+      "Navigate to each competitor LinkedIn page",
+      "Scroll through recent posts and extract engagement data",
+      "Click into comment sections to capture engager profiles",
+      "Filter out VA providers, recruiters, and competitors from leads",
+      "Generate weekly summary with trend analysis"
+    ],
+    "testing_checklist": [
+      "Verify all competitor pages are accessible",
+      "Confirm post data extraction is accurate",
+      "Test commenter profile capture",
+      "Validate lead filtering (exclude non-ICP profiles)",
+      "Check weekly summary generation",
+      "Test Google Sheet multi-tab output"
+    ]
+  }
+}

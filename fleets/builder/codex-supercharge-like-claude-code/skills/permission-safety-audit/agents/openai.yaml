@@ -1,0 +1,6 @@
+interface:
+  display_name: "Permission Safety Audit"
+  short_description: "Design approvals, rules, and guardrails"
+  default_prompt: "Use $permission-safety-audit to design or review the permission model for this agent workflow."
+policy:
+  allow_implicit_invocation: true
