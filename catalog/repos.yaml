@@ -39,6 +39,19 @@ repos:
     import_path: ""
     description: "AgentStack — agent deployment framework."
     updated_at: "2026-04-22T00:13:34Z"
+  - id: "agentstack-fleet-builder"
+    name: "agentstack-fleet-builder"
+    original_url: "https://github.com/jbellsolutions/agentstack-fleet-builder"
+    visibility: "public"
+    bucket: "builder"
+    maturity: "public"
+    audience: "Builders and technical operators"
+    featured: false
+    importable: true
+    fork: false
+    import_path: "fleets/builder/agentstack-fleet-builder"
+    description: ""
+    updated_at: "2026-04-24T01:19:53Z"
   - id: "agi-1"
     name: "agi-1"
     original_url: "https://github.com/jbellsolutions/agi-1"
@@ -1156,7 +1169,7 @@ repos:
     fork: false
     import_path: "fleets/revenue/recruiterstack"
     description: "AI-Powered Automation Factory for Staffing & Recruiting Agencies."
-    updated_at: "2026-04-01T21:40:26Z"
+    updated_at: "2026-04-24T01:17:29Z"
   - id: "recruiting-agency-setup-v2"
     name: "recruiting-agency-setup-v2"
     original_url: "https://github.com/jbellsolutions/recruiting-agency-setup-v2"

@@ -1,4 +1,6 @@
 import { createClient } from "@libsql/client";
+import fs from "node:fs";
+import path from "node:path";
 import type { IntakeMessage } from "./types";
 
 let db: ReturnType<typeof createClient>;
@@ -7,6 +9,17 @@ let initialized = false;
 function getDb() {
   if (!db) {
     const url = process.env.TURSO_DATABASE_URL || "file:data/agentstack-fleet-builder.db";
+
+    if (url.startsWith("file:")) {
+      const filePath = url.slice("file:".length);
+      if (filePath && filePath !== ":memory:") {
+        const resolved = path.isAbsolute(filePath)
+          ? filePath
+          : path.join(/* turbopackIgnore: true */ process.cwd(), filePath);
+        fs.mkdirSync(path.dirname(resolved), { recursive: true });
+      }
+    }
+
     db = createClient({
       url,
       authToken: process.env.TURSO_AUTH_TOKEN,
@@ -249,4 +262,3 @@ export async function getSyncEventsForLead(leadId: number) {
   });
   return result.rows;
 }
-
