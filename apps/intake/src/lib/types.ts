@@ -24,6 +24,10 @@ export interface FleetDefinition {
   follow_up_asset: string;
   default_sequence_tag: string;
   newsletter_segment: string;
+  reinforcement_available?: boolean;
+  reinforcement_repo?: string;
+  reinforcement_summary?: string;
+  reinforcement_features?: string[];
 }
 
 export interface RecommendationResult {
@@ -39,4 +43,3 @@ export interface LeadSyncResult {
   status: string;
   message: string;
 }
-

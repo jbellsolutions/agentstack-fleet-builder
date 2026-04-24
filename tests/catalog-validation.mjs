@@ -30,3 +30,11 @@ test("all importable repos have a target import path", () => {
   }
 });
 
+test("reinforcement repos referenced by fleets exist in the repo catalog", () => {
+  const repoIds = new Set(repos.map((repo) => repo.id));
+  const reinforcementIds = [...fleetsYaml.matchAll(/reinforcement_repo:\s+"([^"]+)"/g)].map((match) => match[1]);
+
+  for (const id of reinforcementIds) {
+    assert.ok(repoIds.has(id), `Missing reinforcement repo catalog entry for ${id}`);
+  }
+});

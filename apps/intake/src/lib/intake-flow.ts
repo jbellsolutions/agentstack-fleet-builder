@@ -37,5 +37,11 @@ export const INTAKE_QUESTIONS: IntakeQuestion[] = [
     prompt: "Do you want the simplest path, a guided setup, or the best possible version?",
     placeholder: "Simplest, guided, or best...",
   },
+  {
+    id: "reinforcement",
+    label: "Reinforcement",
+    prompt:
+      "Do you want the standard version, or the reinforced Codex AGI version with self-learning and self-healing built in?",
+    placeholder: "Standard, or reinforced with self-learning and self-healing...",
+  },
 ];
-

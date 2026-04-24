@@ -51,7 +51,7 @@ repos:
     fork: false
     import_path: "fleets/builder/agentstack-fleet-builder"
     description: ""
-    updated_at: "2026-04-24T01:19:53Z"
+    updated_at: "2026-04-24T02:55:03Z"
   - id: "agi-1"
     name: "agi-1"
     original_url: "https://github.com/jbellsolutions/agi-1"

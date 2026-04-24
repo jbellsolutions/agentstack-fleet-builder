@@ -205,6 +205,9 @@ export function IntakeConsole({ featuredFleets }: { featuredFleets: FleetDefinit
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">Prompt-first concierge</p>
               <h2 className="mt-2 text-3xl font-semibold text-slate-900">Build the right fleet before you touch the code.</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
+                Choose the standard path or the reinforced Codex AGI version with self-learning, self-healing, checkpoints, and visible operating rules.
+              </p>
             </div>
             <span className="rounded-full bg-[var(--accent-soft)] px-4 py-2 text-xs font-semibold text-slate-900">
               {progressLabel}
@@ -286,9 +289,25 @@ export function IntakeConsole({ featuredFleets }: { featuredFleets: FleetDefinit
                 <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[var(--accent-soft)]">
                   {fleet.use_cases.slice(0, 3).join(" • ")}
                 </p>
+                {fleet.reinforcement_available ? (
+                  <p className="mt-3 text-sm leading-6 text-white/70">
+                    Reinforced option available with <span className="font-semibold text-white">agi-codex</span>.
+                  </p>
+                ) : null}
               </article>
             ))}
           </div>
+        </div>
+
+        <div className="rounded-[2rem] border border-[var(--line)] bg-white p-8 soft-shadow">
+          <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">Codex AGI overlay</p>
+          <h3 className="mt-2 text-2xl font-semibold text-slate-900">Standard fleets, reinforced when you want them.</h3>
+          <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
+            <li>Checked-in rules in `AGENTS.md` and repo docs</li>
+            <li>Codex-native hooks and config for safer execution</li>
+            <li>Checkpointing and restore between serious sessions</li>
+            <li>Self-healing observations and local-first learning state</li>
+          </ul>
         </div>
 
         <div className="rounded-[2rem] border border-[var(--line)] bg-white p-8 soft-shadow">
@@ -352,4 +371,3 @@ export function IntakeConsole({ featuredFleets }: { featuredFleets: FleetDefinit
     </div>
   );
 }
-

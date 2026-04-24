@@ -15,7 +15,7 @@ export default function Home() {
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-700">
               Describe what you want to automate, and this intake flow will recommend the right fleet,
-              show you the repos involved, and save your custom plan when you are ready.
+              show you the repos involved, and let you choose between the standard build and the reinforced Codex AGI version with self-learning and self-healing.
             </p>
           </section>
 
@@ -23,7 +23,7 @@ export default function Home() {
             <p className="text-xs uppercase tracking-[0.3em] text-[var(--accent)]">How it works</p>
             <ol className="mt-5 space-y-5 text-sm leading-7 text-slate-700">
               <li>Tell us what you want to build, automate, or grow.</li>
-              <li>Get an outcome-first fleet recommendation and a custom rollout plan.</li>
+              <li>Get an outcome-first fleet recommendation and choose the standard or reinforced Codex AGI rollout.</li>
               <li>Leave your name and email at the end if you want the plan, transcript, and follow-up resources sent to you.</li>
             </ol>
           </section>
@@ -34,4 +34,3 @@ export default function Home() {
     </main>
   );
 }
-

@@ -66,3 +66,22 @@ test("recommends GTM fleet for LinkedIn plus outbound plus content", () => {
   assert.equal(result.primaryFleet.id, "gtm-fleet");
 });
 
+test("adds Codex AGI reinforcement details when self-learning and self-healing are requested", () => {
+  const result = recommendFleet({
+    transcript: [{ role: "user", content: "I want more meetings, but I also want the self-learning and self-healing version." }],
+    answers: {
+      goal: "Build a reinforced outbound machine",
+      businessType: "Agency",
+      priority: "meetings",
+      tools: "Instantly, LinkedIn, Codex",
+      budgetTimeline: "Ready this month",
+      setupStyle: "best",
+      reinforcement: "Reinforced Codex AGI with self-learning and self-healing",
+    },
+  });
+
+  assert.equal(result.primaryFleet.id, "sdr-fleet");
+  assert.match(result.planMarkdown, /Codex AGI reinforcement/);
+  assert.match(result.planMarkdown, /agi-codex/);
+  assert.match(result.summary, /reinforced Codex AGI version/);
+});

@@ -32,6 +32,14 @@ fleets:
     follow_up_asset: "SDR fleet custom plan and transcript"
     default_sequence_tag: "sdr-fleet"
     newsletter_segment: "revenue-automation"
+    reinforcement_available: true
+    reinforcement_repo: "agi-codex"
+    reinforcement_summary: "Optional Codex AGI reinforcement adds checked-in rules, hooks, checkpoints, and local-first learning to your outbound stack."
+    reinforcement_features:
+      - "Codex-native AGENTS and hook runtime"
+      - "Checkpoint restore between serious working sessions"
+      - "Healing observations from failed commands and fixes"
+      - "Local-first learning state that compounds over time"
   - id: "gtm-fleet"
     title: "GTM Fleet"
     bucket: "revenue"
@@ -62,6 +70,14 @@ fleets:
     follow_up_asset: "GTM fleet rollout plan"
     default_sequence_tag: "gtm-fleet"
     newsletter_segment: "gtm-systems"
+    reinforcement_available: true
+    reinforcement_repo: "agi-codex"
+    reinforcement_summary: "Optional Codex AGI reinforcement helps your GTM stack retain rules, checkpoints, and lessons across launches."
+    reinforcement_features:
+      - "Checked-in policy for operators and copilots"
+      - "Codex hook automation for safer execution"
+      - "Checkpointing for multi-session campaigns"
+      - "Local-first learning and promotion candidates"
   - id: "ops-coo-fleet"
     title: "Ops / COO Fleet"
     bucket: "operations"
@@ -94,6 +110,14 @@ fleets:
     follow_up_asset: "Ops fleet implementation brief"
     default_sequence_tag: "ops-fleet"
     newsletter_segment: "ops-automation"
+    reinforcement_available: true
+    reinforcement_repo: "agi-codex"
+    reinforcement_summary: "Optional Codex AGI reinforcement is especially strong here because it adds durable operating rules, checkpoints, healing logs, and self-improving workflows."
+    reinforcement_features:
+      - "Visible operating policy in AGENTS files"
+      - "Hook-driven guardrails and session restore"
+      - "Healing logs for recurring workflow failures"
+      - "Repo-local learning state for ops refinement"
   - id: "builder-fleet"
     title: "Builder Fleet"
     bucket: "builder"
@@ -126,6 +150,14 @@ fleets:
     follow_up_asset: "Builder fleet architecture note"
     default_sequence_tag: "builder-fleet"
     newsletter_segment: "agent-builders"
+    reinforcement_available: true
+    reinforcement_repo: "agi-codex"
+    reinforcement_summary: "Optional Codex AGI reinforcement is the strongest version of this fleet, adding the self-learning and self-healing layer on top of the builder stack."
+    reinforcement_features:
+      - "Codex-native policy, config, and hooks"
+      - "Baseline, checkpoint, healing, and review state"
+      - "Local genome and promotion candidates"
+      - "Team-mode skill vending for repeatable workflows"
   - id: "content-fleet"
     title: "Content Fleet"
     bucket: "content"
@@ -158,6 +190,14 @@ fleets:
     follow_up_asset: "Content fleet publishing plan"
     default_sequence_tag: "content-fleet"
     newsletter_segment: "content-systems"
+    reinforcement_available: true
+    reinforcement_repo: "agi-codex"
+    reinforcement_summary: "Optional Codex AGI reinforcement helps content systems keep their rules, checkpoints, and iteration learning visible and reusable."
+    reinforcement_features:
+      - "Checked-in content workflow rules"
+      - "Checkpointing for editorial sessions"
+      - "Healing notes for failed generation or review flows"
+      - "Local-first learning for better repeatability"
   - id: "recruiting-agency-fleet"
     title: "Recruiting Agency Fleet"
     bucket: "vertical"
@@ -189,6 +229,14 @@ fleets:
     follow_up_asset: "Recruiting fleet plan"
     default_sequence_tag: "recruiting-fleet"
     newsletter_segment: "staffing-agencies"
+    reinforcement_available: true
+    reinforcement_repo: "agi-codex"
+    reinforcement_summary: "Optional Codex AGI reinforcement gives recruiting operators a safer, more durable runtime with checkpoints, healing, and local-first learning."
+    reinforcement_features:
+      - "Visible team rules for recruiting workflows"
+      - "Codex hooks for safer execution"
+      - "Checkpoint restore for multi-step agency operations"
+      - "Healing and learning state that improves over time"
   - id: "vertical-launchpad"
     title: "Vertical Launchpad"
     bucket: "vertical"
@@ -218,4 +266,3 @@ fleets:
     follow_up_asset: "Vertical launchpad brief"
     default_sequence_tag: "vertical-launchpad"
     newsletter_segment: "vertical-systems"
-
